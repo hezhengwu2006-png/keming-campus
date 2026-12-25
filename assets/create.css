@@ -247,3 +247,8 @@ a.member-link:hover { color:#7c440e; background:#f5e6cd; }
   .create-form .row2 { grid-template-columns:minmax(0,1fr); }
   .captcha-refresh #captchaImage { width:125px; }
 }
+
+.studio-top .stage-entry{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 13px;background:#112e48;color:#e0fff8;border:1px solid #26425c;border-radius:11px;font-size:14px;line-height:1.45;white-space:nowrap;text-decoration:none;font-weight:650;box-shadow:0 3px 10px #14284413}
+.studio-top .stage-entry:hover{background:#16475d;color:white}
+.studio-top .stage-entry svg{color:#9eeadf;width:18px;height:18px}
+@media(max-width:880px){.studio-top .stage-entry{padding:5px 9px;font-size:13px}.studio-heading .stage-entry{justify-self:start}}

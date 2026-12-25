@@ -1,0 +1,212 @@
+{
+    "map": {
+        "0": "nnnwwnwnn",
+        "1": "wnnwnnnnw",
+        "2": "nnwwnnnnw",
+        "3": "wnwwnnnnn",
+        "4": "nnnwwnnnw",
+        "5": "wnnwwnnnn",
+        "6": "nnwwwnnnn",
+        "7": "nnnwnnwnw",
+        "8": "wnnwnnwnn",
+        "9": "nnwwnnwnn",
+        "A": "wnnnnwnnw",
+        "B": "nnwnnwnnw",
+        "C": "wnwnnwnnn",
+        "D": "nnnnwwnnw",
+        "E": "wnnnwwnnn",
+        "F": "nnwnwwnnn",
+        "G": "nnnnnwwnw",
+        "H": "wnnnnwwnn",
+        "I": "nnwnnwwnn",
+        "J": "nnnnwwwnn",
+        "K": "wnnnnnnww",
+        "L": "nnwnnnnww",
+        "M": "wnwnnnnwn",
+        "N": "nnnnwnnww",
+        "O": "wnnnwnnwn",
+        "P": "nnwnwnnwn",
+        "Q": "nnnnnnwww",
+        "R": "wnnnnnwwn",
+        "S": "nnwnnnwwn",
+        "T": "nnnnwnwwn",
+        "U": "wwnnnnnnw",
+        "V": "nwwnnnnnw",
+        "W": "wwwnnnnnn",
+        "X": "nwnnwnnnw",
+        "Y": "wwnnwnnnn",
+        "Z": "nwwnwnnnn",
+        "-": "nwnnnnwnw",
+        ".": "wwnnnnwnn",
+        " ": "nwwnnnwnn",
+        "$": "nwnwnwnnn",
+        "\/": "nwnwnnnwn",
+        "+": "nwnnnwnwn",
+        "%": "nnnwnwnwn",
+        "*": "nwnnwnwnn"
+    },
+    "palettes": {
+        "teal": {
+            "name": "墨青",
+            "dark": [
+                7,
+                18,
+                21
+            ],
+            "main": [
+                37,
+                143,
+                148
+            ],
+            "accent": [
+                232,
+                138,
+                74
+            ]
+        },
+        "blue": {
+            "name": "夜蓝",
+            "dark": [
+                8,
+                13,
+                24
+            ],
+            "main": [
+                58,
+                110,
+                176
+            ],
+            "accent": [
+                232,
+                138,
+                74
+            ]
+        },
+        "celadon": {
+            "name": "海盐青瓷",
+            "dark": [
+                14,
+                54,
+                59
+            ],
+            "main": [
+                52,
+                139,
+                130
+            ],
+            "accent": [
+                29,
+                104,
+                111
+            ],
+            "light": true,
+            "gradient": [
+                [
+                    248,
+                    252,
+                    236
+                ],
+                [
+                    177,
+                    227,
+                    207
+                ],
+                [
+                    96,
+                    181,
+                    183
+                ]
+            ]
+        },
+        "orange": {
+            "name": "琥珀",
+            "dark": [
+                22,
+                13,
+                9
+            ],
+            "main": [
+                206,
+                106,
+                44
+            ],
+            "accent": [
+                64,
+                158,
+                148
+            ]
+        },
+        "green": {
+            "name": "松墨",
+            "dark": [
+                9,
+                17,
+                12
+            ],
+            "main": [
+                66,
+                138,
+                92
+            ],
+            "accent": [
+                222,
+                168,
+                78
+            ]
+        },
+        "ink": {
+            "name": "玄石",
+            "dark": [
+                13,
+                14,
+                16
+            ],
+            "main": [
+                96,
+                106,
+                112
+            ],
+            "accent": [
+                198,
+                158,
+                74
+            ]
+        },
+        "plum": {
+            "name": "绛紫",
+            "dark": [
+                18,
+                10,
+                20
+            ],
+            "main": [
+                132,
+                72,
+                138
+            ],
+            "accent": [
+                236,
+                170,
+                96
+            ]
+        },
+        "sakura": {
+            "name": "樱粉",
+            "dark": [
+                24,
+                11,
+                18
+            ],
+            "main": [
+                206,
+                96,
+                122
+            ],
+            "accent": [
+                238,
+                186,
+                128
+            ]
+        }
+    }
+}

@@ -15,7 +15,7 @@ if ($path === '/') {
     $path = '/index.php';
 }
 $routes = array(
-    '/index.php','/preview.php','/barcode.php','/captcha.php','/make.php','/card.php','/motion.php','/print.php','/gallery.php',
+    '/index.php','/stage.php','/preview.php','/barcode.php','/captcha.php','/make.php','/card.php','/motion.php','/print.php','/gallery.php',
     '/my_cards.php','/material.php','/card_image.php','/account.php','/member_card.php','/vip.php','/student.php',
     '/admin_orders.php','/admin_students.php','/pay.php','/pay_submit.php','/order_create.php',
     '/delete.php','/notify.php','/concert.php','/exchange.php','/paper.php',

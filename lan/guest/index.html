@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>制作现场名片 · 刻名</title><link rel="icon" href="/icon.png">
+<meta name="theme-color" content="#06172e"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="/studio.css"><script src="/settings.js" defer></script>
+<script src="/paint.js" defer></script><script src="/studio.js" defer></script>
+</head><body>
+<header><a class="brand" href="#" id="home"><img src="/icon.png" alt=""><strong>刻名</strong></a>
+<span id="status" role="status">连接中</span>
+<button id="collection"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 0v18M12 8h5m-5 4h3"/></svg>名片夹</button></header>
+<main>
+<section id="gate">
+<div class="entrycard"><div class="nightMark"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 5.1 2.8 7.1 8 8-5.2.8-7.2 2.8-8 8-.8-5.2-2.8-7.2-8-8 5.2-.9 7.2-2.9 8-8Z"/><path d="M19 2v5m-2.5-2.5h5M19 16v6m-3-3h6"/></svg></div>
+<h1>加入现场星图</h1><p id="explain">输入大屏上的六位入场码</p>
+<form id="join"><label for="pin" class="sr">六位入场码</label>
+<input id="pin" type="text" autocomplete="one-time-code" inputmode="numeric" maxlength="6" placeholder="000000" pattern="[0-9]{6}" required aria-describedby="joinError">
+<p id="joinError" class="error" role="alert"></p>
+<button id="enter" class="primary" type="submit">进入会场 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></form>
+<button id="backToCard" hidden>继续编辑当前名片</button>
+<p class="privacy"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>名片内容留在当前设备</p></div></section>
+<section id="studio" hidden>
+<div class="preview">
+<div class="caption"><h1 id="title">我的星光名片</h1><button id="flip"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 3-3m-3 3 3 3M20 14l-3 3m3-3-3-3M4 10h12a5 5 0 0 1 5 5M20 14H8a5 5 0 0 1-5-5"/><path d="M12 2v4m0 12v4"/></svg>翻到背面</button></div>
+<button id="turn" aria-label="翻转名片" aria-pressed="false"><span id="card">
+<canvas width="1080" height="648" id="front" role="img" aria-label="名片正面"></canvas>
+<canvas width="1080" height="648" id="back" role="img" aria-label="名片背面"></canvas></span></button>
+<div class="switchrow"><span id="chosen"></span><div class="faces"><button id="faceA" aria-pressed="true">正面</button><button id="faceB" aria-pressed="false">背面</button></div></div>
+<p id="offline" hidden role="alert"><span id="why"></span><button id="resume">重新入场</button></p>
+<p id="renderError" class="error" role="alert"></p></div>
+<div class="controls" id="editor">
+<form id="make" autocomplete="off">
+<div class="line"><label for="name">你的名字</label><span class="small">也可以用昵称</span></div>
+<input id="name" maxlength="12" placeholder="输入一个名字" required>
+<div class="line"><label for="motto">个性寄语</label><button type="button" id="shuffle"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 11a8 8 0 1 0-1.9 6.2M20 4v7h-7"/></svg>换一句</button></div>
+<input id="motto" maxlength="28" placeholder="写给自己的一句话">
+<fieldset><legend>选择模板</legend><div id="styles"></div></fieldset>
+<fieldset><legend>配色 <span id="hue"></span></legend><div id="colors"></div></fieldset>
+<details id="more"><summary><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 18 5-5 3 3 4-4 4 4"/><circle cx="9" cy="9" r="1.5"/></svg>头像与校园信息</span><span>选填 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></summary>
+<div class="upload"><label class="pick" for="photo"><img id="avatar" hidden alt="头像预览"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 18 5-5 3 3 4-4 4 4"/><circle cx="9" cy="9" r="1.5"/></svg>选择头像<input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+<button type="button" id="remove" hidden>移除头像</button></div>
+<p id="uploadError" role="alert" class="error"></p>
+<label for="major">专业</label><input id="major" maxlength="20" placeholder="输入专业">
+<label for="group">班级</label><input id="group" maxlength="16" placeholder="输入班级">
+<label for="number">学号</label><input id="number" maxlength="16" minlength="6" pattern="[A-Za-z0-9]{6,16}" title="6 至 16 位字母或数字" placeholder="填写后会在背面生成条形码"></details>
+<label class="share"><input type="checkbox" id="broadcast" checked>在大屏上匿名点亮一颗星</label>
+<p class="privacy"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>只发送模板和配色，不上传名片内容。</p>
+<p id="makeError" role="alert" class="error"></p>
+<button id="generate" class="primary" type="submit"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 5.1 2.8 7.1 8 8-5.2.8-7.2 2.8-8 8-.8-5.2-2.8-7.2-8-8 5.2-.9 7.2-2.9 8-8Z"/><path d="M19 2v5m-2.5-2.5h5M19 16v6m-3-3h6"/></svg><span id="action">生成名片并点亮</span></button>
+</form></div>
+<div class="controls" id="finished" hidden>
+<div class="lit"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 5.1 2.8 7.1 8 8-5.2.8-7.2 2.8-8 8-.8-5.2-2.8-7.2-8-8 5.2-.9 7.2-2.9 8-8Z"/><path d="M19 2v5m-2.5-2.5h5M19 16v6m-3-3h6"/></svg></div><h2 id="result" role="status"></h2><p id="detail"></p>
+<button id="retry" hidden>重新点亮</button>
+<button id="save" class="primary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>保存双面图片</button>
+<div class="equals"><button id="saveFront">保存正面</button><button id="saveBack">保存背面</button></div>
+<button id="store"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C8 18 2 13 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 5-6 10-10 13Z"/></svg>存到这台设备的名片夹</button>
+<div class="equals"><button id="edit"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6M19 2l3 3-11 11-4 1 1-4Z"/></svg>继续修改</button><button id="another">再做一张 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+</div></section>
+</main>
+<dialog id="download"><div class="line"><h2 id="imageLabel">保存名片</h2><button aria-label="关闭" data-close><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<p>长按下方图片保存到相册，也可以直接下载。</p><img alt="名片图片" id="fullImage">
+<a id="link" class="primary" download><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>下载 PNG 图片</a></dialog>
+<dialog id="shelf"><div class="line"><h2>这台设备的名片夹</h2><button aria-label="关闭" data-close><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<p>仅在同一浏览器和同一会场地址可见，最多 12 张。换网络前请另存图片。</p><div id="myCards"></div></dialog>
+<dialog id="ask"><h2 id="question"></h2><p id="answer"></p><div class="equals"><button data-close>取消</button><button id="confirm" class="primary">确认</button></div></dialog>
+<div role="status" id="toast" hidden></div><noscript>请启用 JavaScript 后再用系统浏览器打开。</noscript>
+</body></html>

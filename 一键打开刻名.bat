@@ -2,7 +2,7 @@
 setlocal
 chcp 65001 >nul
 pushd "%~dp0" || exit /b 1
-title KeMing v3.1.2
+title KeMing v3.3
 if not exist "runtime\php.exe" goto runtime_missing
 "runtime\php.exe" -n -d "extension_dir=runtime\ext" -d extension=gd -d extension=mbstring -d extension=fileinfo -v >nul 2>&1
 if errorlevel 1 goto runtime_missing

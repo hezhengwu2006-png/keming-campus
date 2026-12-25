@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>现场星图 · 刻名</title>
+<meta name="theme-color" content="#06142d"><link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/stage.css"><link rel="preload" as="image" href="/sky.png">
+<script src="/qrcode.js" defer></script><script src="/stars.js" defer></script><script src="/stage.js" defer></script>
+</head><body>
+<img class="sky" id="sky" src="/sky.png" alt=""><div class="veil"></div>
+<canvas id="lights" aria-hidden="true"></canvas>
+<header class="bar"><div class="brand"><img src="/icon.png" alt=""><b>刻名</b><span>现场星图</span></div>
+<nav aria-label="大屏操作">
+<a href="/try" target="_blank" rel="noopener" id="rehearse"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.6h2"/></svg>本机彩排</a>
+<button id="manage"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3m4 0h11M3 18h11m4 0h3M3 12h10m4 0h4"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>会场设置</button>
+<button id="full" title="全屏显示" aria-label="全屏显示"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></svg></button>
+</nav></header>
+<main>
+<section class="show">
+<div class="headline">
+<div class="state" id="state" role="status"><i></i><span id="live">正在准备</span></div>
+<h1>点亮你的<span>名字</span></h1>
+<p>做一张自己的名片，在这片夜空留下一颗星。</p>
+</div>
+<div id="field" aria-hidden="true"></div>
+<div class="arrival" id="arrival" role="status" hidden><i></i><span id="arrtext"></span></div>
+<div class="stats">
+<div><strong id="total">0</strong><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 5.1 2.8 7.1 8 8-5.2.8-7.2 2.8-8 8-.8-5.2-2.8-7.2-8-8 5.2-.9 7.2-2.9 8-8Z"/><path d="M19 2v5m-2.5-2.5h5M19 16v6m-3-3h6"/></svg>点亮星光</span></div>
+<div><strong id="makers">0</strong><span>参与设备</span></div>
+<div><strong id="online">0</strong><span>当前在线</span></div>
+</div>
+</section>
+<section class="entry" aria-labelledby="joinTitle">
+<div id="demoView" hidden>
+<div class="demoTop"><span>本机彩排 · 不计入统计</span><a href="/try" title="在新窗口体验" aria-label="在新窗口体验" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></svg></a><button id="closeDemo" title="退出彩排" aria-label="退出彩排"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<div class="bezel" id="bezel"></div></div>
+<div id="access" hidden>
+<h2 id="joinTitle"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4M3 15v4a2 2 0 0 0 2 2h4m6 0h4a2 2 0 0 0 2-2v-4M2 12h20M7 7h4m2 10h4"/></svg>扫码制作名片</h2>
+<p id="netTitle">手机和电脑连接同一 Wi-Fi</p>
+<button class="scan" id="enlarge" title="点击放大二维码" aria-label="放大二维码"><canvas id="qr"></canvas></button>
+<div class="manual">
+<span>手动入场码</span><b id="pin"></b>
+</div>
+<button id="copy" aria-label="复制手机访问地址"><span id="address"></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg></button>
+</div>
+<div id="condition"><div id="orb"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 5.1 2.8 7.1 8 8-5.2.8-7.2 2.8-8 8-.8-5.2-2.8-7.2-8-8 5.2-.9 7.2-2.9 8-8Z"/><path d="M19 2v5m-2.5-2.5h5M19 16v6m-3-3h6"/></svg></div>
+<h2 id="conditionTitle">正在准备会场</h2><p id="conditionText">请稍候…</p>
+<a class="primary" href="/try" target="_blank" rel="noopener" id="tryLocal" hidden>打开手机体验页 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<button id="recover" hidden>选择网络</button></div>
+</section>
+</main>
+<footer><div><span class="clock" id="clock"></span><i></i><span id="connection">局域网体验</span></div>
+<button id="memento"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>保存本场星图</button></footer>
+<dialog id="large" class="big"><div class="heading"><h2>扫码制作名片</h2><button data-close aria-label="关闭"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<p id="largeNet"></p><canvas id="bigger"></canvas><div class="manual"><span id="bigUrl"></span><b id="bigPin"></b></div></dialog>
+<dialog id="settings"><div class="heading"><h2>会场设置</h2><button data-close aria-label="关闭"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<div id="network"><div class="split"><label for="adapter">展示网络</label><button id="refresh"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 11a8 8 0 1 0-1.9 6.2M20 4v7h-7"/></svg>刷新</button></div>
+<div class="toggle"><select id="adapter" aria-label="选择展示网络"></select><button id="switch" class="primary">切换</button></div>
+<p id="netDetail"></p><p id="peerCheck" role="status"></p></div>
+<div class="row"><div><b>手机互动</b><p>暂停后，已进入的手机仍可在本地保存。</p></div><button id="pause">暂停</button></div>
+<div class="row"><div><b>更换入场码</b><p>旧码和现有手机连接失效，星图保留。</p></div><button id="rotate">换码</button></div>
+<div class="row"><div><b>新一场</b><p>清除本场星光与统计，保留当前入口。</p></div><button id="reset">重新开始</button></div>
+<div class="row"><div><b>剩余时间 <span id="remaining"></span></b><p>到时自动关闭服务，最多可延至 4 小时。</p></div><button id="extend">加 1 小时</button></div>
+<details><summary>手机打不开怎么办？</summary>
+<p>请将手机和电脑连接到同一个可信热点或 Wi-Fi。校园网可能隔离设备，推荐使用电脑移动热点或独立路由器。在此刷新网络，选择对应地址并重新扫码。</p>
+<p>用系统相机扫码，或在系统浏览器完整输入带 http:// 的地址和六位码。若 Windows 提示防火墙授权，只在可信专用网络允许包内 PHP。不要关闭防火墙。无法互访时可用本机彩排。</p>
+<p>在线数来自最近 32 秒有响应的手机会话。参与设备按已点亮的匿名会话计算，换码或更换浏览器后重新计数。本机彩排不纳入统计。</p></details>
+<div class="actions"><button id="stop" class="danger">结束展示</button><button data-close class="primary">返回大屏</button></div></dialog>
+<dialog id="ask"><div class="heading"><h2 id="askTitle"></h2></div><p id="askText"></p><div class="actions"><button data-close>取消</button><button class="primary" id="apply">确定</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

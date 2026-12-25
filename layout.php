@@ -32,7 +32,7 @@ function site_header($title, $page, $showLogout = false)
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title><?php echo e($title . ' · ' . brand() . ' 3.1 共鸣版'); ?></title>
+<title><?php echo e($title . ' · ' . brand() . ' 3.3 决赛版'); ?></title>
 <link rel="icon" type="image/png" sizes="180x180" href="<?php echo e(SITE_ICON); ?>">
 <link rel="apple-touch-icon" sizes="180x180" href="<?php echo e(SITE_ICON); ?>">
 <link rel="stylesheet" href="assets/style.css">
