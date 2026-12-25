@@ -1,0 +1,136 @@
+/* 账号页 */
+.account-page { display: grid; align-content: center; padding-block: 42px 53px; }
+.account-shell {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  width: min(100%, 930px);
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid #dce5de;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 16px 47px rgb(18 45 43 / .10);
+}
+
+.account-visual {
+  position:relative; min-height:490px; isolation:isolate; overflow:hidden;
+  background:radial-gradient(ellipse at 90% 12%,#fbf4e2 0%,transparent 54%),
+             linear-gradient(140deg,#e0efeb,#b8d4d0);
+}
+.account-visual:before {
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(#638e8f4a .8px,transparent 1px) 50% 50% / 17px 17px;
+}
+.account-example {
+  position:absolute; display:block; width:76%; aspect-ratio:5/3;
+  border-radius:12px; box-shadow:0 17px 35px -5px #122c335e,0 3px 6px #122c331a;
+}
+.example-city { left:9%; bottom:43%; transform:rotate(-10deg); }
+.example-hills { right:8%; top:46%; transform:rotate(9deg); }
+.account-panel { min-width: 0; align-self: center; padding: 34px clamp(24px, 4.4vw, 52px); }
+.account-page .account-panel h1 {
+  margin: 0 0 19px;
+  font-size: clamp(28px, 4vw, 37px);
+  line-height: 1.2;
+}
+
+.account-mode {
+  display: inline-flex;
+  padding: 3px 9px;
+  margin: 0 0 8px;
+  border-radius: 6px;
+  background: #eaf3ed;
+  color: #2b594a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.account-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 18px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #edf3ee;
+}
+.account-tabs a {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-weight: 600;
+}
+.account-tabs a[aria-current="page"] {
+  border-color: #d7e5db;
+  background: #fff;
+  box-shadow: 0 2px 7px rgb(25 68 50 / .06);
+}
+
+.account-panel .alert { margin-bottom: 14px; }
+.account-panel .field { margin-bottom: 13px; }
+.account-panel input[type="text"], .account-panel input[type="password"] {
+  min-height: 46px;
+  border-color: #cbd8ce;
+  border-radius: 9px;
+}
+.account-panel input:focus { border-color: #5e8a79; }
+.account-hint { margin-bottom: 0; }
+.password-field { position: relative; }
+.password-field input { padding-right: 59px; }
+.password-toggle {
+  position: absolute;
+  inset: 2px 2px 2px auto;
+  min-width: 53px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--teal);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.password-toggle:hover { background: #eef5ef; }
+.account-submit { width: 100%; min-height: 46px; margin-top: 2px; border-radius: 9px; }
+.account-guest {
+  display: flex;
+  width: fit-content;
+  min-height: 42px;
+  align-items: center;
+  gap: 6px;
+  margin: 8px auto 0;
+  color: var(--muted);
+}
+.account-detail {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border: 1px solid #dce6dd;
+  border-radius: 10px;
+  background: #f4f8f4;
+}
+.account-detail dt { color: var(--muted); font-size: 12px; }
+.account-detail dd { margin: 1px 0 0; font-size: 19px; font-weight: 700; overflow-wrap: anywhere; }
+.account-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.account-actions .account-library { grid-column: 1 / -1; }
+.account-actions .btn { padding-inline: 10px; }
+.account-logout { margin-top: 10px; }
+.account-logout .btn { width: 100%; }
+
+@media (max-width: 680px) {
+  .account-page { align-content: start; }
+  .account-shell { grid-template-columns: 1fr; max-width: 475px; border-radius: 17px; }
+  .account-visual { min-height:133px; }
+  .account-example { width:min(50%,167px); border-radius:7px; }
+  .example-city { left:16%; bottom:18%; }
+  .example-hills { right:16%; top:23%; }
+  .account-panel { padding: 16px 17px 14px; }
+  .account-tabs { margin-bottom: 15px; }
+  .account-panel .field { margin-bottom: 11px; }
+  .account-guest { min-height: 36px; margin-top: 6px; }
+  .account-page .account-panel h1 { margin-bottom: 14px; font-size: 28px; }
+  .account-tabs a, .password-toggle { min-height: 44px; }
+  .account-panel input[type="text"], .account-panel input[type="password"] { min-height: 48px; font-size: 16px; }
+}

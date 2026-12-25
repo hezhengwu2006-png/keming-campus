@@ -1,0 +1,40 @@
+/* A4 纵向，一张名片 90 × 54 mm。两面按长边翻页。 */
+.print-layout { display:grid; align-items:start; grid-template-columns:310px minmax(0,1fr); gap:25px; }
+.print-settings { position:sticky; top:18px; }
+.print-settings h2, .paper-nav h2 { font-size:17px; }
+.print-settings .btn { width:100%; }
+.print-settings .btn + .btn { margin-top:10px; }
+.print-marks { display:flex; align-items:center; gap:7px; cursor:pointer; }
+.print-marks input { accent-color:var(--teal); width:16px; height:16px; margin:0; }
+.print-note { color:var(--muted); font-size:13px; line-height:1.75; margin:18px 0; }
+#printState { margin:12px 0 0; text-align:center; }
+.paper-nav { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+.paper-nav h2 { margin:0; }
+.paper-preview { padding:18px 25px 30px; background:#e3ecea; border-radius:var(--radius); }
+.paper { position:relative; aspect-ratio:210 / 297; width:100%; background:#fff; box-shadow:0 5px 20px #1936371a; }
+.paper > svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.sheet-grid {
+  position:absolute; top:4.54545455%; left:7.14285714%; width:85.71428571%; height:90.90909091%;
+  display:grid; gap:0; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(5,minmax(0,1fr));
+}
+.sheet-grid img { display:block; width:100%; height:100%; min-height:0; min-width:0; }
+@media screen { .paper.offscreen { display:none; } }
+@media screen and (max-width:760px) {
+  .print-layout { display:flex; flex-direction:column; gap:15px; align-items:stretch; }
+  .print-settings { position:static; padding:16px; }
+  .paper-preview { padding:13px; }
+  .print-note { margin:10px 0; }
+}
+@page { size:A4 portrait; margin:0; }
+@media print {
+  html, body.site-public, main.page.print-page, .print-layout, .paper-preview {
+    display:block!important; color:black; margin:0!important; padding:0!important; background:white;
+    min-height:0; width:auto; max-width:none; border-radius:0; box-shadow:none;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .site-header, .site-footer, .hero, .paper-nav, .print-settings { display:none!important; }
+  .paper { width:210mm; height:296.9mm; box-shadow:none; break-inside:avoid; }
+  .paper + .paper { break-before:page; }
+  .sheet-grid { left:15mm; top:13.5mm; width:180mm; height:270mm; }
+  .paper > svg { width:210mm; height:297mm; }
+}

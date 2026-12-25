@@ -1,0 +1,114 @@
+
+/* 手绘乐票在网页与离线文件中共用。 */
+.kt [hidden],#ktReel [hidden]{display:none!important}
+.kt-film{
+  box-sizing:border-box;width:min(390px,calc(100% - 22px));max-width:none;max-height:95vh;max-height:95dvh;
+  margin:auto;background:#102138;border:1px solid #6b8aa5;border-radius:18px;
+  padding:17px 19px;color:#f1f6ff;box-shadow:0 25px 120px #010c1e94;overscroll-behavior:contain;
+}
+.kt-film::backdrop{background:#000f22c9;backdrop-filter:blur(7px)}
+.kt-film-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.kt-film-head h2{color:#f5faff;font-size:18px;margin:0;line-height:1.4}
+.kt-film-head h2:before{display:none}
+.kt-film-head button,#ktGetMovie{border-radius:9px;color:#f3fbff;padding:7px 12px;font:inherit;font-size:14px;line-height:1.5;border:1px solid #8195a6;background:#1c334e;cursor:pointer}
+.kt-screen{width:min(100%,33vh);width:min(100%,33dvh);margin:0 auto;overflow:hidden;border-radius:10px;aspect-ratio:9/16;background:#061424}
+.kt-screen video,.kt-screen canvas{width:100%;height:100%;display:block;object-fit:contain}
+#ktProgress{width:100%;height:7px;display:block;margin:15px auto 0;accent-color:#91ebd5}
+#ktReport{color:#c8d9f1;font-size:13px;line-height:1.55;margin:12px 0 0;text-align:center}
+#ktGetMovie{display:block;margin-top:12px;color:#071b2d;background:#9af0d9;border:0;text-decoration:none;text-align:center;font-weight:700;min-height:41px;box-sizing:border-box;padding:10px}
+#ktGetMovie:hover{background:#bbffec}
+.kt-actions.kt-has-film{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:510px){.kt-actions.kt-has-film{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:550px){.kt-screen{width:min(100%,39vh)}}
+@media(max-height:475px) and (min-width:540px){
+  .kt-film{width:510px}
+  .kt-film[open]{display:grid;grid-template-columns:42% 1fr;gap:4px 20px;align-content:center;align-items:center}
+  .kt-screen{grid-column:1;grid-row:1/6;width:43vh;max-width:100%}
+  .kt-film-head,#ktProgress,#ktReport,#ktGetMovie{grid-column:2}
+}
+/* 手绘乐票在网页弹窗和单文件体验馆内使用同一套布局。 */
+#ticketDialog{
+  color-scheme:dark;border:0;background:transparent;padding:0;max-width:none;
+  width:min(726px,calc(100% - 28px));max-height:94vh;max-height:94dvh;margin:auto;
+  border-radius:22px;overscroll-behavior:contain;box-shadow:0 30px 110px #06142070;
+}
+#ticketDialog::backdrop{background:#031020ac;backdrop-filter:blur(6px)}
+.kt,.kt *{box-sizing:border-box}
+.kt{
+  color-scheme:dark;max-width:726px;margin:auto;padding:22px 25px 20px;line-height:1.55;
+  background:linear-gradient(135deg,#0f2137,#112e41 75%,#0d3640);
+  color:#f4f7ff;border-radius:20px;border:1px solid #a2cce34a;box-shadow:0 16px 50px #0309132b;
+}
+.kt .kt-top,.kt-toptools,.kt-rail,.kt-palette,#ktNotes{display:flex;gap:9px;align-items:center}
+.kt .kt-top,.kt-rail{justify-content:space-between}
+.kt h2{font-size:20px;letter-spacing:.02em;color:#f8fbff;line-height:1.45;margin:0;display:block}
+.kt h2::before{display:none}
+.kt button,.kt input,.kt select{
+  min-width:0;min-height:38px;appearance:auto;border:1px solid #43627a;padding:8px 12px;
+  background:#112438;border-radius:9px;color:#edf8ff;font:inherit;font-size:14px;line-height:1.45;
+}
+.kt button{font-weight:600;cursor:pointer;touch-action:manipulation}
+.kt button:disabled{opacity:.5;cursor:default}
+.kt :is(button,input,select):focus-visible{outline:2px solid #8cecd1;outline-offset:3px}
+.kt button:not(:disabled):hover{border-color:#86e8d8;background:#28455b}
+.kt button:active{transform:scale(.98)}
+.kt-toptools button,.kt-palette button{font-size:13px;padding:6px 10px;min-height:34px}
+.kt .kt-hint{margin:7px 0 15px;color:#b7cfdd;font-size:13px;line-height:1.65}
+.kt-art{overflow:hidden;border-radius:14px;position:relative;box-shadow:inset 0 0 0 1px #ffffff25,0 12px 30px #00192c40;user-select:none;-webkit-user-select:none;background:#050f21}
+.kt-art canvas{width:100%;height:auto;display:block;aspect-ratio:5/3}
+#ktPath{display:flex;position:absolute;left:1.3%;right:1.3%;top:0;height:56%;touch-action:none;cursor:crosshair}
+#ktPath [role=slider]{flex:1;outline:0;border-radius:11px}
+#ktPath [role=slider]:focus-visible{background:#b9ffff13;box-shadow:inset 0 0 0 2px #fff5a5}
+.kt-rail{margin:15px 0 14px}
+.kt-palette{gap:6px}
+.kt-palette button{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:5px 9px;border:1px solid transparent;background:#0000001c}
+.kt-palette button:before{content:"";width:13px;height:13px;border-radius:50%;display:block;background:linear-gradient(160deg,#4859bf,#ffac80)}
+.kt-palette .kt-teal:before{background:linear-gradient(150deg,#13789a,#abe9b9)}
+.kt-palette button[aria-pressed=true]{border-color:#a1dfdf;background:#2a495c}
+#ktNotes{gap:4px;line-height:1.5;font-size:13px;font-variant-numeric:tabular-nums}
+#ktNotes span{display:inline-grid;place-items:center;border-radius:5px;background:#06142670;color:#c9d9ea;width:22px;height:25px}
+#ktNotes span.on{color:#102033;background:#ffdc94;font-weight:bold}
+.kt-fields,.kt-actions{display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:12px}
+.kt-fields label{display:grid;gap:5px;min-width:0;margin:0;text-align:left;color:#ccdfec;font-size:13px;font-weight:500}
+.kt-fields :is(input,select){width:100%;height:41px;box-shadow:none;margin:0;color:white;font-weight:450}
+.kt-fields input::placeholder{color:#9ab4c5}
+.kt-actions{margin-top:17px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.kt-actions button{min-height:44px}
+#ktPlay{background:#a6f0d8;border-color:transparent;color:#062234}
+#ktPlay:hover{background:#c7ffe9}
+#ktPlay[aria-pressed=true]{background:#ffdfa4}
+#ktJoin{background-color:#204956;border-color:#619e9b}
+#ktJoin:hover{background-color:#2d5569}
+#ktStatus{margin:12px 0 0;text-align:center}
+#ktStatus.kt-error{color:#ffcea1}
+@media(max-width:700px){
+  .concert-head{flex-wrap:wrap}.concert-head .concert-tools{gap:6px}
+  .concert-head .concert-tools .btn{padding:8px 10px}
+}
+@media(max-width:560px){
+  #ticketDialog{width:calc(100% - 16px);border-radius:17px}
+  .kt{padding:16px 13px;border-radius:16px}.kt h2{font-size:18px}
+  .kt .kt-top,.kt-toptools{gap:5px}.kt-toptools button,.kt-palette button{font-size:12px;padding:5px 8px}
+  .kt .kt-hint{font-size:12px;margin:8px 0 12px}
+  .kt .kt-art{border-radius:10px}.kt-rail{margin:11px 0 13px;gap:6px}
+  .kt-fields,.kt-actions{gap:7px}
+  .kt-fields{grid-template-columns:minmax(0,1.5fr) minmax(73px,.95fr) minmax(91px,1.1fr)}
+  .kt-fields input{font-size:16px;padding:7px}
+  .kt-fields select{font-size:13px;padding:7px 4px}
+  #ktNotes{gap:2px;font-size:12px}#ktNotes span{width:17px;height:22px}
+  .kt-actions button{padding:9px 5px;font-size:14px}
+  #ktStatus{text-align:left;margin:11px 0 0}
+  .concert-head .concert-tools{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .concert-head .concert-tools .btn{padding-inline:4px;min-width:0}
+}
+@media(max-width:365px){
+  .kt-toptools button,.kt-palette button{padding:4px 6px}
+  .kt h2{font-size:16px}.kt-palette{gap:3px}
+  #ktNotes span{width:14px;background:transparent}#ktNotes span.on{background:#ffdc94}
+  .kt-palette button{gap:4px;font-size:12px}
+}
+@media(min-width:650px) and (max-height:790px){
+  #ticketDialog{width:min(640px,calc(100% - 28px))}
+  .kt{padding:16px 20px}.kt-rail{margin:11px 0}
+  .kt .kt-hint{margin:5px 0 11px}
+}

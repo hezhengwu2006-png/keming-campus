@@ -1,0 +1,47 @@
+.paper-file {margin:0;padding:22px 12px;background:radial-gradient(ellipse at 78% 16%,#173d52,#081428 64%,#050d19);min-height:100dvh;box-sizing:border-box;display:grid;place-items:center}
+.paper-file main {width:min(100%,610px)}
+.paper-core,.paper-core * {box-sizing:border-box}
+.paper-core [hidden] {display:none!important}
+.paper-core {background:#fff;color:#15383a;padding:23px;border-radius:18px;font:14px/1.65 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;width:100%;max-width:610px;margin:0 auto;box-shadow:0 16px 55px #0010243b}
+.paper-dialog {padding:0;margin:auto;background:transparent;border:0;width:min(96vw,575px);max-height:94dvh;overflow:auto;border-radius:18px;outline:none}
+.paper-dialog::backdrop {background:#051323ac;backdrop-filter:blur(5px)}
+.paper-header,.paper-upload,.paper-tone,.paper-footer {display:flex;gap:10px;align-items:center;justify-content:space-between}
+.paper-header h2 {font-size:22px;font-weight:700;line-height:1.4;color:#102938;margin:0}
+.paper-core button,.ks-import .read-paper,#composer .read-paper {
+  border-radius:9px;border:1px solid #c9dfdb;cursor:pointer;color:#08544d;background:#fff;
+  font-size:14px;line-height:1.5;padding:9px 14px;font-weight:600;
+}
+.paper-core button:focus-visible {outline:2px solid #07756c;outline-offset:2px}
+.paper-core button:hover,.ks-import .read-paper:hover,#composer .read-paper:hover {background:#e8faf4}
+.paper-core .paper-header button {font-size:13px;padding:6px 12px}
+.paper-description {font-size:14px;color:#3b595c;margin:10px 0 15px}
+.paper-pad {background:#0b192c;border-radius:11px;overflow:hidden}
+.paper-pad img,.paper-pad canvas {width:100%;height:auto;display:block;max-height:42vh;object-fit:contain}
+.paper-upload {margin:14px 0 0}
+.paper-upload button {flex:1}
+#paperLoad,#paperAccept {background:#096b63;color:white;border-color:transparent}
+#paperLoad:hover,#paperAccept:hover {background:#075149}
+.paper-response {margin:11px 0 0;font-size:13px;color:#486366}
+.paper-warn {color:#a6371a}
+.paper-tone {background:linear-gradient(110deg,#102440,#185355);color:#d3fff0;padding:14px 16px;border-radius:12px;margin:14px 0}
+.paper-pitch {display:flex;flex-direction:column;min-width:0}
+#readDigits {font-size:21px;display:flex;line-height:1.3;gap:3px;font-variant-numeric:tabular-nums}
+#readDigits i {font-style:normal;padding:0 2px}
+#readDigits .is-note {color:#ffd089;text-shadow:0 0 12px #fff8bb;transform:translateY(-3px)}
+#readSetting {font-size:12px;padding:4px 0 0}
+.paper-nickname {font-weight:600;display:block;margin-bottom:12px}
+.paper-nickname input {display:block;width:100%;font:inherit;margin-top:4px;border:1px solid #caddda;background:white;border-radius:7px;padding:8px}
+.paper-footer button:only-child {width:100%}
+.paper-import-line {display:flex;align-items:center;gap:12px;margin:9px 0 14px}
+#composer .paper-import-line .music-hint {flex:1;margin:0}
+#composer .read-paper,.ks-import .read-paper {font-size:13px;padding:7px 10px;white-space:nowrap;min-height:39px}
+.paper-download {font-size:13px;color:var(--teal);align-self:center}
+@media(max-width:520px){
+  .paper-core {padding:15px}
+  .paper-core button {font-size:13px;padding:9px 10px}
+  .paper-tone {padding:11px;gap:5px}
+  #readDigits {font-size:18px;gap:1px}
+  #readDigits i {padding:0 1px}
+  .paper-response,.paper-description {font-size:12px}
+  .paper-import-line {gap:6px}
+}

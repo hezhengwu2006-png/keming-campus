@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "(?i)(^\.|\.bat$|\.docx?$|\.md$|\.ps1$|^router\.php$|^pay_config\.php$)">
+  Require all denied
+</FilesMatch>

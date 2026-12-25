@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从一张纸卡到一场合奏 · 刻名 3.1 演示指南</title>
+<link rel="icon" href="assets/icon.png">
+<style>
+:root{color-scheme:dark;--ink:#f1f6ff;--muted:#adc3d7;--deep:#071220;--line:#284056;--bright:#88ebd8;--gold:#fee5aa}
+[hidden]{display:none!important}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 74% 570px at 60% 0,#153650 0%,transparent 100%),var(--deep);color:var(--ink);font:16px/1.75 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main,header,footer{width:min(1180px,90%);margin:auto}
+header,footer,.buttons,.section-top,.brand,nav,.timer,.sample-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer,.section-top{justify-content:space-between}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:800}
+.brand span,.time,.sub{font-size:13px;color:var(--muted);font-weight:450;letter-spacing:.04em}
+.brand img{border-radius:9px}
+nav{gap:26px;font-size:14px}
+a{text-decoration:none;color:var(--bright)}
+nav a,footer a{color:var(--muted)}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:is(button,a):focus-visible,video:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.hero,.samples{display:grid;align-items:center;gap:clamp(24px,4vw,57px);grid-template-columns:.91fr 1.09fr}
+.hero{padding:clamp(36px,5vw,78px) 0}
+.eyebrow{font-size:13px;font-weight:650;color:var(--bright);letter-spacing:.11em;display:flex;gap:11px;align-items:center;margin:0}
+.eyebrow::before{content:"";height:2px;width:29px;background:currentColor}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(38px,4.05vw,58px);line-height:1.25;letter-spacing:.025em;margin:14px 0 17px}
+h1 strong{color:var(--bright)}
+h2{font-size:clamp(23px,2.3vw,32px);line-height:1.4;letter-spacing:.025em}
+h3{font-size:18px;margin:8px 0}
+p{color:var(--muted)}
+.hero p:not(.eyebrow){max-width:31em}
+.buttons{margin-top:24px}
+button,.btn{color:var(--ink);font-family:inherit;font-weight:600;font-size:14px;line-height:1.45;padding:11px 16px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;background:#102339;border:1px solid #36536d;border-radius:10px;cursor:pointer;gap:11px;text-align:center}
+.primary,button[aria-pressed=true]{color:#051d27;background:var(--bright);border-color:transparent}
+.btn:hover,button:hover{filter:brightness(1.13);text-decoration:none;border-color:var(--bright)}
+video,#cardImage{display:block;width:100%;border-radius:15px;box-shadow:0 14px 44px #0004;outline:1px solid #a3cef333}
+video{aspect-ratio:16/9;background:#070f1b}
+figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;color:var(--muted);font-size:13px}
+section:not(.hero){padding:42px 0;border-top:1px solid var(--line)}
+#rehearse{padding-top:30px}
+.section-top{margin-bottom:24px}
+.section-top p{margin-top:8px;font-size:14px}
+.timer button{font-size:13px;min-height:38px;padding:8px 14px}
+.timer{gap:8px}.timer .sub{margin-right:8px;color:var(--bright)}
+.timer output{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;min-width:77px;color:var(--gold)}
+.track{height:3px;background:#30445a;border-radius:9px;overflow:hidden}
+.track span{display:block;height:100%;background:var(--bright);width:0%;transition:width .25s}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0;padding:0;list-style:none}
+.steps li{padding:19px 18px 21px;border-radius:14px;background:#102132;border:1px solid #23394f}
+.steps .time{color:var(--bright);font-variant-numeric:tabular-nums}
+.steps li.current{background:#12333f;border-color:var(--bright)}
+.steps p,.notes p{font-size:14px}
+.starter{padding:14px 18px;border-left:2px solid var(--gold);background:#f4db9510;color:#e3e9f3;font-size:14px}
+.starter strong{color:var(--gold)}
+.samples h2{margin:9px 0 12px}
+.samples p:not(.eyebrow){font-size:15px;margin-bottom:22px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}
+.choices button,.sample-actions button{padding:10px 15px}
+.sample-actions{font-size:14px}
+#flip{display:block;margin:0;padding:0;width:100%;border:0;border-radius:15px;background:none}
+#flip:disabled{cursor:default}#flip:hover{filter:none;outline:1px solid var(--bright)}
+#cardImage{height:auto;aspect-ratio:5/3;object-fit:cover}
+#now{color:var(--gold)}
+.notes{display:grid;gap:18px 35px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.notes article{padding:0 0 20px;border-bottom:1px solid var(--line)}
+.notes h3{font-size:17px}
+.notes p+p{margin-top:8px}
+footer{font-size:13px;color:var(--muted);padding:0 0 36px}
+@media(max-width:950px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.samples,.hero{gap:30px;grid-template-columns:1fr 1fr}.buttons{gap:9px}.btn{font-size:13px;padding:10px 12px}.brand span{font-size:12px}.hero p:not(.eyebrow){font-size:15px}}
+@media(max-width:760px){.hero,.samples,.notes{grid-template-columns:1fr}.hero{padding:35px 0}.hero h1{font-size:clamp(34px,8.5vw,46px)}section:not(.hero){padding:30px 0}nav{gap:22px}header{padding:16px 0}.steps li{padding:16px}.notes{gap:10px}.notes article:last-child{border:0;padding:0}.timer .sub{flex-basis:100%}.timer output{font-size:22px}.choices button{padding:9px 13px}footer{border-top:1px solid var(--line);padding:20px 0}}
+@media(max-width:540px){.steps{grid-template-columns:1fr}.steps li{padding:15px 17px}.steps h3{margin:4px 0}h3{font-size:17px}.steps{gap:10px}nav{font-size:13px}.btn{padding:10px}.buttons{gap:7px}.section-top{margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){.track span{transition:none}}
+@media print{
+  @page{size:A4 portrait;margin:13mm}
+  body{background:white;color:#142b39;font-size:13px;line-height:1.52}
+  main,header,footer{width:100%}
+  p,span,a,.steps .time,h1 strong,.starter,.starter strong,footer{color:#193846!important}
+  .hero{display:block}.hero figure,.samples,header nav,.buttons,.timer,.track,footer a,.section-top a{display:none}
+  .steps,.notes{grid-template-columns:1fr 1fr;gap:10px 14px}
+  .steps li,.starter,.steps li.current{background:white;border-color:#4d8d85}
+  .hero,#rehearse,section:not(.hero){padding:14px 0}.steps li,.notes article{break-inside:avoid}
+  .steps{margin:10px 0 11px}.steps li{padding:12px 15px}.steps p,.notes p,.section-top p,.hero p:not(.eyebrow),.starter{font-size:13px}
+  .hero h1{font-size:25px;margin:8px 0}.hero h1 br{display:none}.hero p:not(.eyebrow){max-width:100%}
+  header{padding:0 0 9px}.brand img{height:29px;width:29px}.brand{font-size:18px}
+  h2{font-size:20px}.section-top{margin-bottom:6px}.section-top p{margin-top:3px}.steps h3,.notes h3{font-size:16px;margin:3px 0 5px}
+  .starter{padding:8px 13px}.notes article{padding-bottom:10px;border-color:#8ca0b2}.notes p+p{margin-top:5px}
+  footer{padding:0;border:0}.eyebrow::before{display:none}
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="brand"><img src="assets/keming-tech-icon.png" width="34" height="34" alt="">刻名 <span>3.1 共鸣版 · 演示指南</span></div>
+  <nav aria-label="指南目录"><a href="#rehearse">三分钟彩排</a><a href="#gallery">双面样片</a><a href="#prepare">赛前准备</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">音乐名片 · 纸卡听谱 · 班级星图</p>
+      <h1>从一张纸卡<br>到<strong>一场合奏</strong></h1>
+      <p>给名字写八个音，把旋律印在名片背面。读回纸上的音符，让全班的名字在同一片星空下响起。</p>
+      <div class="buttons">
+        <a class="btn primary" target="_blank" rel="noopener" href="随身体验馆.html">打开随身体验馆 <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="演示素材/十张音潮体验卡.pdf" target="_blank" rel="noopener">打印体验卡</a>
+      </div>
+    </div>
+    <figure>
+      <video controls playsinline preload="metadata" aria-label="班级星图合奏，有音乐，无旁白" poster="演示素材/合奏片段.png" src="演示素材/班级合奏.mp4"></video>
+      <figcaption><span>15 人合奏 · 约 18 秒 · 无旁白</span><a href="演示素材/班级合奏.mp4" download>保存有声短片 ↓</a></figcaption>
+    </figure>
+  </section>
+  <section id="rehearse">
+    <div class="section-top">
+      <div><h2>三分钟彩排</h2><p>先双击「一键打开刻名.bat」，保留启动窗口。在工作台和本页之间切换即可彩排。</p></div>
+      <div class="timer"><a class="sub" href="演示素材/三分钟彩排表.pdf" target="_blank" rel="noopener">单页彩排表 ↗</a><output id="remaining" aria-live="off" aria-label="剩余时间">03:00</output><button id="start" class="primary" type="button">开始计时</button><button type="button" id="reset">重置</button></div>
+    </div>
+    <div class="track" aria-hidden="true"><span id="bar"></span></div>
+    <ol class="steps">
+      <li><span class="time">00:00 — 00:40</span><h3>听听自己的名字</h3><p>在工作台点「填入示例」，选「音潮」。请观众给个昵称，改名后试听。打开「改编旋律」画一条曲线，换成风铃再听一次。</p></li>
+      <li><span class="time">00:40 — 01:20</span><h3>把声音印在纸上</h3><p>点「使用旋律」，翻到背面。左下的点阵记下旋律，右下的条形码对应学号。填验证码生成名片，展示「交换名片」里的隐私处理。</p></li>
+      <li><span class="time">01:20 — 02:25</span><h3>邀请一颗新星</h3><p>打开「班级星图 → 编辑名单 → 纸卡听谱」。选一张音潮背面或点「试读样片」，填新昵称后点「加入名单 → 生成星图」。点一颗星试听，再点「全班合奏」。</p></li>
+      <li><span class="time">02:25 — 03:00</span><h3>把作品带回家</h3><p>打开「保存作品」，导出离线星图。在新窗口打开它，演示随机点名。最后播放上方的有声短片，或把完整合影投到大屏。</p></li>
+    </ol>
+    <p class="starter"><strong>只带平板也能演示。</strong> 把「随身体验馆.html」单独复制过去，用浏览器打开。选「手绘乐票」，填昵称，在星空上划一笔，点「发车试听」。可导出「有声短片」，或「加入合奏」后点「全班合奏」。</p>
+  </section>
+  <section class="samples" id="gallery">
+    <div>
+      <p class="eyebrow">名片样式</p><h2>双面名片与手绘乐票</h2>
+      <p>轻触名片可以翻面。试试「手绘乐票」，听星星连成的旋律。用纸卡听谱可以读回图片，连<a href="演示素材/星夜列车-有声乐票.mp4" target="_blank" rel="noopener">这段 6 秒有声乐票 ↗</a>也可以。</p>
+      <div class="choices" aria-label="样片选择">
+        <button type="button" data-key="echo" data-name="林知远" aria-pressed="true">音潮</button>
+        <button type="button" data-key="lake" data-name="林知远" aria-pressed="false">云山</button>
+        <button type="button" data-key="saturn" data-name="顾星野" aria-pressed="false">星轨</button>
+        <button type="button" data-key="sunset" data-name="江予安" aria-pressed="false">霓城</button>
+        <button type="button" data-key="porcelain" data-name="周雨桐" aria-pressed="false">印记</button>
+        <button type="button" data-key="ticket" data-name="江小满" aria-pressed="false">手绘乐票</button>
+        <button type="button" data-key="gif" aria-pressed="false">翻面 GIF</button>
+      </div>
+      <div class="sample-actions"><button type="button" id="listen" aria-pressed="false">试听旋律</button><button type="button" id="reverse">查看背面</button><span id="now" role="status"></span></div>
+    </div>
+    <figure><button id="flip" type="button" aria-label="名片翻面"><img id="cardImage" alt="林知远 · 音潮正面" width="900" height="540" src="assets/sample-echo-front.jpg"></button>
+      <figcaption><span id="cardDetails">林知远 · 音潮 · 正面</span><a id="takeSample" href="assets/sample-echo-back.jpg" download>保存听谱用背面图 ↓</a></figcaption>
+    </figure>
+  </section>
+  <section id="prepare">
+    <div class="section-top"><h2>赛前准备</h2><a href="README.md" target="_blank" rel="noopener">查看项目说明 ↗</a></div>
+    <div class="notes">
+      <article><h3>电脑与平板</h3>
+        <p>在 64 位 Windows 上完整解压，用启动窗口显示的网址进入网站。演示结束后回到窗口按回车停止服务。电脑本机地址只在该电脑可用。</p>
+        <p>平板请用能运行本地 HTML 和 JavaScript 的浏览器。若文件预览器拦截互动，可直接播放短片或<a href="演示素材/班级合奏.wav">收听合奏</a>。</p>
+      </article>
+      <article><h3>纸卡与相机</h3>
+        <p>A4 纵向，按实际大小打印，双面选长边翻页。先试印一张，对光核对两面，再按裁切线分开。每张 90 × 54 毫米。</p>
+        <p>一张照片拍一张名片，照全青色定位环，避开反光。识别在浏览器本地完成。可用<a href="演示素材/纸卡听谱.html" target="_blank" rel="noopener">独立听谱器</a>提前试读。</p>
+      </article>
+      <article><h3>作品与隐私</h3>
+        <p>原版图片、GIF、整版 PDF 可能带学号和条形码。演示时使用虚构资料。扫码保存联系人，试听请用<a href="演示素材/音乐名片.html" target="_blank" rel="noopener">互动名片</a>，导入星图请使用<a href="演示素材/示例联系人.vcf" download>原始 VCF</a>。</p>
+        <p>星图名单随页面刷新清空，修改后请先导出。现场也可直接打开<a href="演示素材/班级星图.html" target="_blank" rel="noopener">离线星图</a>或<a href="演示素材/星图合影.png" target="_blank" rel="noopener">大图合影</a>。</p>
+      </article>
+      <article><h3>会员与后台</h3>
+        <p>游客和新注册的基础版每天各可制卡 3 张，预览不扣额度。登录后可在「会员中心」模拟开通会员，比较无水印高清名片。全程不收款。</p>
+        <p>在「学生专享」提交模拟申请，从「会员中心 → 后台入口」进入学生认证审核。比赛包的临时管理口令在启动窗口，已有本机配置的工作目录沿用原口令。</p>
+      </article>
+    </div>
+  </section>
+</main>
+<footer><span>刻名 3.1 共鸣版 · 所有演示样片使用虚构资料</span><a href="#top">返回顶部 ↑</a></footer>
+<script src="assets/melody.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const time = $('remaining'), start = $('start'), steps = [...document.querySelectorAll('.steps li')];
+  const duration=180000, ends=[40000,80000,145000,duration];
+  let elapsed=0, origin=0, clock=0;
+  function render(){
+    const ms=Math.min(duration, elapsed+(clock ? performance.now()-origin : 0));
+    const left=Math.ceil((duration-ms)/1000);
+    time.textContent=[Math.floor(left/60),left%60].map(n=>String(n).padStart(2,'0')).join(':');
+    $('bar').style.width=(100*ms/duration)+'%';
+    const current=ends.findIndex(v=>ms<v);
+    steps.forEach((el,i)=>el.classList.toggle('current',!!(clock || ms) && current===i));
+    if(!left){clearInterval(clock);clock=0;elapsed=duration}
+    start.textContent=clock?'暂停计时':!left?'再练一次':ms?'继续计时':'开始计时';
+  }
+  start.addEventListener('click',()=>{
+    if(clock){
+      clearInterval(clock);clock=0;elapsed=Math.min(duration,elapsed+performance.now()-origin);
+    }else{
+      if(elapsed>=duration)elapsed=0;
+      origin=performance.now();clock=setInterval(render,240);
+    }
+    render();
+  });
+  $('reset').addEventListener('click',()=>{clearInterval(clock);clock=0;elapsed=0;render()});
+  const video=document.querySelector('video'), buttons=[...document.querySelectorAll('[data-key]')];
+  let selected=buttons[0], back=false;
+  const listen=$('listen'), reverse=$('reverse'), now=$('now'), N=window.KMNotes;
+  function resetPlay(){
+    listen.setAttribute('aria-pressed','false');listen.textContent='试听旋律';now.textContent='';
+  }
+  const stop=()=>{N.stop();resetPlay()};
+  video.addEventListener('play',stop);
+  function display(){
+    const {key,name}=selected.dataset, gif=key==='gif', ticket=key==='ticket';
+    $('takeSample').href=ticket?'演示素材/星夜列车-手绘乐票.png':'assets/sample-echo-back.jpg';
+    $('takeSample').textContent=ticket?'保存手绘乐票 ↓':'保存音潮背面图 ↓';
+    listen.hidden=gif;reverse.hidden=gif||ticket;
+    $('flip').disabled=gif||ticket;
+    $('flip').setAttribute('aria-label',ticket?'星夜列车手绘乐票':gif?'霓城翻面动图':back?'查看名片正面':'查看名片背面');
+    const label=ticket?'江小满 · 星夜列车 · 风铃':gif?'霓城 · 翻面动图':name+' · '+selected.textContent+' · '+(back?'背面':'正面');
+    const src=ticket?'演示素材/星夜列车-手绘乐票.png':gif?'演示素材/霓城-翻面名片.gif':'assets/sample-'+key+'-'+(back?'back':'front')+'.jpg';
+    $('cardImage').src=src;$('cardImage').alt=label;$('cardDetails').textContent=label;
+    reverse.textContent=back?'查看正面':'查看背面';
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===selected)));
+  }
+  for(const b of buttons)b.addEventListener('click',()=>{stop();selected=b;back=false;display()});
+  const turn=()=>{back=!back;display()};
+  $('flip').addEventListener('click',turn);
+  reverse.addEventListener('click',turn);
+  listen.addEventListener('click',async()=>{
+    if(listen.getAttribute('aria-pressed')==='true'){stop();return}
+    video.pause();
+    const name=selected.dataset.name, notes=N.fromName(name);
+    listen.setAttribute('aria-pressed','true');listen.textContent='停止播放';
+    let step=0;
+    try{
+      const score=selected.dataset.key==='ticket'?'36582147.chime.120':notes+'.piano.96';
+      await N.play(N.song([score]),()=>{
+        now.textContent=name+' · '+(++step)+' / 8';
+      },resetPlay);
+    }catch(err){resetPlay();now.textContent='请启用浏览器声音后重试'}
+  });
+  addEventListener('pagehide',stop);
+})();
+</script>
+</body>
+</html>

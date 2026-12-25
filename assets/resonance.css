@@ -1,0 +1,105 @@
+/* 3.1  共鸣 */
+.nav-short {display:none}
+.site-public .topbar a[href="concert.php"] {color:var(--teal)}
+.km-strip, .km-strip-action, .km-bars, .score-head, .score-actions {display:flex;align-items:center}
+.km-strip {
+  margin-top:12px;padding:11px 15px;gap:13px;min-width:0;color:#f6ffff;
+  border-radius:13px;background:linear-gradient(108deg,#112f3c,#144749 78%,#0a5553);
+}
+.km-strip:focus-within {outline-color:#cef3f2}
+.km-strip button:focus-visible {outline-color:white}
+#listenMusic {
+  border:0;border-radius:50%;background:#8cead7;color:#0d3b42;display:grid;
+  place-items:center;width:37px;height:37px;padding:0;flex:none;
+}
+#listenMusic svg {fill:currentColor;margin-left:2px}
+#listenMusic:hover {background:white}
+.km-pause {height:12px;width:10px;border:solid currentColor;border-width:0 3px;display:none}
+#listenMusic[aria-pressed="true"] .km-pause {display:block}
+#listenMusic[aria-pressed="true"] svg {display:none}
+.km-track-name {line-height:1.5;min-width:0}
+.km-track-name strong,.km-track-name span {display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.km-track-name strong {font-size:14px;letter-spacing:.015em;font-weight:600}
+.km-track-name span {font-size:11px;color:#b4d8d9;font-variant-numeric:tabular-nums}
+.km-bars {
+  display:flex; min-width:0;flex:1;justify-content:space-evenly;max-width:224px;
+  margin-inline:auto;align-items:center;height:33px;gap:3px;
+}
+.km-bars i {border-radius:4px;width:5px;color:#65c8be;background:currentColor;height:calc(3px + var(--tone) * 3.4px);opacity:.8}
+.km-bars i:nth-child(3n) {color:#a0cadf}
+.km-bars i:nth-child(4n) {color:#ffbd82}
+.km-bars i.sounding {transform:scaleY(1.28);color:white;box-shadow:0 0 12px #91ffce;opacity:1}
+.km-strip-action {font-size:13px;font-weight:500;border:1px solid #ffffff57;border-radius:8px;gap:7px;padding:7px 11px;line-height:1.45;background:#ffffff0e;white-space:nowrap}
+.km-strip-action:hover {background:#ffffff25}
+.km-lights {position:absolute;inset:0;pointer-events:none;z-index:3}
+.km-lights i {position:absolute;width:6.7%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.5);opacity:0;transition:opacity .27s,transform .26s}
+.km-lights i.sounding {
+  transform:translate(-50%,-50%) scale(1.2);opacity:1;transition:opacity .09s,transform .18s;
+  border:1px solid #fff9d9bf;box-shadow:0 0 15px #8dfce78a;
+  background:radial-gradient(circle,#fff 14%,#fffed4c2 23%,#ffdef250 41%,transparent 72%);
+}
+dialog#composer {width:min(570px,calc(100vw - 22px));border-radius:19px;padding:22px 24px;overflow-y:auto;max-height:93dvh;margin:auto}
+#composer .dialog-title {margin:0 0 18px}
+.score-head {gap:10px;justify-content:space-between;margin:0 1px 11px}
+.score-head div {max-width:62%;display:flex;align-items:center;gap:8px}
+.score-head b {font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score-head span {font-size:12px;color:var(--muted);white-space:nowrap}
+.score-head .link-button {flex-shrink:0;font-size:13px;display:flex;gap:4px;align-items:center}
+.roll {
+  background:linear-gradient(120deg,#0e2b40,#184847);border-radius:14px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));
+  padding:14px 14px 6px;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.beat {display:grid;gap:4px;text-align:center;min-width:0;grid-template-rows:repeat(8,clamp(20px,3.5vh,30px)) 18px;color:#94b2bd}
+.beat span {font-size:11px;line-height:18px;font-variant-numeric:tabular-nums}
+.beat button {border-radius:5px;border:0;background:#d6f2eb15;padding:0;font-size:12px;font-weight:600;color:transparent}
+.beat:nth-child(5) button, .beat:first-child button {background:#e6f9ff20}
+.beat button:hover {background:#82cdb581;color:white}
+.beat button:focus-visible {outline-color:#fcedbe;outline-offset:1px}
+.beat button[aria-pressed="true"] {background:#8eecd6;color:#0e3542;box-shadow:0 0 13px #83e6e551}
+.beat-on span {color:white;font-weight:700}
+.beat-on button:not([aria-pressed="true"]) {background:#ffffff30}
+.beat-on button[aria-pressed="true"] {background:#ffc68d;box-shadow:0 0 18px #fdd8b464}
+.music-hint {line-height:1.7;font-size:12px;margin:10px 0 16px;color:var(--muted)}
+.score-settings {display:grid;grid-template-columns:1.35fr .9fr 1fr;gap:10px}
+.score-settings label {font-size:13px;font-weight:600}
+.score-settings :is(input,select) {height:43px;display:block;min-width:0;width:100%;padding:0 10px;font-size:14px;line-height:1.5;background:white;color:var(--ink);margin-top:6px;font-weight:400;border:1px solid #c6d6d5;border-radius:8px}
+#sheetCode {letter-spacing:2px;font-family:Consolas,monospace}
+#composer .music-problem {color:#ae3925;margin:6px 0 0;font-size:13px}
+.score-actions {gap:8px;margin-top:20px}
+.score-actions .btn {padding:9px 15px;font-size:14px}
+#applyMusic {margin-left:auto}
+@media(min-width:601px) and (max-width:840px) {
+  .site-public .topbar {gap:10px}
+  .site-public .topbar nav {gap:6px}
+  .site-public .topbar nav a {font-size:13px;padding-inline:3px}
+}
+@media(max-width:600px) {
+  .km-strip {padding:9px 10px;gap:9px;border-radius:11px;margin-top:8px}
+  #listenMusic {width:34px;height:34px}
+  .km-track-name strong {font-size:13px}
+  .km-track-name span {font-size:10px}
+  .km-bars {max-width:105px}
+  .km-bars i {width:3px;height:calc(2.5px + var(--tone) * 2.8px)}
+  .km-strip-action {gap:5px;font-size:12px;padding:7px 8px}
+  .site-public .nav-long {display:none}
+  .site-public .nav-short {display:inline}
+  .site-public .topbar nav {gap:1px}
+  .site-public .topbar nav .quick-preview {font-size:11px;white-space:nowrap}
+  .studio .design-choice > span {padding:4px 6px}
+  .studio .designs {gap:6px}
+  .studio .design-choice img {aspect-ratio:1.22}
+  dialog#composer {padding:17px 15px}
+  .roll {padding:10px 9px 5px;gap:4px}
+  .score-settings {gap:6px;grid-template-columns:minmax(0,1.31fr) minmax(0,.91fr) minmax(0,1.07fr)}
+  .score-settings :is(input,select) {padding:0 4px;font-size:13px}
+  #sheetCode {letter-spacing:1px}
+  .score-actions .btn {padding:9px 8px;font-size:13px}
+}
+@media(max-width:370px) {
+  .km-strip-action svg {display:none}
+  .studio .design-choice > span {padding:4px}
+  .studio .designs {gap:4px}
+  .studio .design-choice span svg {width:11px;height:11px}
+  .site-public .topbar nav .quick-preview {font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce) {.km-lights i, .km-bars i {transition:none!important}}
