@@ -20,20 +20,27 @@ function card_design($value, $fallback = 'classic')
     return is_string($value) && isset(CARD_DESIGNS[$value]) ? $value : $fallback;
 }
 
-function draw_fitted_line($img, $text, $font, $size, $x, $y, $width, $color)
+function draw_fitted_line($img, $text, $font, $size, $x, $y, $width, $color, &$usedSize = null)
 {
     if ($text === '') {
         return 0;
     }
     $size = fit_size($text, $font, $size, $width, 8);
+    $usedSize = $size;
     $box = imagettftext($img, $size, 0, $x, $y, $color, $font, $text);
     return $box ? $box[2] - $x : 0;
 }
 
-function draw_scenic_card($data, $theme, $design, $vip, $back, $avatarFile = '', $showBarcode = true)
+function draw_scenic_card($data, $theme, $design, $vip, $back, $avatarFile = '', $showBarcode = true, $observe = null, $portraitZoom = 1)
 {
     $plate = $design === 'sound' && $back ? 'sound_back' : $design;
-    $image = scenery_plate($plate, $theme, $vip);
+    $image = scenery_plate($plate, $theme, $vip, $observe);
+    return draw_scenic_details($image, $data, $theme, $design, $vip, $back, $avatarFile, $showBarcode, $observe, $portraitZoom);
+}
+
+/** 在底图上叠放名片内容。实验室让正背面共用同一次绘制的空底图。 */
+function draw_scenic_details($image, $data, $theme, $design, $vip, $back, $avatarFile, $showBarcode, $observe = null, $portraitZoom = 1)
+{
     if ($design === 'sound') km_draw_sound($image, $data, $theme, $back, $vip);
     $hills = $design === 'hills';
     $dark = card_mix_color($theme['dark'], $theme['main'], .24);
@@ -48,16 +55,19 @@ function draw_scenic_card($data, $theme, $design, $vip, $back, $avatarFile = '',
     $top = $back ? 201 : 234;
 
     if (!$back && $avatarFile !== '') {
-        $portrait = circle_avatar($avatarFile, 140);
+        $portrait = circle_avatar($avatarFile, 140, $portraitZoom);
         if ($portrait) {
             imagefilledellipse($image, 175, 183, 157, 157, card_color($image, array(255, 252, 243), 24));
             imagecopy($image, $portrait, 105, 113, 0, 0, 140, 140);
             imagedestroy($portrait);
             $x = 282;
+        } elseif ($observe) {
+            throw new DomainException('无法读取这张图片，换一张试试。');
         }
     }
+    if ($observe) $observe(4, $image);
     $name = $data['name'];
-    $nameWidth = draw_fitted_line($image, $name, $type, $back ? 63 : ($hills ? 85 : 71), $x - 6, $top, 693 - $x, $ink);
+    $nameWidth = draw_fitted_line($image, $name, $type, $back ? 63 : ($hills ? 85 : 71), $x - 6, $top, 693 - $x, $ink, $nameSize);
     if ($hills) {
         $stampX = $x + $nameWidth + 22;
         $stampY = $top - ($back ? 65 : 79);
@@ -72,6 +82,11 @@ function draw_scenic_card($data, $theme, $design, $vip, $back, $avatarFile = '',
         imagefilledellipse($image, 186, $top + 42, 7, 7, $spot);
     }
 
+    if ($observe) {
+        // 与 fit_size 的度量保持一致，不把字形左侧留白算入文字宽度。
+        $bounds = imagettfbbox($nameSize, 0, $type, $name);
+        $observe(5, $image, array('size'=>$nameSize, 'width'=>$bounds[2] - $bounds[0], 'limit'=>693 - $x));
+    }
     if ($back) {
         $fields = array('专业' => $data['major'], '班级' => $data['class_name'], '学号' => $data['student_no']);
         $y = 298;
@@ -104,6 +119,7 @@ function draw_scenic_card($data, $theme, $design, $vip, $back, $avatarFile = '',
         }
         draw_fitted_line($image, $data['motto'], $hills ? font_path('calligraphy') : $regular, $hills ? 30 : 23, 103, 510, 615, $ink);
     }
+    if ($observe) $observe(6, $image);
     if ($vip) {
         $metal = card_color($image, $hills ? array(186, 144, 84) : array(214, 237, 246), 38);
         imagerectangle($image, 32, 32, 1467, 867, $metal);

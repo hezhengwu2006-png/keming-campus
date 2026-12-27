@@ -78,7 +78,11 @@ site_header($pageTitle, 'index');
     <div class="studio-heading">
       <h1><?php echo e($pageTitle); ?></h1>
       <?php if (PHP_SAPI === 'cli-server' && getenv('KEMING_INSTANCE_ID') === substr(hash('sha256', __DIR__), 0, 16)): ?>
+        <div class="campus-tools" role="group" aria-label="校园工具">
+        <a href="lab.php"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8m-6 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>名片实验室</a>
+        <a href="batch.php"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v13H3zM6 20h12M6 7h4v5H6zM14 8h4m-4 4h3"/></svg>全班制卡</a>
         <a class="stage-entry" href="stage.php" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4M3 15v4a2 2 0 0 0 2 2h4m6 0h4a2 2 0 0 0 2-2v-4M2 12h20M7 7h4m2 10h4"/></svg>现场扫码</a>
+        </div>
       <?php endif; ?>
       <div class="draft-feedback" id="draftFeedback" hidden>
         <span id="draftStatus" role="status"></span>

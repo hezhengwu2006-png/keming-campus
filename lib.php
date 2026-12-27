@@ -255,7 +255,7 @@ function round_stroke($img, $x1, $y1, $x2, $y2, $r, $color)
 }
 
 /** 按边长居中裁成正方形 */
-function square_avatar($tmpFile, $size)
+function square_avatar($tmpFile, $size, $zoom = 1)
 {
     if (!$tmpFile || !file_exists($tmpFile)) {
         return null;
@@ -275,7 +275,7 @@ function square_avatar($tmpFile, $size)
     }
     $sw = imagesx($src);
     $sh = imagesy($src);
-    $side = min($sw, $sh);
+    $side = max(1, (int) (min($sw, $sh) / max(1, $zoom)));
     $sx = (int)(($sw - $side) / 2);
     $sy = (int)(($sh - $side) / 2);
 
@@ -286,9 +286,9 @@ function square_avatar($tmpFile, $size)
 }
 
 /** 把方形头像裁成圆形（逐像素遮罩），返回带透明通道的图 */
-function circle_avatar($file, $diameter)
+function circle_avatar($file, $diameter, $zoom = 1)
 {
-    $sq = square_avatar($file, $diameter);
+    $sq = square_avatar($file, $diameter, $zoom);
     if (!$sq) {
         return null;
     }

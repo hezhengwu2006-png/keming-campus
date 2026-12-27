@@ -2,12 +2,13 @@
 /** 只缓存空白风景，所有个人信息在渲染时叠加。 */
 require_once __DIR__ . '/lib.php';
 
-function scenery_plate($style, $theme, $premium)
+function scenery_plate($style, $theme, $premium, $observe = null)
 {
     $variant = array($style, $theme, $premium, filemtime(__FILE__), $style === 'city' ? filemtime(__DIR__ . '/skyline.php') : 0);
     if ($style === 'sound' || $style === 'sound_back') $variant[] = filemtime(__DIR__ . '/sound_art.php');
     $file = sys_get_temp_dir() . '/keming-' . hash('sha256', serialize($variant)) . '.png';
-    if (is_file($file)) {
+    // 实验室要看见每一层的绘制过程，跳过空底图缓存。
+    if (!$observe && is_file($file)) {
         $cached = @imagecreatefrompng($file);
         if ($cached && imagesx($cached) === 1500 && imagesy($cached) === 900) {
             return $cached;
@@ -15,6 +16,7 @@ function scenery_plate($style, $theme, $premium)
     }
     $image = imagecreatetruecolor(1500, 900);
     imageantialias($image, true);
+    if ($observe) $observe(1, $image);
     if ($style === 'sound' || $style === 'sound_back') {
         require_once __DIR__ . '/sound_art.php';
         km_sound_plate($image, $theme, $premium, $style === 'sound_back');
@@ -22,9 +24,13 @@ function scenery_plate($style, $theme, $premium)
         require_once __DIR__ . '/skyline.php';
         draw_city_dusk($image, $theme, $premium);
     } elseif ($style === 'orbit') {
-        draw_orbit_sky($image, $theme, $premium);
+        draw_orbit_sky($image, $theme, $premium, $observe);
     } else {
-        draw_mountain_lake($image, $theme, $premium);
+        draw_mountain_lake($image, $theme, $premium, $observe);
+    }
+    if ($observe) {
+        $observe(3, $image);
+        return $image;
     }
     $temp = $file . '.' . bin2hex(random_bytes(5));
     if (@imagepng($image, $temp, 2)) {
@@ -126,7 +132,7 @@ function scenery_polygon($image, $points, $color)
     }
 }
 
-function draw_mountain_lake($img, $theme, $premium)
+function draw_mountain_lake($img, $theme, $premium, $observe = null)
 {
     $random = scenery_random(37102);
     $main = $theme['main'];
@@ -137,6 +143,7 @@ function draw_mountain_lake($img, $theme, $premium)
     $water = card_mix_color($paper, $main, .29);
     v_gradient($img, 0, 0, 1499, 631, card_mix_color($paper, $main, .08), $paper);
     v_gradient($img, 0, 632, 1499, 899, $mist, $water);
+    if ($observe) $observe(2, $img);
     glow($img, 1105, 276, 460, array(255, 223, 172), 125, 42);
     imagefilledellipse($img, 1118, 237, 180, 180, card_color($img, $sun));
     for ($i = 0; $i < 55; $i++) {
@@ -216,7 +223,7 @@ function draw_mountain_lake($img, $theme, $premium)
     }
 }
 
-function draw_orbit_sky($img, $theme, $premium)
+function draw_orbit_sky($img, $theme, $premium, $observe = null)
 {
     $random = scenery_random(455);
     $main = $theme['main'];
@@ -224,6 +231,7 @@ function draw_orbit_sky($img, $theme, $premium)
     $dark = card_mix_color($theme['dark'], array(8, 15, 44), .47);
     $light = card_mix_color($main, array(201, 252, 255), .66);
     v_gradient($img, 0, 0, 1499, 899, $dark, card_mix_color($dark, $main, .32));
+    if ($observe) $observe(2, $img);
     glow($img, 1194, 430, 810, $main, 125, 54);
     glow($img, 1194, 487, 481, $light, 124, 46);
     glow($img, 348, 985, 485, $accent, 125, 19);

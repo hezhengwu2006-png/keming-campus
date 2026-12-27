@@ -2,7 +2,7 @@
 setlocal EnableExtensions DisableDelayedExpansion
 chcp 65001 >nul
 pushd "%~dp0" || exit /b 1
-title KeMing 3.3 Rehearsal
+title KeMing 4.0 Rehearsal
 echo.
 echo   刻名   /   本机同屏彩排
 echo   单独启动时仅限这台电脑。若已有会场运行，则打开原会场的彩排视图。

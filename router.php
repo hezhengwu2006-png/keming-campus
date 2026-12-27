@@ -18,12 +18,12 @@ $routes = array(
     '/index.php','/stage.php','/preview.php','/barcode.php','/captcha.php','/make.php','/card.php','/motion.php','/print.php','/gallery.php',
     '/my_cards.php','/material.php','/card_image.php','/account.php','/member_card.php','/vip.php','/student.php',
     '/admin_orders.php','/admin_students.php','/pay.php','/pay_submit.php','/order_create.php',
-    '/delete.php','/notify.php','/concert.php','/exchange.php','/paper.php',
+    '/delete.php','/notify.php','/concert.php','/exchange.php','/paper.php','/lab.php','/batch.php',
 );
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: same-origin');
 header('X-Frame-Options: SAMEORIGIN');
-header('X-Keming-Edition: 3');
+header('X-Keming-Edition: 4');
 header('X-Keming-Instance: ' . substr(hash('sha256', __DIR__), 0, 16));
 if (in_array($path, $routes, true) && is_file(__DIR__ . $path)) {
     $_SERVER['SCRIPT_NAME'] = $path;
