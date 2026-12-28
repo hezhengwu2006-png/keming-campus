@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>六项功能预览 · 刻名 4.0</title>
+<title>六项功能预览 · 刻名 4.1</title>
 <link rel="icon" href="../lan/shared/icon.png">
 <style>
 *{box-sizing:border-box}
@@ -155,7 +155,7 @@ function display(){
   current=index;
   previous.disabled=index===0;next.disabled=index===sections.length-1;
   if(document.activeElement?.tagName==='VIDEO')document.activeElement.blur();
-  document.title=sections[index].querySelector('h1').textContent+' · 刻名 4.0 预览';
+  document.title=sections[index].querySelector('h1').textContent+' · 刻名 4.1 预览';
   window.scrollTo(0,0);
 }
 function jump(index){

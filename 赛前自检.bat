@@ -2,9 +2,9 @@
 setlocal EnableExtensions DisableDelayedExpansion
 chcp 65001 >nul
 pushd "%~dp0" || exit /b 1
-title KeMing 4.0 Check
+title KeMing 4.1 Check
 echo.
-echo   刻名 4.0   /   赛前自检
+echo   刻名 4.1   /   赛前自检
 echo   仅在这台电脑测试。请勿关掉窗口，通常需要十几秒。
 echo.
 echo   [1/5] PHP 和扩展

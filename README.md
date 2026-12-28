@@ -1,12 +1,25 @@
-# 刻名 4.0 · 星际校园
+# 刻名 4.1 · 星际校园
 
 **先完整解压，然后打开 [决赛上手](00-决赛上手.html)。** 可打印 [一页彩排卡](docs/一页彩排卡.pdf) 带到现场。若教室限制程序运行，[六项功能预览](docs/六项功能预览.html) 可以直接展示示例画面与两段无声短片。电脑同时负责 PHP 绘图和主持互动，手机用浏览器入场。在允许设备互访的可信热点下，整场展示无需外网、VPN 或在线账号。
+
+## 先试一次双面样式对比
+
+启动「一键打开刻名.bat」，点「填入示例」，然后点「对比样式」。点任一张名片，两张会同时翻面。点「采用云山」试用新样式，按 Ctrl + Z 回到音潮。这段演示无需登录，不占生成额度。
+
+![用同一份资料对比音潮和云山的名片正面](docs/样式对比.png)
+
+- [电脑工作台](docs/工作台.png)可撤销或重做最近 40 步修改。头像与撤销历史仅在本页保留。刷新后可从本机草稿继续编辑文字、配色、样式和旋律。
+- 画廊可以整页切换正反面，下载和在新标签页打开会跟随所选面。筛选结果的数量与当前显示的作品一致。
+- [手机制卡](docs/手机版.png)与全息离线页显示六款模板缩略图。详细操作和切回旧版的方法见 [4.1 更新说明](docs/4.1更新说明.txt)。
+
+## 课堂与比赛
 
 ![电脑投影中的本机彩排界面](docs/preview.png)
 
 | 现场目标 | 入口 | 可展示的操作 |
 | --- | --- | --- |
 | 检查便携包 | 赛前自检.bat | 内置 PHP、双面预览、手机入口、组队、投票、模板和离线页 |
+| 双面样式对比 | 一键打开刻名.bat → 填入示例 → 对比样式 | 选择另一款样式，同步翻面，采用后可撤销 |
 | 名片解剖实验室 | 一键打开刻名.bat → 名片实验室 | 播放 8 步 GD 绘图，试长姓名，看字号、源码和耗时 |
 | 全班制卡 | 一键打开刻名.bat → 全班制卡 | 用示例名册，或导入 XLSX / CSV，按学号匹配照片，导出双面图片 ZIP、A4 PDF 和 VCF 通讯录 |
 | 星光搭子 | 开启局域网展示.bat → 星光搭子 | 选择双人互助或四人实训，组员确认后查看会合码并保存纪念卡 |
@@ -27,7 +40,7 @@
 - 启动和清理由 lan/launch.php 负责。lan/system 处理入场、会话和课堂互动，lan/host 为大屏，lan/guest 为手机。离线全息名片由 tools/build_hologram.php 根据手机端文件生成。lan/host/sky.png 是 AI 生成的背景，lan/guest/plates/night.webp 是其网页副本。二维码库及字体许可随包保留。
 
 
-## 原版工作台和音乐体验
+## 工作台和音乐体验
 
 面向 PHP 图形图像实训的本机演示网站。五款双面名片由 PHP GD 在本地绘制。浏览器负责编辑、头像裁剪、翻面、合成声音、识别乐谱和录制合奏。项目不依赖在线字体、CDN 或数据库服务。
 
@@ -54,6 +67,7 @@
 离线入口包含音乐名片、手绘乐票、纸卡听谱、乐票短片导入和班级星图。名单只在当前页面内临时存在，关闭浏览器后清空。完整网站的账号、会员、后台和正式 PHP 制卡功能仍由带运行时的完整包提供。
 
 「一键打开刻名.bat」现在会先检测 PHP。检测失败时会提示可安装包内运行库，并自动打开离线体验馆，因此现场只记住这一个启动文件即可。
+
 ## 快速运行
 
 1. 在 64 位 Windows 电脑上完整解压。请用可写目录，保留 runtime、fonts、assets、data、tools 和 uploads 的相对位置。
@@ -100,6 +114,7 @@
 | 文件 | 用途 |
 | --- | --- |
 | index.php、assets/studio.js、assets/portrait.js | 工作台、实时预览和头像裁剪 |
+| assets/worktop.js、assets/preview.js、assets/card-draft.js | 撤销与重做、双面样式对比和本机草稿 |
 | card_input.php、preview.php、make.php | 表单规范、预览、正式生成 |
 | designs.php、scenery.php、skyline.php、lib.php、member_card.php | GD 排版、风景、印章、会员细节与条形码 |
 | card_storage.php、card_image.php、card.php | 作品版本、归属校验、私密与公开图片 |
@@ -129,4 +144,4 @@
 
 ## 字体与许可
 
-随包保留 Ma Shan Zheng、Noto Sans SC 的 SIL Open Font License 文本，见 fonts 目录。Windows 可用时会选择系统中文和等宽字体。PHP 的许可及附带组件说明在 runtime/license.txt 和 runtime/readme-redist-bins.txt。本地二维码生成器使用 Kazuhiko Arase 的 QR Code Generator for JavaScript 1.4.4，MIT 许可见 assets/qrcode-LICENSE.txt。上传头像和其他素材请确认拥有使用授权。
+界面在本地加载 Figtree，SIL Open Font License 文本见 assets/OFL.txt。随包保留 Ma Shan Zheng、Noto Sans SC 的 SIL Open Font License 文本，见 fonts 目录。Windows 可用时会选择系统中文和等宽字体。PHP 的许可及附带组件说明在 runtime/license.txt 和 runtime/readme-redist-bins.txt。本地二维码生成器使用 Kazuhiko Arase 的 QR Code Generator for JavaScript 1.4.4，MIT 许可见 assets/qrcode-LICENSE.txt。上传头像和其他素材请确认拥有使用授权。

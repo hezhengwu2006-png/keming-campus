@@ -53,7 +53,7 @@
         $('seek').value = n;
         $('seek').setAttribute('aria-valuetext', '第 ' + n + ' 步，' + buttons[n - 1].textContent);
         buttons.forEach((btn, i) => btn.setAttribute('aria-current', n === i + 1 ? 'step' : 'false'));
-        $('stepNo').textContent = 'STEP 0' + n + ' / 08';
+        $('stepNo').textContent = '第 ' + n + ' 步，共 ' + buttons.length + ' 步';
         $('time').textContent = batch.ms[n - 1].toFixed(2) + ' ms';
         [$('title').textContent, $('note').textContent] = lessons(batch)[n - 1];
         highlight(batch.sources[n - 1]);

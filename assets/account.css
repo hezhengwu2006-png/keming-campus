@@ -14,19 +14,19 @@
 
 .account-visual {
   position:relative; min-height:490px; isolation:isolate; overflow:hidden;
-  background:radial-gradient(ellipse at 90% 12%,#fbf4e2 0%,transparent 54%),
-             linear-gradient(140deg,#e0efeb,#b8d4d0);
+  background:radial-gradient(ellipse at 100% 0%,#5397a4 0%,transparent 65%),linear-gradient(145deg,#203e60,#102237);
 }
 .account-visual:before {
   content:""; position:absolute; inset:0;
-  background:radial-gradient(#638e8f4a .8px,transparent 1px) 50% 50% / 17px 17px;
+  background:radial-gradient(#ecfcff55 .8px,transparent 1px) center / 21px 21px;
+  mask-image:linear-gradient(145deg,black,transparent 54%,black);
 }
 .account-example {
   position:absolute; display:block; width:76%; aspect-ratio:5/3;
   border-radius:12px; box-shadow:0 17px 35px -5px #122c335e,0 3px 6px #122c331a;
 }
-.example-city { left:9%; bottom:43%; transform:rotate(-10deg); }
-.example-hills { right:8%; top:46%; transform:rotate(9deg); }
+.example-city { left:8%; bottom:44%; transform:rotate(-8deg); }
+.example-hills { right:8%; top:46%; transform:rotate(6deg); }
 .account-panel { min-width: 0; align-self: center; padding: 34px clamp(24px, 4.4vw, 52px); }
 .account-page .account-panel h1 {
   margin: 0 0 19px;
@@ -36,13 +36,7 @@
 
 .account-mode {
   display: inline-flex;
-  padding: 3px 9px;
-  margin: 0 0 8px;
-  border-radius: 6px;
-  background: #eaf3ed;
-  color: #2b594a;
-  font-size: 12px;
-  font-weight: 700;
+  margin:0 0 6px;color:var(--muted);font-size:14px;font-weight:500;
 }
 
 .account-tabs {
@@ -52,7 +46,7 @@
   margin-bottom: 18px;
   padding: 3px;
   border-radius: 10px;
-  background: #edf3ee;
+  background: #ecf1f7;
 }
 .account-tabs a {
   display: flex;
@@ -64,7 +58,7 @@
   font-weight: 600;
 }
 .account-tabs a[aria-current="page"] {
-  border-color: #d7e5db;
+  border-color: #d7e5f0;
   background: #fff;
   box-shadow: 0 2px 7px rgb(25 68 50 / .06);
 }
@@ -109,7 +103,7 @@
   padding: 14px 16px;
   border: 1px solid #dce6dd;
   border-radius: 10px;
-  background: #f4f8f4;
+  background: #f3f6fa;
 }
 .account-detail dt { color: var(--muted); font-size: 12px; }
 .account-detail dd { margin: 1px 0 0; font-size: 19px; font-weight: 700; overflow-wrap: anywhere; }
@@ -120,9 +114,10 @@
 .account-logout .btn { width: 100%; }
 
 @media (max-width: 680px) {
-  .account-page { align-content: start; }
+  .account-page {align-content:start;padding:16px var(--gutter) 30px}
+  .account-mode {font-size:12px}
   .account-shell { grid-template-columns: 1fr; max-width: 475px; border-radius: 17px; }
-  .account-visual { min-height:133px; }
+  .account-visual {min-height:clamp(98px,27vw,133px)}
   .account-example { width:min(50%,167px); border-radius:7px; }
   .example-city { left:16%; bottom:18%; }
   .example-hills { right:16%; top:23%; }

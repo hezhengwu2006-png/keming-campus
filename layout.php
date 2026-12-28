@@ -32,15 +32,17 @@ function site_header($title, $page, $showLogout = false)
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title><?php echo e($title . ' · ' . brand() . ' 4.0 星际校园'); ?></title>
+<title><?php echo e($title . ' · ' . brand() . ' 4.1 星际校园'); ?></title>
 <link rel="icon" type="image/png" sizes="180x180" href="<?php echo e(SITE_ICON); ?>">
 <link rel="apple-touch-icon" sizes="180x180" href="<?php echo e(SITE_ICON); ?>">
+<link rel="stylesheet" href="assets/font.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/edition.css">
 <link rel="stylesheet" href="assets/resonance.css">
 <?php if ($page==='index'||$page==='concert'): ?><link rel="stylesheet" href="assets/paper.css"><?php endif; ?>
 <?php if ($page==='concert'): ?><link rel="stylesheet" href="assets/ticket.css"><?php endif; ?>
-<meta name="theme-color" content="#0a655d">
+<link rel="stylesheet" href="assets/campus.css">
+<meta name="theme-color" content="#102338">
 <?php if ($page === 'index'): ?>
 <link rel="stylesheet" href="assets/create.css">
 <?php elseif (in_array($page,['concert','exchange','batch'],true)): ?>

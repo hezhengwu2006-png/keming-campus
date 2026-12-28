@@ -52,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <meta name="theme-color" content="#081322">
 <title>名片解剖实验室 · 刻名</title>
 <link rel="icon" href="assets/keming-tech-icon.png">
+<link rel="stylesheet" href="assets/font.css">
 <link rel="stylesheet" href="assets/lab.css">
 <script defer src="assets/lab.js"></script>
 </head>
@@ -98,7 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
       </section>
       <section class="inspector" aria-label="代码与性能">
-        <div class="step-row"><strong id="stepNo">STEP 08 / 08</strong><span id="time"></span></div>
+        <div class="step-row"><strong id="stepNo">第 8 步，共 8 步</strong><span id="time"></span></div>
         <h2 id="title" aria-live="polite">编码双面名片</h2>
         <p id="note">拖动进度条，查看 PHP 如何绘制每一层。</p>
         <div class="source">

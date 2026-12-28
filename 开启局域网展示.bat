@@ -2,7 +2,7 @@
 setlocal EnableExtensions DisableDelayedExpansion
 chcp 65001 >nul
 pushd "%~dp0" || exit /b 1
-title KeMing 4.0 LAN
+title KeMing 4.1 LAN
 echo.
 echo   刻名   /   正在准备现场星图
 echo   仅在可信网络使用。手机和电脑需连接到同一个可互访的热点或 Wi-Fi。

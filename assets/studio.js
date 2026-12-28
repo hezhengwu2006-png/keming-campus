@@ -28,16 +28,23 @@
     find('mottoCount').textContent = Array.from(field('motto').value).length + ' / 28';
     const swatch = form.querySelector('input[name="theme"]:checked');
     find('colorName').textContent = swatch.dataset.name;
+    board.dataset.design = field('design').value;
   }
 
+  // 两种预览都使用制作页的同一份字段，验证码和草稿令牌只在生成时提交。
+  function previewData() {
+    const data = new FormData(form);
+    data.delete('captcha');
+    data.delete('draft_token');
+    return data;
+  }
+  form.previewData = previewData;
   async function render() {
     clearTimeout(timer);
     pendingDialogText.hidden = true;
     warning.hidden = true;
     const empty = fields.every(name => !field(name).value.trim());
-    const data = new FormData(form);
-    data.delete('captcha');
-    data.delete('draft_token');
+    const data = previewData();
     board.setAttribute('aria-busy', 'true');
     status.textContent = '绘制中…';
     try {
@@ -110,6 +117,25 @@
   }
   placeShortcut();
   phone.addEventListener('change', placeShortcut);
+  // 移动端切换输入框或唤起软键盘时，为底栏和屏幕键盘都留出空间。
+  let focusFrame;
+  function revealField() {
+    if (!phone.matches) return;
+    cancelAnimationFrame(focusFrame);
+    focusFrame = requestAnimationFrame(() => {
+      const active = document.activeElement;
+      if (!form.contains(active) || !active.matches('input[type=text], textarea')) return;
+      const view = window.visualViewport;
+      const top = (view?.offsetTop || 0) + 16;
+      const bottom = Math.min(nav?.getBoundingClientRect().top ?? innerHeight,
+        (view?.offsetTop || 0) + (view?.height || innerHeight)) - 16;
+      const rect = active.getBoundingClientRect();
+      if (bottom - top < rect.height || (rect.top >= top && rect.bottom <= bottom)) return;
+      window.scrollBy(0, rect.top + rect.height / 2 - (top + bottom) / 2);
+    });
+  }
+  form.addEventListener('focusin', revealField);
+  window.visualViewport?.addEventListener('resize', revealField);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => {
       scrolled = entries[0].boundingClientRect.bottom <= 0;

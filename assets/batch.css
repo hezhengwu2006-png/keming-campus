@@ -1,4 +1,11 @@
-.batch {max-width:1240px}
+.batch {max-width:var(--campus-width);padding-inline:var(--gutter)}
+.site-page .batch h1 {font-size:clamp(24px,2.1vw,29px)}
+.batch .bt-output {box-shadow:var(--shadow-md)}
+.batch .bt-output .bt-stage {margin:16px auto 18px}
+.batch .bt-output .bt-stage .face {border-radius:10px}
+.batch .bt-output .bt-stage .face img {display:block}
+.bt-grid .bt-scroll {border-color:var(--line)}
+.bt-grid .bt-ok {font-weight:560}
 .batch h1 {margin:6px 0 0;line-height:1.25;letter-spacing:.02em}
 .bt-head,.bt-bar,.bt-picks,.bt-export,.bt-check,.bt-privacy,.bt-import button,#btWork {display:flex;align-items:center}
 .bt-head,.bt-bar {justify-content:space-between;gap:10px}
@@ -15,14 +22,14 @@
 .bt-import,.bt-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .bt-import {margin:18px 0}
 .bt-import button {gap:12px;min-height:85px;padding:12px 16px;text-align:left;background:#eef7f5;color:var(--teal-deep);border:1px dashed #b5d6d0;border-radius:12px;font-weight:600}
-.bt-import button:first-child {background:linear-gradient(115deg,#103c42,#096963);color:white;border:0}
-.bt-import button:first-child:hover {background:#0c4445}
+.bt-import button:first-child {background:#112940;color:white;border:0}
+.bt-import button:first-child:hover {background:#234663}
 .bt-import button:nth-child(2):hover:not(:disabled) {border-color:var(--teal)}
 .bt-import small {display:block;font-size:12px;font-weight:400;opacity:.87}
 .bt-scroll {position:relative;max-height:231px;border-block:1px solid var(--line);overflow:auto;scrollbar-width:thin}
 .bt-summary {margin-bottom:4px;color:var(--muted);font-size:13px}
 .batch table {width:100%;border-collapse:collapse;text-align:left;font-size:13px;table-layout:fixed}
-.batch th {position:sticky;top:0;background:#f3f7f6;font-weight:500;color:#52696b}
+.batch th {position:sticky;top:0;background:#f3f6fa;font-weight:500;color:#465f73}
 .batch th,.batch td {padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .batch th:first-child {width:27%}
 .batch th:nth-child(2) {width:38%}
@@ -65,6 +72,28 @@
 #btStatus.bt-warn {background:#ffefe8}
 #btWork {margin-top:8px}
 #btWork progress {flex:1;min-width:0;accent-color:var(--teal)}
+@media(min-width:851px) and (max-height:900px){
+  .site-page .batch {padding-top:18px}
+  .bt-head {margin-bottom:16px}
+  .batch .card {padding:20px}
+  .bt-import {margin:14px 0}
+  .bt-import button {min-height:70px}
+  .batch .bt-output .bt-stage {max-width:calc((100vh - 382px)*5/3);min-width:min(100%,360px)}
+  .bt-check {margin:12px 0 14px}
+  .bt-export {padding-top:14px}
+}
+@media(min-width:851px) and (max-height:790px){
+  .site-page .batch {padding-top:12px}
+  .bt-head {margin-bottom:12px}
+  .batch .card {padding:16px 18px}
+  .bt-import button {min-height:63px}
+  .bt-import {margin:12px 0}
+  .batch th,.batch td {padding-block:7px}
+  .batch .bt-output .bt-stage {max-width:calc((100vh - 414px)*5/3);margin-block:12px}
+  .bt-grid .bt-privacy {padding-bottom:2px}
+  .bt-check {margin:11px 0}
+  .bt-export {padding-top:12px}
+}
 @media(max-width:1000px){
   .bt-grid {gap:14px}
   .bt-import button {padding:11px;gap:6px}

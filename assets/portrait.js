@@ -37,6 +37,7 @@
   form.appendChild(result);
   picker.addEventListener('input', event => event.stopPropagation());
   let original;
+  let cropSource;
   let saved;
   let crop;
   let position = null;
@@ -62,8 +63,9 @@
     ctx.drawImage(crop, -w / 2, -h / 2, w, h);
     ctx.restore();
   }
-  function open(image, initial) {
+  function open(image, file, initial) {
     crop = image;
+    cropSource = file;
     position = initial ? {...initial} : {turns: 0, zoom: 1, x: 0, y: 0};
     slider.value = position.zoom;
     showWarning('');
@@ -71,7 +73,7 @@
     draw();
     dialog.showModal();
   }
-  function update() {
+  function update(announce = true) {
     if (objectUrl) URL.revokeObjectURL(objectUrl);
     const file = result.files[0];
     thumb.hidden = !file;
@@ -85,11 +87,23 @@
       thumb.removeAttribute('src');
     }
     node('avatarPick').textContent = (file || clearOriginal) ? '更换头像' : '上传头像';
-    form.dispatchEvent(new Event('photochange'));
+    if (announce) form.dispatchEvent(new Event('photochange'));
   }
-  picker.addEventListener('change', async () => {
-    const file = picker.files[0];
-    picker.value = '';
+  // 历史只引用页面内的原文件和裁剪结果，不长期保留解码后的大图。
+  form.portraitHistory = {
+    read: () => original ? { original, saved, file: result.files[0] } : null,
+    restore(snapshot) {
+      job++;
+      original = snapshot?.original;
+      saved = snapshot?.saved;
+      const transfer = new DataTransfer();
+      if (snapshot) transfer.items.add(snapshot.file);
+      result.files = transfer.files;
+      showWarning('');
+      update(false);
+    }
+  };
+  async function prepare(file, initial) {
     if (!file) return;
     const current = ++job;
     if (!['image/jpeg','image/png','image/gif'].includes(file.type)) return showWarning('请选择 JPG、PNG 或 GIF 图片。');
@@ -101,12 +115,17 @@
       await image.decode();
       if (current !== job) return;
       if (image.naturalWidth * image.naturalHeight > 32000000) return showWarning('请先缩小照片尺寸。');
-      open(image);
+      open(image, file, initial);
     } catch (error) {
       showWarning('无法读取这张照片，请重新选择。');
     } finally {
       URL.revokeObjectURL(url);
     }
+  }
+  picker.addEventListener('change', () => {
+    const file = picker.files[0];
+    picker.value = '';
+    prepare(file);
   });
   canvas.addEventListener('pointerdown', event => {
     if (!event.isPrimary) return;
@@ -142,7 +161,7 @@
     [position.x, position.y] = [-position.y, position.x];
     draw();
   });
-  node('recrop').addEventListener('click', () => open(original, saved));
+  node('recrop').addEventListener('click', () => prepare(original, saved));
   node('removePhoto').addEventListener('click', () => {
     job++;
     original = saved = null;
@@ -150,7 +169,7 @@
     showWarning('');
     update();
   });
-  dialog.addEventListener('close', () => { job++; crop = null; });
+  dialog.addEventListener('close', () => { job++; crop = cropSource = null; });
   accept.addEventListener('click', () => {
     const current = ++job;
     accept.disabled = true;
@@ -165,7 +184,7 @@
       const transfer = new DataTransfer();
       transfer.items.add(new File([blob], 'portrait.jpg', {type: blob.type}));
       result.files = transfer.files;
-      original = crop;
+      original = cropSource;
       saved = coords;
       dialog.close();
       update();

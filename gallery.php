@@ -65,7 +65,7 @@ site_header('作品画廊', 'gallery');
   <div class="hero hero-with-action">
     <div>
       <h1>作品画廊</h1>
-      <p><?php echo count($works); ?> 件公开作品 · <?php echo count($examples); ?> 张样片</p>
+      <p id="galleryCount" role="status"><?php echo count($works); ?> 件公开作品 · <?php echo count($examples); ?> 张样片</p>
     </div>
     <div class="inline-tools">
       <button class="btn ghost" type="button" id="startShow"><?php echo ui_icon('play',16); ?>放映</button>
@@ -83,12 +83,18 @@ site_header('作品画廊', 'gallery');
         <button type="button" data-view="<?php echo $key; ?>" aria-pressed="<?php echo $view === $key ? 'true' : 'false'; ?>"><?php echo $name; ?></button>
       <?php endforeach; ?>
     </div>
-    <select id="styleFilter" aria-label="筛选名片样式">
+    <div class="gallery-view">
+      <div class="side-toggle" id="galleryFaces" role="group" aria-label="切换画廊正反面" hidden>
+        <button type="button" data-face="front" aria-pressed="true">正面</button>
+        <button type="button" data-face="back" aria-pressed="false">背面</button>
+      </div>
+      <select id="styleFilter" aria-label="筛选名片样式">
       <option value="all">全部样式</option>
       <?php foreach (CARD_DESIGNS as $key => $label): ?>
         <option value="<?php echo e($key); ?>"><?php echo e($label); ?></option>
       <?php endforeach; ?>
-    </select>
+      </select>
+    </div>
   </div>
   <nav class="filters gallery-filters" aria-label="按配色筛选">
     <a class="chip <?php echo $filter === 'all' ? 'on' : ''; ?>" href="gallery.php" data-tone="all"<?php echo $filter === 'all' ? ' aria-current="page"' : ''; ?>>全部配色</a>
@@ -114,6 +120,7 @@ site_header('作品画廊', 'gallery');
            aria-label="预览<?php echo e($title); ?>" data-card-label="<?php echo e($title); ?>" data-card-info="<?php echo e($file['info']); ?>"
            data-card-back="<?php echo e($file['back']); ?>" data-apply="<?php echo e($apply); ?>">
           <img src="<?php echo e($file['front']); ?>" alt="<?php echo e($title); ?>名片正面" loading="lazy" width="900" height="540">
+          <span class="front-only" hidden>仅有正面</span>
         </a>
         <?php if ($admin && isset($file['name'])): ?>
           <form class="del-form" method="post" action="delete.php" onsubmit="return confirm('确定永久删除这件旧版作品吗？');">

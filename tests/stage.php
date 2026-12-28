@@ -15,7 +15,10 @@ foreach(['host/index.html','host/stage.js','host/stars.js','host/stage.css','hos
 }
 foreach(['lab.php','lab_engine.php','batch.php','assets/lab.css','assets/lab.js','assets/batch.css','assets/batch.js','assets/batch-files.js'] as $file)
     kmCheck(is_file($file)&&filesize($file)>90,'实验室或全班制卡文件缺失 '.$file);
-foreach(['docs/六项功能预览.html','docs/一页彩排卡.pdf','docs/全息名片-演示.mp4','docs/星绘汇聚-演示.mp4',
+foreach(['assets/worktop.js','assets/campus.css','assets/font.css','assets/OFL.txt','assets/create.css','assets/gallery.js'] as $file)
+    kmCheck(is_file($file)&&filesize($file)>90,'工作台或画廊文件缺失 '.$file);
+foreach(['docs/工作台.png','docs/样式对比.png','docs/手机版.png','docs/4.1更新说明.txt',
+         'docs/六项功能预览.html','docs/一页彩排卡.pdf','docs/全息名片-演示.mp4','docs/星绘汇聚-演示.mp4',
          'docs/预览/全息封面.png','docs/预览/星绘封面.png','docs/预览/星光搭子.png','docs/预览/实验室.png',
          'docs/预览/课堂星云.png','docs/预览/全班制卡.png'] as $file){
     if(!is_file($file)||filesize($file)<900)echo "  提示  备用演示素材不完整，请检查 $file\n";

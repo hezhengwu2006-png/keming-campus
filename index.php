@@ -76,7 +76,12 @@ site_header($pageTitle, 'index');
 <main class="wrap page studio">
   <div class="studio-top">
     <div class="studio-heading">
-      <h1><?php echo e($pageTitle); ?></h1>
+      <h1 class="ts-title"><?php echo e($pageTitle); ?></h1>
+      <div class="draft-feedback" id="draftFeedback" hidden>
+        <span id="draftStatus" role="status"></span>
+        <button type="button" id="discardDraft" hidden>清除草稿</button>
+      </div>
+    </div>
       <?php if (PHP_SAPI === 'cli-server' && getenv('KEMING_INSTANCE_ID') === substr(hash('sha256', __DIR__), 0, 16)): ?>
         <div class="campus-tools" role="group" aria-label="校园工具">
         <a href="lab.php"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8m-6 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>名片实验室</a>
@@ -84,22 +89,9 @@ site_header($pageTitle, 'index');
         <a class="stage-entry" href="stage.php" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4M3 15v4a2 2 0 0 0 2 2h4m6 0h4a2 2 0 0 0 2-2v-4M2 12h20M7 7h4m2 10h4"/></svg>现场扫码</a>
         </div>
       <?php endif; ?>
-      <div class="draft-feedback" id="draftFeedback" hidden>
-        <span id="draftStatus" role="status"></span>
-        <button type="button" id="discardDraft" hidden>清除草稿</button>
-      </div>
-    </div>
-    <div class="quota-inline">
-      <?php if ($vip): ?>
-        <span class="member-link"><?php echo ui_icon('crown'); ?>会员版 · 不限张数</span>
-      <?php else: ?>
-        <span><?php echo $account ? '基础版' : '游客'; ?> · 今日剩余 <b><?php echo $left; ?></b> 张</span>
-        <a class="member-link" href="vip.php#plans"><?php echo ui_icon('crown', 16); ?>开通会员</a>
-      <?php endif; ?>
-    </div>
   </div>
 
-  <form id="makeForm" class="studio-grid" action="make.php" method="post" enctype="multipart/form-data"
+  <form id="makeForm" class="studio-grid ts-worktop" action="make.php" method="post" enctype="multipart/form-data"
         aria-label="设计名片" data-sample="<?php echo e(json_encode($sample, JSON_UNESCAPED_UNICODE)); ?>"
         <?php if ($myFields): ?>data-profile="<?php echo e(json_encode($myFields, JSON_UNESCAPED_UNICODE)); ?>"<?php endif; ?>
         <?php if ($draftKey !== ''): ?>data-draft-key="<?php echo e($draftKey); ?>"
@@ -114,7 +106,7 @@ site_header($pageTitle, 'index');
       <input type="hidden" name="revision" value="<?php echo e($editing['revision']); ?>">
     <?php endif; ?>
 
-    <section class="card create-form">
+    <section class="card create-form tools" aria-labelledby="cardFieldsTitle">
       <div class="editor-section">
         <div class="card-head">
           <h2 id="cardFieldsTitle">名片信息</h2>
@@ -225,7 +217,7 @@ site_header($pageTitle, 'index');
         </div>
       </fieldset>
 
-      <div class="editor-section finish-panel">
+      <div class="editor-section finish-panel actions">
         <div class="captcha-row">
           <label for="captcha">验证码 <em aria-hidden="true">*</em></label>
           <input type="text" id="captcha" name="captcha" minlength="<?php echo CAPTCHA_LENGTH; ?>" maxlength="<?php echo CAPTCHA_LENGTH; ?>"
@@ -236,26 +228,40 @@ site_header($pageTitle, 'index');
           </button>
         </div>
         <p id="saveProblem" class="photo-message" role="alert" hidden></p>
-        <button class="btn submit-design" type="submit" id="submitBtn"<?php echo (!$vip && $left === 0) || $editUnavailable ? ' disabled' : ''; ?>>
-          <?php echo $editing ? '保存修改' : '生成名片'; ?><?php echo ui_icon('arrow', 19); ?>
+        <button class="btn submit-design ts-button" type="submit" id="submitBtn"<?php echo (!$vip && $left === 0) || $editUnavailable ? ' disabled' : ''; ?>>
+          <?php echo ui_icon($editing ? 'save' : 'id-card', 19); ?><?php echo $editing ? '保存修改' : '生成名片'; ?>
         </button>
+    <div class="quota-inline">
+      <?php if ($vip): ?>
+        <span class="member-link"><?php echo ui_icon('crown'); ?>会员版 · 不限张数</span>
+      <?php else: ?>
+        <span><?php echo $account ? '基础版' : '游客'; ?> · 今日剩余 <b><?php echo $left; ?></b> 张</span>
+        <a class="member-link" href="vip.php#plans"><?php echo ui_icon('crown', 16); ?>开通会员</a>
+      <?php endif; ?>
+    </div>
         <?php if ($editing): ?><a class="return-card" href="card.php?id=<?php echo e($editing['id']); ?>">取消编辑</a><?php endif; ?>
       </div>
     </section>
 
-    <section class="canvas-column" aria-label="名片预览与设计">
-      <div class="artboard" id="artboard">
+    <section class="canvas-column work" aria-label="名片预览与设计">
+      <div class="artboard" id="artboard" data-design="<?php echo e($design); ?>">
         <div class="board-toolbar">
-          <h2><span class="live-dot"></span>实时预览</h2>
+          <div class="board-info">
+            <h2>实时预览</h2>
+            <span class="board-meta" id="sampleLabel">示例数据</span>
+          </div>
+          <?php preview_switch(); ?>
           <div class="board-actions">
-            <span id="renderStatus" role="status">绘制中…</span>
+            <div class="undo-tools" role="group" aria-label="编辑历史" hidden>
+              <button type="button" class="icon-button" id="undoEdit" title="撤销上一步 (Ctrl + Z)" aria-label="撤销上一步" aria-keyshortcuts="Control+Z Meta+Z" disabled><?php echo ui_icon('undo'); ?></button>
+              <button type="button" class="icon-button" id="redoEdit" title="重做 (Ctrl + Shift + Z)" aria-label="重做" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" disabled><?php echo ui_icon('redo'); ?></button>
+            </div>
             <button type="button" class="icon-button" id="expandDesign" title="放大预览" aria-label="放大预览"><?php echo ui_icon('expand'); ?></button>
           </div>
         </div>
         <?php preview_faces('liveCard'); ?>
         <div class="board-bottom">
-          <span class="board-meta" id="sampleLabel">示例数据</span>
-          <?php preview_switch(); ?>
+          <span class="render-note"><span id="renderStatus" role="status">绘制中…</span><span class="flip-hint"><?php echo ui_icon('flip', 16); ?>点击名片翻面</span></span>
           <span class="board-size"><?php echo $vip ? '1500 × 900' : '900 × 540'; ?></span>
         </div>
         <div class="preview-error" id="previewWarning" role="alert" hidden>
@@ -264,24 +270,18 @@ site_header($pageTitle, 'index');
       </div>
       <?php km_music_strip(); ?>
       <fieldset class="design-picker">
-        <legend>名片样式</legend>
-        <div class="designs">
-          <?php foreach (CARD_DESIGNS as $key => $label): ?>
-            <label class="design-tile">
-              <input type="radio" class="visually-hidden" name="design" value="<?php echo $key; ?>"<?php echo $key === $design ? ' checked' : ''; ?>>
-              <span class="design-choice">
-                <img src="assets/design-<?php echo $key; ?>.jpg" alt="" width="228" height="100">
-                <span><?php echo $label; ?><?php echo ui_icon('done', 16); ?></span>
-              </span>
-            </label>
-          <?php endforeach; ?>
+        <legend class="visually-hidden">名片样式</legend>
+        <div class="style-heading">
+          <h2>名片样式</h2>
+          <button type="button" class="link-button" id="openCompare" aria-haspopup="dialog" hidden><?php echo ui_icon('compare', 18); ?>对比样式</button>
         </div>
+        <?php design_choices($design); ?>
       </fieldset>
       <div class="workspace-foot">
-        <span>预览不占制卡额度</span>
+        <span id="historyNotice" role="status">预览不占制卡额度</span>
         <div class="inline-tools">
           <button class="link-button subtle" type="button" id="permissionButton">素材授权</button>
-          <?php if (!$vip): ?><a href="student.php">学生专享 <?php echo ui_icon('arrow', 14); ?></a><?php endif; ?>
+          <?php if (!$vip): ?><a href="student.php">学生专享</a><?php endif; ?>
         </div>
       </div>
     </section>
@@ -291,6 +291,35 @@ site_header($pageTitle, 'index');
 <button class="quick-preview" id="quickPreview" type="button" hidden><?php echo ui_icon('expand', 16); ?>查看预览</button>
 <?php site_footer(); ?>
 <?php preview_dialog('previewDialog', '名片预览'); km_composer(); ?>
+
+<dialog id="compareDialog" class="preview-dialog compare-dialog" aria-labelledby="compareTitle">
+  <div class="dialog-interior">
+    <div class="dialog-title">
+      <h2 id="compareTitle">对比样式</h2>
+      <?php preview_switch(); ?>
+      <button type="button" class="icon-button" data-close aria-label="关闭对比" autofocus><?php echo ui_icon('close', 21); ?></button>
+    </div>
+    <div class="compare-cards">
+      <figure>
+        <figcaption>当前样式 <strong id="referenceName"></strong></figcaption>
+        <?php preview_faces('referenceCard'); ?>
+      </figure>
+      <figure>
+        <figcaption>备选样式 <strong id="candidateName"></strong></figcaption>
+        <?php preview_faces('candidateCard'); ?>
+      </figure>
+    </div>
+    <fieldset class="compare-options">
+      <legend class="visually-hidden">选择备选样式</legend>
+      <?php design_choices($design, 'candidate'); ?>
+    </fieldset>
+    <div class="compare-result">
+      <span id="compareStatus" role="status"></span>
+      <button type="button" class="link-button" id="retryCompare" hidden>重试</button>
+      <button type="button" class="btn" id="useDesign" disabled>采用备选样式</button>
+    </div>
+  </div>
+</dialog>
 
 <dialog id="permissionDialog" class="utility-dialog" aria-labelledby="permissionTitle">
   <div class="dialog-title"><h2 id="permissionTitle">素材授权</h2>
@@ -318,6 +347,7 @@ site_header($pageTitle, 'index');
 <script src="assets/preview.js" defer></script>
 <script src="assets/studio.js" defer></script>
 <script src="assets/portrait.js" defer></script>
+<script src="assets/worktop.js" defer></script>
 <script src="assets/melody.js" defer></script>
 <script src="assets/composer.js" defer></script>
 <?php require_once __DIR__ . '/paper.php'; km_reader_dialog('composer'); ?>

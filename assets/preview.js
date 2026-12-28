@@ -1,7 +1,7 @@
 /* 单次请求带回同一张名片的两面。多次输入时只展示最新的一帧。 */
 (() => {
   'use strict';
-  function bind(surfaces) {
+  function bind(surfaces, onSwitch) {
     const cards = surfaces.map(node => node.querySelector('.preview-pair'));
     const buttons = surfaces.flatMap(node => Array.from(node.querySelectorAll('[data-side]')));
     const images = cards.flatMap(card => Array.from(card.querySelectorAll('img')));
@@ -21,7 +21,11 @@
       }
       for (const button of buttons) button.setAttribute('aria-pressed', String(shown === button.dataset.side));
     }
-    function flip() { turn(shown === 'front' ? 'back' : 'front'); }
+    function select(side) {
+      turn(side);
+      if (onSwitch) onSwitch(side);
+    }
+    function flip() { select(shown === 'front' ? 'back' : 'front'); }
     for (const card of cards) {
       let pointer = null;
       let lastSwipe = 0;
@@ -45,7 +49,7 @@
         }
       });
     }
-    for (const button of buttons) button.addEventListener('click', () => turn(button.dataset.side));
+    for (const button of buttons) button.addEventListener('click', () => select(button.dataset.side));
 
     function cancel(clear = false) {
       ++sequence;

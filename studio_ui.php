@@ -3,6 +3,10 @@
 function ui_icon($key, $size = 18)
 {
     static $paths = array(
+        'undo' => '<path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/>',
+        'redo' => '<path d="m15 5 6 6-6 6m6-6H10a6 6 0 0 0-6 6v2"/>',
+        'compare' => '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M12 3v18M6 10h2m-2 4h2m8-4h2m-2 4h2"/>',
+        'id-card' => '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M13.5 10H19m-5.5 4h4M5 16a3 3 0 0 1 6 0"/><circle cx="8" cy="10" r="2"/>',
         'tune' => '<path d="M5 4v5m0 4v7m7-16v10m0 4v2m7-16v2m0 4v10"/><circle cx="5" cy="11" r="2"/><circle cx="12" cy="16" r="2"/><circle cx="19" cy="8" r="2"/>',
         'stars' => '<path d="m5 15 4-9 6 6 4-7M6 17l9 2"/><circle cx="4" cy="17" r="2"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="20" cy="4" r="1.6"/><circle cx="17" cy="19" r="1.7"/>',
         'qr' => '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h2v2m4-2v6h-3m-3 0h.1"/>',
@@ -59,6 +63,24 @@ function preview_switch()
     <div class="side-toggle" role="group" aria-label="切换名片正反面">
       <button type="button" data-side="front" aria-pressed="true">正面</button>
       <button type="button" data-side="back" aria-pressed="false">背面</button>
+    </div>
+    <?php
+}
+
+/** 两处共用款式选择器，预览窗内的选项独立于提交表单。 */
+function design_choices($selected, $field = 'design')
+{
+    ?>
+    <div class="designs">
+      <?php foreach (CARD_DESIGNS as $key => $label): ?>
+        <label class="design-tile">
+          <input type="radio" class="visually-hidden" name="<?php echo e($field); ?>" value="<?php echo e($key); ?>"<?php echo $key === $selected ? ' checked' : ''; ?>>
+          <span class="design-choice">
+            <img src="assets/design-<?php echo e($key); ?>.jpg" alt="" width="228" height="100">
+            <span><?php echo e($label); ?><?php echo ui_icon('done', 16); ?></span>
+          </span>
+        </label>
+      <?php endforeach; ?>
     </div>
     <?php
 }

@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 :root{color-scheme:dark;--ink:#edf5ff;--sub:#a2b7ce;--mint:#8df0d6;--line:#273950;--mono:Consolas,Menlo,monospace}
-body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(80% 90% at 25% -30%,#183659,transparent),#07111f;font:15px/1.5 "Microsoft YaHei","PingFang SC",sans-serif}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(80% 90% at 25% -30%,#183659,transparent),#07111f;font:15px/1.5 "Figtree","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
 main{max-width:min(1600px,calc(1140px + (100vh - 720px)*1.85));margin:auto;width:94%}
 button,input{font:inherit}
 button,a,.avatar,.tabs label,.layers label{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:inherit;cursor:pointer;text-decoration:none;padding:0}
@@ -11,9 +11,9 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 header,.toolbar,.step-row,.source>div,.params,.params>div,.help,.timeline,.actions{display:flex;align-items:center}
 header{height:clamp(64px,9vh,96px);gap:22px}
 header a{color:var(--sub);border-right:1px solid var(--line);padding-right:20px}
-h1{font-size:clamp(21px,1.8vw,30px);margin:0;letter-spacing:.05em}
-.php{color:var(--sub);margin-left:auto;font:14px var(--mono)}
-.php i{display:inline-block;background:var(--mint);box-shadow:0 0 14px #59e6d5;width:7px;height:7px;border-radius:50%;margin-right:10px;vertical-align:2px}
+h1{font-size:clamp(21px,1.8vw,30px);margin:0;letter-spacing:normal}
+.php{color:var(--sub);margin-left:auto;font:550 14px "Figtree",sans-serif}
+.php i{display:inline-block;background:var(--mint);box-shadow:none;width:7px;height:7px;border-radius:50%;margin-right:10px;vertical-align:2px}
 #screen{width:34px;height:34px;background:#16273f;border-radius:10px}
 .bench{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(387px,1fr);gap:18px}
 .monitor,.inspector,.params{border:1px solid var(--line);border-radius:20px;background:#0e1b2e}
@@ -52,7 +52,12 @@ input[type=range]{width:100%;display:block;accent-color:var(--mint);height:18px;
 #steps button[aria-current=step]{font-weight:bold}
 .inspector{display:flex;flex-direction:column;padding:clamp(20px,2.1vw,38px)}
 .step-row,.help,.source>div,.actions{justify-content:space-between}
-.step-row{color:var(--mint);font:14px var(--mono);letter-spacing:.06em}
+.step-row{color:var(--mint);font:inherit;font-size:14px;letter-spacing:normal}
+.step-row strong{font-weight:550}
+.step-row #time{font-variant-numeric:tabular-nums}
+#steps button{min-height:25px;border-radius:5px}
+#steps button[aria-current=step]{background:#264359;color:#aff9e9}
+#steps button:hover{background:#19354e}
 #time{color:#f7c987;letter-spacing:0}
 h2{margin:10px 0 5px;font-size:clamp(24px,2vw,34px);line-height:1.3}
 p{margin:0 0 18px;color:#c4d5e6;font-size:clamp(14px,1.1vw,17px);line-height:1.75;min-height:3.5em}
@@ -64,7 +69,7 @@ code{font:inherit;color:#cfdef4}
 code .var{color:#85e6d6}
 code .kw{color:#d2a6f7}
 code .num{color:#fbd394}
-.metrics{display:grid;grid-template-columns:1.2fr 1fr .86fr;margin:clamp(14px,2.3vh,28px) 0;color:var(--sub);font:14px var(--mono)}
+.metrics{display:grid;grid-template-columns:1.2fr 1fr .86fr;margin:clamp(14px,2.3vh,28px) 0;color:var(--sub);font:14px "Figtree","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
 .metrics div+div{border-left:1px solid var(--line);padding-left:clamp(12px,1.3vw,22px)}
 small{display:block;font:13px "Microsoft YaHei",sans-serif;margin-bottom:6px}
 b{font-size:clamp(20px,1.6vw,27px);font-weight:500;color:var(--ink)}

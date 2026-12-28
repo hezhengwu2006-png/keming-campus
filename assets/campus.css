@@ -1,0 +1,88 @@
+/* 星际校园 4.1 · 与星图、唱片共用的墨蓝和湖青。 */
+:root {
+  --bg:#f3f6fa;
+  --ink:#11283f;
+  --ink-2:#334b61;
+  --muted:#576d81;
+  --teal:#006d70;
+  --teal-deep:#00575b;
+  --accent:#b44126;
+  --line:#dce4ed;
+  --radius:16px;
+  --shadow-sm:0 1px 2px #16283e08,0 5px 12px #142d4205;
+  --shadow-md:0 9px 26px #122f4910,0 2px 4px #1a394a0b;
+  --campus-font:"Figtree","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  --campus-width:1440px;
+  --gutter:clamp(22px,3.55vw,60px);
+}
+body.site-page,.site-page .ts-title {font-family:var(--campus-font)}
+body.site-page {font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.site-page .page h1 {letter-spacing:normal;font-weight:650}
+.site-page .topbar,.site-page .site-footer .wrap {
+  max-width:var(--campus-width);
+  padding-inline:var(--gutter);
+}
+.site-page .topbar .brand,.site-page .footer-brand {font-size:21px;letter-spacing:.03em;gap:9px}
+.site-page .brand-icon {width:35px;height:35px;border-radius:10px}
+.site-header {background:#fff;border-color:#dfe6ee}
+.site-page .topbar .account-entry {
+  color:var(--ink);background:#fff;border:1px solid #d7e1e9;border-radius:9px;
+  font-size:14px;font-weight:560;gap:7px;padding:7px 15px;min-height:36px;
+}
+.site-page .topbar .account-entry:is(:hover,[aria-current]) {color:var(--teal-deep);background:#e9f6f5;border-color:#a5ceca}
+.site-page .topbar .account-entry svg {width:17px;height:17px}
+.site-footer {background:#102338}
+.site-footer a,.site-footer .footer-bottom {color:#e2ebf3}
+.site-footer .footer-bottom {border-color:#ffffff29}
+.site-page .btn {border-radius:9px;font-weight:600}
+.site-page .btn.ghost {color:var(--ink);background:#fff;border-color:#d4dfe9}
+.site-page .btn.ghost:hover {color:var(--teal-deep);background:#edf8f7;border-color:#c3dfdd}
+.site-page :is(.card,.shot,.account-shell) {box-shadow:var(--shadow-sm);border-color:var(--line)}
+.site-page :is(input[type=text],input[type=password],select,textarea) {border-color:#cedae5}
+.site-page :is(input[type=text],input[type=password],select,textarea):focus {border-color:var(--teal);box-shadow:0 0 0 3px #006d7017}
+.site-page :is(button,a,[role=button],input):focus-visible {outline:2px solid var(--teal);outline-offset:3px}
+.site-page :is(.site-footer,.km-strip,.preview-pair) :is(button,a):focus-visible {outline-color:white}
+.site-page dialog {color:var(--ink)}
+.site-page dialog::backdrop {background:#091d34ac;backdrop-filter:blur(5px)}
+.site-page .side-toggle {background:#e6edf4;border-radius:9px}
+.site-page .side-toggle button {border-radius:7px;color:var(--ink-2);font-weight:550}
+.site-page .side-toggle button[aria-pressed=true] {color:var(--ink);box-shadow:0 1px 4px #0c18301c;background:white;font-weight:650}
+@media(min-width:601px) {
+  .site-page .topbar {min-height:64px;gap:clamp(16px,3vw,56px)}
+  .site-page .topbar nav {margin:0;gap:clamp(16px,2.25vw,34px)}
+  .site-public .topbar nav {margin-right:auto}
+  .site-page .topbar nav a,.site-public .topbar nav a[href="concert.php"] {
+    color:var(--ink-2);font-size:16px;font-weight:480;letter-spacing:normal;padding-inline:2px;
+  }
+  .site-page .topbar nav a:is(.on,:hover),.site-public .topbar nav a[href="concert.php"]:is(.on,:hover) {color:var(--teal)}
+  .site-page .topbar nav a.on {font-weight:650}
+  .site-page .topbar nav a.on::after {left:2px;right:2px;height:3px}
+  .site-page .topbar nav a:focus-visible {outline-offset:-3px}
+}
+@media(min-width:601px) and (max-width:840px) {
+  .site-page .topbar {gap:12px;padding-inline:16px;min-height:57px}
+  .site-page .topbar nav {gap:clamp(5px,1.3vw,12px)}
+  .site-page .topbar nav a,.site-public .topbar nav a[href="concert.php"] {font-size:14px;padding-inline:1px}
+  .site-page .topbar .account-entry {padding:5px 10px}
+}
+@media(max-width:600px) {
+  :root {--gutter:16px}
+  .site-public .topbar {min-height:54px;gap:8px}
+  .site-page .brand-icon {width:31px;height:31px}
+  .site-page .topbar .brand,.site-page .footer-brand {font-size:19px}
+  .site-page .topbar .account-entry {padding:5px 10px;min-height:34px;font-size:13px}
+  .site-public .topbar nav {box-shadow:0 -4px 18px #0b254808;background:white;border-color:var(--line)}
+  .site-public .topbar nav a,.site-public .topbar nav a[href="concert.php"] {color:#53687e}
+  .site-public .topbar nav a.on,.site-public .topbar nav a[href="concert.php"].on {background:#e5f4f3;color:var(--teal-deep)}
+  .site-page .footer-main {gap:12px}
+  .site-page .footer-nav {gap:6px 15px}
+  .site-page .footer-nav a {font-size:13px}
+  .site-public :is(button,input,a,textarea,select) {scroll-margin-block-end:calc(var(--phone-nav-height) + env(safe-area-inset-bottom) + 12px)}
+}
+@media(max-width:350px) {
+  :root {--gutter:12px}
+  .site-page .footer-nav {gap:4px 11px}
+}
+@media(max-height:790px) and (min-width:841px) {
+  .site-page .topbar {min-height:55px}
+}

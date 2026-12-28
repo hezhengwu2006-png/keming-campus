@@ -3,7 +3,6 @@
  const $=id=>document.getElementById(id),show=(id,b)=>{$(id).hidden=!b};
  const standalone=!!window.KM_PLATES, demo=!standalone&&location.pathname==='/try',storage='keming-stage-shelf-v1',session='stage-key',idList=['name','motto','major','group','number'];
  const quotes=['愿你奔赴山海，始终眼里有光。','越过一座山，又见一片星海。','以热爱为帆，去看更远的世界。','此刻的我，正在成为想成为的人。','今天也有认真地向前一步。','山有回音，路有远方。'];
- const icons={night:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 5.1 2.8 7.1 8 8-5.2.8-7.2 2.8-8 8-.8-5.2-2.8-7.2-8-8 5.2-.9 7.2-2.9 8-8Z"/><path d="M19 2v5m-2.5-2.5h5M19 16v6m-3-3h6"/></svg>',orbit:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',hills:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 18 5-5 3 3 4-4 4 4"/><circle cx="9" cy="9" r="1.5"/></svg>',city:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4M3 15v4a2 2 0 0 0 2 2h4m6 0h4a2 2 0 0 0 2-2v-4M2 12h20M7 7h4m2 10h4"/></svg>',sound:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>',classic:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 0v18M12 8h5m-5 4h3"/></svg>'};
  let token='',round='',connected=false,inStudio=false,paused=false,photo='',style='night',color='blue',side=0;
  let draftId='',output=null,blobUrl='',confirmFn=null,renderCount=0,working=false,lastAttempt=null,warnTimer,sessionSeq=0,joinBusy=false;
  if(demo&&self!==top)document.body.classList.add('embed');
@@ -80,7 +79,7 @@
  function openEditor(){
    inStudio=true;show('gate',false);show('studio',true);show('backToCard',true);
    if(!standalone&&!connected)network(false,'尚未连接会场，可以继续制作和保存名片。');
-   paint();window.scrollTo(0,0);
+   choices();paint();window.scrollTo(0,0);
  }
  async function enter(pin){
    if(joinBusy)return;
@@ -151,7 +150,17 @@
  $('faceA').onclick=()=>face(0);$('faceB').onclick=()=>face(1);
  $('turn').onclick=$('flip').onclick=()=>face(1-side);
  function choices(){
-   for(const btn of $('styles').children)btn.setAttribute('aria-pressed',btn.dataset.id===style);
+   for(const btn of $('styles').children){
+     const key=btn.dataset.id, thumb=btn.querySelector('img');
+     btn.setAttribute('aria-pressed',key===style);
+     // 从已授权的模板底图取缩略图。未入场前不发出额外请求。
+     const url=key==='night'?'/plates/night.webp':'/plates/'+key+'-'+color+'.webp';
+     if(inStudio&&thumb.dataset.source!==url){
+       thumb.dataset.source=url;
+       thumb.hidden=true;
+       thumb.src=window.KM_PLATES?.[url]||url;
+     }
+   }
    for(const btn of $('colors').children){
      btn.setAttribute('aria-pressed',btn.dataset.id===color);
      btn.firstElementChild.style.visibility=btn.dataset.id===color?'visible':'hidden';
@@ -159,7 +168,11 @@
  }
  for(const item of KM.styles){
    const b=document.createElement('button');b.type='button';b.dataset.id=item.id;
-   b.innerHTML=icons[item.id];b.append(document.createTextNode(item.name));
+   const thumb=document.createElement('img');
+   thumb.alt='';thumb.hidden=true;thumb.decoding='async';thumb.fetchPriority='low';thumb.draggable=false;
+   thumb.onload=()=>{thumb.hidden=false};
+   thumb.onerror=()=>{thumb.hidden=true;delete thumb.dataset.source};
+   b.append(thumb,document.createTextNode(item.name));
    b.onclick=()=>{style=item.id;choices();face(0);paint()};$('styles').append(b);
  }
  for(const p of KM.palettes){
