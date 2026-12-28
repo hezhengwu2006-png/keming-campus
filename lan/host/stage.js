@@ -71,6 +71,8 @@
    else if(s.total>prev.total)event(s.stars[s.stars.length-1],false);
    Sky.sync(s,rehearsal);
    snapshot=s;
+   Classroom.sync(s);
+   Mosaic.sync(s);
    if(firstDemo&&ok){
      firstDemo=false;history.replaceState(null,'','/');
      toggleDemo({preventDefault(){}});
@@ -127,8 +129,10 @@
  }
  $('rehearse').onclick=$('tryLocal').onclick=toggleDemo;
  $('closeDemo').onclick=closeDemo;
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))closeDemo()});
+ document.addEventListener('keydown',e=>{if(!e.defaultPrevented&&e.key==='Escape'&&!document.querySelector('dialog[open]'))closeDemo()});
  function end(){
+   if(!$('mosaic').hidden)Mosaic.close();
+   Classroom.stop();
    closeDemo();if(rehearsalFrame)rehearsalFrame.remove();
    stopped=true;clearTimeout(waiting);sequence++;
    document.querySelectorAll('dialog[open]').forEach(el=>el.close());
@@ -185,11 +189,11 @@
    const ip=$('adapter').value;
    ask('切换展示网络？','新入口只在选中的网络开放。星图保留，已连接的手机需要重新扫码。','切换',()=>control('switch',{ip}));
  };
- $('rotate').onclick=()=>ask('更换本场入场码？','旧码和现有手机连接将失效。保留星图，手机可用新码重新入场。','更换',()=>control('rotate'));
- $('reset').onclick=()=>ask('开始新的一场？','现有星图和统计将被清空，无法恢复。若要保留，请先回到大屏保存星图。','开始新一场',()=>control('reset'));
+ $('rotate').onclick=()=>ask('更换本场入场码？','旧码和手机连接、组队将失效。保留星图和反馈，重新入场后按新会话计票。','更换',()=>control('rotate'));
+ $('reset').onclick=()=>ask('开始新的一场？','星图、反馈与组队都将清空，无法恢复。请先保存星图、海报和反馈报表。','开始新一场',()=>control('reset'));
  $('pause').onclick=()=>control(snapshot.open?'pause':'resume');
  $('extend').onclick=()=>control('extend');
- $('stop').onclick=()=>ask('结束展示？','两端的连接都将关闭，本场临时数据会被清理。需要保留星图时，请先保存。','结束展示',()=>control('stop'));
+ $('stop').onclick=()=>ask('结束展示？','手机和大屏都将断开，本场数据会被清理。请先保存星图、海报和反馈报表。','结束展示',()=>control('stop'));
  document.querySelectorAll('[data-close]').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
  $('enlarge').onclick=()=>$('large').showModal();
  $('bigger').onclick=()=>$('large').close();
@@ -213,5 +217,12 @@
    }catch{tip('请确认本场仍在运行后再保存。')}
  };
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule(60)});
+ Classroom.init(async data=>{
+   if(stopped||!snapshot)return;
+   clearTimeout(waiting);sequence++;
+   try{render(await api('control',data))}
+   catch(e){tip(e.message||'未能连接到会场。')}
+   finally{schedule(360)}
+ },tip,ask,input=>api('questions',input));
  poll();
 })();

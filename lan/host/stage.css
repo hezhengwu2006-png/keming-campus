@@ -107,7 +107,7 @@ summary{font-weight:650}
 .bezel iframe{width:100%;height:100%;border:none;display:block}
 #rehearse[aria-pressed=true]{border-color:#88efd8;color:#adf8e8}
 @media(min-width:761px){main.showDemo{grid-template-columns:minmax(0,1fr) clamp(326px,min(34vw,49vh),500px)}}
-@media(max-height:680px) and (min-width:761px){.bezel{height:calc(100svh - 182px)}}
+@media(max-height:680px) and (min-width:761px){.bezel{height:calc(100svh - 196px)}}
 @media(max-width:760px){.bezel{height:min(580px,76svh)}}
 
 #peerCheck{padding-top:7px;margin-top:7px;border-top:1px solid #d2dfed;color:#745128;font-weight:580}

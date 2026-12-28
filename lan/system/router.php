@@ -58,6 +58,10 @@ try{
             kmReply(200,['service'=>'keming-stage','mode'=>$dir,'instance'=>substr(hash('sha256',realpath(KM_ROOT)),0,16)]);
         }
         if($path==='/')kmAsset($dir.'/index.html','text/html; charset=utf-8',false);
+        if($path==='/hologram.html'){
+            header('Content-Disposition: attachment; filename="Keming-Hologram.html"');
+            kmAsset('../全息名片-离线版.html','application/octet-stream');
+        }
         if($path==='/icon.png'||$path==='/favicon.ico')kmAsset('shared/icon.png','image/png');
         if($host){
             if($path==='/try')kmAsset('guest/index.html','text/html; charset=utf-8',false);
@@ -65,8 +69,9 @@ try{
             if($path==='/api/keepsake')kmReply(200,kmTx(fn($s)=>['stars'=>$s['room']['stars']]+kmSnapshot($s),null,true));
             if($path==='/api/networks')kmReply(200,['items'=>array_values(kmAdapters()+['127.0.0.1'=>kmLocal()])]);
             if($path==='/sky.png')kmAsset('host/sky.png','image/png');
-            if($path==='/stage.css')kmAsset('host/stage.css','text/css; charset=utf-8',false);
-            if(in_array($path,['/stage.js','/stars.js','/qrcode.js'],true))kmAsset('host'.$path,'text/javascript; charset=utf-8',$path==='/qrcode.js');
+            if($path==='/tables.js')kmAsset('../assets/batch-files.js','text/javascript; charset=utf-8',false);
+            if(in_array($path,['/stage.css','/mosaic.css','/classroom.css'],true))kmAsset('host'.$path,'text/css; charset=utf-8',false);
+            if(in_array($path,['/stage.js','/stars.js','/qrcode.js','/mosaic.js','/classroom.js'],true))kmAsset('host'.$path,'text/javascript; charset=utf-8',$path==='/qrcode.js');
         }
         if($path==='/settings.js'){
             $table=json_decode(file_get_contents(KM_DIR.'/guest/plates.json'),true,64,JSON_THROW_ON_ERROR);
@@ -74,17 +79,26 @@ try{
             echo str_replace(['__PALETTES__','__BARCODE__'],[json_encode($table['palettes']),json_encode($table['map'])],file_get_contents(KM_DIR.'/guest/settings-src.js'));
             exit;
         }
-        if($path==='/studio.css')kmAsset('guest/studio.css','text/css; charset=utf-8',false);
-        if(in_array($path,['/studio.js','/paint.js'],true))
+        if(in_array($path,['/studio.css','/activities.css','/holo.css'],true))kmAsset('guest'.$path,'text/css; charset=utf-8',false);
+        if(in_array($path,['/studio.js','/paint.js','/activities.js','/holo.js'],true))
             kmAsset('guest'.$path,'text/javascript; charset=utf-8',false);
         if($path==='/plates/night.webp')kmAsset('guest/plates/night.webp','image/webp');
         if(preg_match('~^/plates/(orbit|sound|sound_back|hills|city|classic)-(teal|blue|celadon|orange|green|ink|plum|sakura)\.webp$~D',$path))
             kmAsset('guest'.$path,'image/webp');
         kmGone();
     }
+    if($host&&$path==='/api/questions'){
+        $input=kmInput();
+        kmReply(...kmTx(function($s)use($input){
+            if(!hash_equals($s['csrf'],$_SERVER['HTTP_X_KM_HOST']??''))return [403,['error'=>'请刷新大屏。']];
+            if($s['stopping'])return [410,['error'=>'展示已结束。']];
+            return kmQuestions($s['room'],$input);
+        },null,true));
+    }
     if($host&&$path==='/api/control'){
         $post=kmInput();
         $command=$post['command']??null;
+        if(!is_string($command))kmReply(400,['error'=>'操作无效。']);
         $network=null;
         if($command==='switch'){
             $pick=$post['ip']??'';
@@ -92,11 +106,21 @@ try{
             if(!is_string($pick)||!isset($items[$pick]))kmReply(400,['error'=>'网络已变化，请重新选择。']);
             $network=$items[$pick];
         }
-        $result=kmTx(function(&$s)use($command,$network){
+        $result=kmTx(function(&$s)use($command,$network,$post){
             $csrf=$_SERVER['HTTP_X_KM_HOST']??'';
             if(!hash_equals($s['csrf'],$csrf))return [403,['error'=>'请刷新大屏。']];
             if($s['stopping'])return [410,['error'=>'展示已结束。']];
             switch($command){
+                case 'teamMode':
+                    if(($post['round']??null)!==$s['room']['round'])return [409,['error'=>'新的一场已开始。']];
+                    $error=kmTeamMode($s['room'],$post);
+                    if($error!==null)return [409,['error'=>$error]];
+                    break;
+                case 'poll':case 'again':case 'closePoll':
+                    if(($post['round']??null)!==$s['room']['round'])return [409,['error'=>'新的一场已开始。']];
+                    $error=kmPollControl($s['room'],$post);
+                    if($error!==null)return [409,['error'=>$error]];
+                    break;
                 case 'stop': $s['stopping']=true;return [200,['stopping'=>true]];
                 case 'pause': $s['open']=false;break;
                 case 'resume': $s['open']=true;break;
@@ -119,7 +143,7 @@ try{
         if(array_diff(array_keys($post),['token','pin']))kmReply(400,['error'=>'请重新扫码。']);
         kmReply(...kmTx(fn(&$s)=>kmGuestEntry($s,$source,$post,$host)));
     }
-    if(in_array($path,['/api/pulse','/api/star','/api/bye'],true)){
+    if(in_array($path,['/api/pulse','/api/star','/api/bye','/api/vote','/api/pair','/api/extra'],true)){
         $post=kmInput();
         $session=$_SERVER['HTTP_X_KM_SESSION']??'';
         $verb=substr($path,5);

@@ -4,7 +4,9 @@
 <title>制作现场名片 · 刻名</title><link rel="icon" href="/icon.png">
 <meta name="theme-color" content="#06172e"><meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="/studio.css"><script src="/settings.js" defer></script>
-<script src="/paint.js" defer></script><script src="/studio.js" defer></script>
+<link rel="stylesheet" href="/activities.css"><link rel="stylesheet" href="/holo.css">
+<script src="/paint.js" defer></script><script src="/activities.js" defer></script>
+<script src="/studio.js" defer></script><script src="/holo.js" defer></script>
 </head><body>
 <header><a class="brand" href="#" id="home"><img src="/icon.png" alt=""><strong>刻名</strong></a>
 <span id="status" role="status">连接中</span>
@@ -26,6 +28,11 @@
 <canvas width="1080" height="648" id="front" role="img" aria-label="名片正面"></canvas>
 <canvas width="1080" height="648" id="back" role="img" aria-label="名片背面"></canvas></span></button>
 <div class="switchrow"><span id="chosen"></span><div class="faces"><button id="faceA" aria-pressed="true">正面</button><button id="faceB" aria-pressed="false">背面</button></div></div>
+<div id="events">
+<button type="button" id="holo"><svg viewBox="0 0 24 24"><path d="m3 6 14-3 4 15-14 3ZM8 13l3-2 1-4 2 3 4 1-3 2-1 4-2-3Z"/></svg>全息名片</button>
+<button type="button" id="buddy"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><path d="M1 20c0-8 14-8 14 0M15 5a3 3 0 0 1 0 6m1 3q6 0 6 6"/></svg>找搭子</button>
+<button type="button" id="feedback"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4ZM8 10v3m4-6v6m4-4v4"/></svg>课堂反馈</button>
+</div>
 <p id="offline" hidden role="alert"><span id="why"></span><button id="resume">重新入场</button></p>
 <p id="renderError" class="error" role="alert"></p></div>
 <div class="controls" id="editor">
@@ -44,16 +51,18 @@
 <label for="group">班级</label><input id="group" maxlength="16" placeholder="输入班级">
 <label for="number">学号</label><input id="number" maxlength="16" minlength="6" pattern="[A-Za-z0-9]{6,16}" title="6 至 16 位字母或数字" placeholder="填写后会在背面生成条形码"></details>
 <label class="share"><input type="checkbox" id="broadcast" checked>在大屏上匿名点亮一颗星</label>
-<p class="privacy"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>只发送模板和配色，不上传名片内容。</p>
+<p class="privacy"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>点亮时只发送模板和配色，不上传名片内容。</p>
 <p id="makeError" role="alert" class="error"></p>
 <button id="generate" class="primary" type="submit"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 5.1 2.8 7.1 8 8-5.2.8-7.2 2.8-8 8-.8-5.2-2.8-7.2-8-8 5.2-.9 7.2-2.9 8-8Z"/><path d="M19 2v5m-2.5-2.5h5M19 16v6m-3-3h6"/></svg><span id="action">生成名片并点亮</span></button>
 </form></div>
 <div class="controls" id="finished" hidden>
 <div class="lit"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 5.1 2.8 7.1 8 8-5.2.8-7.2 2.8-8 8-.8-5.2-2.8-7.2-8-8 5.2-.9 7.2-2.9 8-8Z"/><path d="M19 2v5m-2.5-2.5h5M19 16v6m-3-3h6"/></svg></div><h2 id="result" role="status"></h2><p id="detail"></p>
 <button id="retry" hidden>重新点亮</button>
+<button id="starCard" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 2 3 6.6 7 .9-5 5 1.3 7-6.3-3.4-6.3 3.4 1.3-7-5-5 7-.9Z"/></svg>保存星号纪念卡</button>
 <button id="save" class="primary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>保存双面图片</button>
 <div class="equals"><button id="saveFront">保存正面</button><button id="saveBack">保存背面</button></div>
 <button id="store"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C8 18 2 13 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 5-6 10-10 13Z"/></svg>存到这台设备的名片夹</button>
+<a id="takeHome" download="Keming-Hologram.html" href="/hologram.html">带走离线制卡工具（不含个人资料）</a>
 <div class="equals"><button id="edit"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6M19 2l3 3-11 11-4 1 1-4Z"/></svg>继续修改</button><button id="another">再做一张 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
 </div></section>
 </main>
@@ -63,5 +72,29 @@
 <dialog id="shelf"><div class="line"><h2>这台设备的名片夹</h2><button aria-label="关闭" data-close><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
 <p>仅在同一浏览器和同一会场地址可见，最多 12 张。换网络前请另存图片。</p><div id="myCards"></div></dialog>
 <dialog id="ask"><h2 id="question"></h2><p id="answer"></p><div class="equals"><button data-close>取消</button><button id="confirm" class="primary">确认</button></div></dialog>
+<dialog class="activityDialog" id="friends" aria-labelledby="partnerTitle">
+<div class="line"><h2 id="partnerTitle">星光搭子</h2><button data-close aria-label="关闭">×</button></div>
+<div id="skills"><label for="give">我可以教</label><select id="give"></select>
+<label for="want">我想学</label><select id="want"></select>
+<p id="seekHelp"></p><button id="seek" class="primary">开始匹配</button></div>
+<div id="match" hidden><div id="pairTicket"><small id="pairLabel"></small><strong id="pairTitle"></strong><span id="pairNote"></span></div>
+<p id="reasons"></p><button class="primary" id="accept">同意组队</button>
+<button class="primary" id="savePair">保存双人纪念卡</button>
+<button id="leave">退出匹配</button></div>
+</dialog>
+<dialog class="activityDialog" id="opinions" aria-labelledby="opinionTitle">
+<div class="line"><h2 id="opinionTitle">课堂反馈</h2><button data-close aria-label="关闭">×</button></div>
+<h3 id="questionText"></h3><div id="options"></div><p id="received" role="status"></p>
+<details id="extraPoll" hidden>
+  <summary>难度与匿名提问 <small>选填</small></summary>
+  <p>这节课难度如何？再点一次可取消。</p>
+  <div id="chooseLevel" role="group" aria-label="难度评价"><button>偏易</button><button>适中</button><button>偏难</button></div>
+  <label for="questionDraft">还有什么想问老师的？</label>
+  <input type="text" id="questionDraft" maxlength="80" autocomplete="off" placeholder="写下问题，最多 80 字" aria-describedby="questionHelp">
+  <p id="questionHelp">老师可查看原文，可能投影展示。请勿填写姓名和联系方式。本轮结束前可修改或撤回。</p>
+  <div class="questionActions"><button id="retractQuestion" hidden>撤回提问</button><button id="sendQuestion" class="primary">匿名提问</button></div>
+  <p id="questionState" role="status"></p>
+</details>
+</dialog>
 <div role="status" id="toast" hidden></div><noscript>请启用 JavaScript 后再用系统浏览器打开。</noscript>
 </body></html>

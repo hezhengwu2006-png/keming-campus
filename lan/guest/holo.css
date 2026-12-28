@@ -1,0 +1,154 @@
+/* 全息名片独立预览，编辑器中的原图始终不加特效。 */
+html:has(#holoScene[open]){overflow:hidden}
+#holoScene {
+  --mist:#a3ebff;--tint:#c8a4ff;--paper:#f2fbff;
+  color:var(--paper);background:radial-gradient(ellipse 90% 68% at 50% 50%,#13294e,#060f22 76%,#040b19);
+  padding:max(19px,env(safe-area-inset-top)) max(17px,3vw) max(17px,env(safe-area-inset-bottom));
+  border:0;margin:0;position:fixed;inset:0;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;
+  overscroll-behavior:contain;isolation:isolate;overflow-x:hidden;overflow-y:auto;border-radius:0;box-shadow:none;
+}
+#holoScene[open]{display:flex;flex-direction:column}
+#holoScene::backdrop{background:#040c1d}
+#holoScene:before,#holoScene:after {
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
+}
+#holoScene:before {
+  background:radial-gradient(ellipse 50% 41% at 3% 31%,var(--mist),transparent 95%),
+    radial-gradient(ellipse 48% 48% at 100% 62%,var(--tint),transparent 98%);
+  opacity:.15;
+}
+#holoScene:after {
+  background-image:radial-gradient(circle at 33px 8px,#ecfcffe0 .75px,transparent 1.25px),
+    radial-gradient(circle at 23px 51px,#c8e8ff85 .8px,transparent 1.28px),
+    radial-gradient(circle at 96px 87px,#a9d8ffe0 .45px,transparent 1.3px);
+  background-size:141px 187px,95px 102px,120px 124px;opacity:.62;
+}
+#holoScene .hl-bar,#holoScene .hl-ops,#holoScene .hl-films,#holoScene .hl-tip {
+  display:flex;align-items:center;justify-content:center;
+}
+#holoScene .hl-bar{justify-content:space-between;gap:10px}
+#holoScene h2{font-size:clamp(19px,4vw,24px);letter-spacing:.1em}
+#holoScene .hl-stamp{display:grid;gap:5px}
+#holoScene #hl-name{font-size:13px;color:#c7d8f1;letter-spacing:.03em}
+#holoScene button,#holoScene a{
+  background:#b8d9ff0d;border:1px solid #bad9ff40;color:#f3faff;min-height:43px;
+  padding:0 17px;border-radius:30px;font-weight:600;font-size:14px;flex:none;
+}
+#holoScene button:not(:disabled):hover{background:#d4ebff20}
+#holoScene #hl-exit{padding:0;width:42px;min-height:42px;background:#e6f4ff13}
+#holoScene #hl-exit svg{width:21px;height:21px}
+#holoScene #hl-motion{margin-left:auto;color:var(--mist)}
+#holoScene #hl-motion[aria-pressed=true]{background:var(--mist);border-color:transparent;color:#061f36}
+#holoScene .hl-theater{
+  flex:1;position:relative;display:grid;place-items:center;
+  min-height:160px;margin:16px min(-17px,-3vw) 0;overflow-x:clip;user-select:none;-webkit-user-select:none;
+}
+#holoScene #hl-pad {
+  display:grid;place-items:center;position:relative;cursor:grab;touch-action:none;
+  width:min(88vw,88vh,860px);width:min(88vw,88dvh,860px);aspect-ratio:5/3;
+  perspective:1200px;outline:none;border:none;
+}
+#holoScene #hl-pad:focus-visible{outline:2px solid var(--mist);outline-offset:10px;border-radius:22px}
+#holoScene #hl-pad:active{cursor:grabbing}
+#holoScene #hl-pad:before {
+  content:'';position:absolute;inset:94% 5% -15%;border-radius:50%;
+  background:radial-gradient(ellipse at center,var(--mist),transparent 71%);filter:blur(13px);opacity:.26;
+}
+#holoScene .hl-orbit{
+  position:absolute;top:50%;left:50%;width:112%;height:112%;
+  border:1px solid color-mix(in srgb,var(--mist) 31%,transparent);
+  border-radius:50%;transform:translate(-50%,-50%) rotate(-27deg);pointer-events:none;
+}
+#holoScene .hl-orbit:before,#holoScene .hl-orbit:after {
+  content:'';position:absolute;left:50%;top:-3px;height:5px;width:5px;border-radius:50%;
+  background:#e3ffff;box-shadow:0 0 9px 2px var(--mist),0 0 26px 5px var(--mist);
+}
+#holoScene .hl-orbit:after {top:auto;bottom:-3px;box-shadow:0 0 11px 2px var(--tint)}
+#holoScene .hl-orbit+.hl-orbit {
+  width:107%;height:101%;transform:translate(-50%,-50%) rotate(29deg);opacity:.48;
+}
+#holoScene .hl-orbit+.hl-orbit:before,#holoScene .hl-orbit+.hl-orbit:after {width:3px;height:3px;top:-2px}
+#holoScene .hl-orbit+.hl-orbit:after {top:auto;bottom:-2px}
+#holoScene #hl-plane {
+  position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;
+  border-radius:clamp(12px,3.5vw,25px);pointer-events:none;
+}
+#holoScene .hl-side{
+  position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(1.35px);
+  outline:1px solid #ccf8ff9e;outline-offset:-1px;
+  box-shadow:0 0 0 1px #d7eeff58,0 0 35px #85d6ff26,0 22px 42px #020a2073;
+}
+#holoScene #hl-b{transform:rotateY(180deg) translateZ(1.35px)}
+#holoScene #hl-plane:after,#holoScene #hl-plane:before{
+  content:'';position:absolute;inset:11% auto 11% -1.4px;width:2.8px;
+  background:linear-gradient(var(--mist),white 40%,var(--tint));transform:rotateY(90deg);
+}
+#holoScene #hl-plane:after{left:auto;right:-1.4px}
+#holoScene #hl-movie{
+  position:absolute;inset:0;object-fit:contain;width:100%;height:100%;border-radius:16px;
+}
+#holoScene .hl-tools{display:grid;justify-items:center;gap:19px;padding-top:7px}
+#holoScene .hl-tip{gap:7px;color:#c8dbf2;font-size:13px;min-height:1.5em;text-align:center}
+#holoScene .hl-tip svg{color:var(--mist);width:18px;height:18px}
+#holoScene .hl-films{
+  gap:4px;padding:4px;background:#05122bbd;border:1px solid #a3c8f52a;border-radius:50px;
+}
+#holoScene .hl-films button{border:1px solid transparent;background:none;color:#c4d8ef;font-size:13px;min-height:36px;padding:0 13px}
+#holoScene .hl-films [aria-pressed=true]{background:#b6d9fb24;color:white;border-color:#b6defc40}
+#holoScene .hl-films i{width:15px;height:15px;border-radius:50%;border:1px solid #ffffff80}
+#holoScene [data-foil=aurora] i{background:linear-gradient(130deg,#73ffe0,#6acaff 48%,#d08afa)}
+#holoScene [data-foil=gold] i{background:linear-gradient(125deg,#ff8a6e,#ffdd87 50%,#fffce5)}
+#holoScene [data-foil=ice] i{background:linear-gradient(120deg,#f3fcff,#99deff 50%,#9a9cfc)}
+#holoScene .hl-ops{gap:10px;flex-wrap:wrap}
+#holoScene .hl-ops>*{min-width:123px;min-height:46px}
+#holoScene #hl-video,#holoScene #hl-save{color:#062138;background:linear-gradient(115deg,#eaffff,var(--mist));border-color:transparent}
+#holoScene #hl-video:hover,#holoScene #hl-save:hover{filter:brightness(1.09)}
+#holoScene #hl-side {
+  position:absolute;top:5%;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:.7em;font-size:12px;color:var(--mist);letter-spacing:.18em;
+  text-shadow:0 0 12px #011229;
+}
+#holoScene #hl-side:before,#holoScene #hl-side:after{content:'';width:2em;height:1px;background:currentColor;opacity:.55}
+#holoScene #hl-info{margin:0;font-size:12px;line-height:1.5;color:#b6cee4;text-align:center;max-width:32em}
+@media(max-height:760px){
+  #holoScene .hl-tools{gap:12px}
+  #holoScene #hl-side{top:1%}
+  #holoScene #hl-pad{width:min(87vw,77vh,860px);width:min(87vw,77dvh,860px)}
+}
+@media(max-height:760px) and (min-aspect-ratio:4/5),(max-height:560px){
+  #holoScene .hl-orbit {display:none}
+}
+@media(max-height:620px){
+  #holoScene{padding:10px 13px}
+  #holoScene #hl-side{display:none}
+  #holoScene #hl-name{display:none}
+  #holoScene .hl-theater{margin:0 -13px}
+  #holoScene .hl-tools{gap:8px}
+  #holoScene .hl-bar button,#holoScene .hl-ops>*{min-height:38px}
+  #holoScene .hl-films button{min-height:32px;padding:0 11px}
+  #holoScene #hl-pad{width:min(87vw,71vh,860px);width:min(87vw,71dvh,860px)}
+}
+@media(max-height:495px){
+  #holoScene #hl-pad{width:min(84vw,64vh,860px);width:min(84vw,64dvh,860px)}
+  #holoScene .hl-tools{gap:6px}
+  #holoScene #hl-info{font-size:11px}
+  #holoScene .hl-tip{font-size:12px}
+}
+@media(max-height:470px) and (orientation:landscape){
+  #holoScene[open]{display:grid;grid-template-columns:minmax(0,1fr) min(240px,35vw);grid-template-rows:auto 1fr;column-gap:16px}
+  #holoScene .hl-bar{grid-column:1/-1}
+  #holoScene .hl-theater{margin:0}
+  #holoScene #hl-pad{width:min(91%,100vh);width:min(91%,100dvh)}
+  #holoScene .hl-tools{align-content:center;gap:14px}
+  #holoScene .hl-films button{flex-direction:column;gap:4px;min-height:57px}
+  #holoScene .hl-films{border-radius:24px}
+}
+@media(max-height:330px) and (orientation:landscape){
+  #holoScene .hl-tools{gap:6px}
+  #holoScene .hl-films button{min-height:46px}
+}
+@media(max-width:360px){
+  #holoScene .hl-films button{padding:0 10px}
+  #holoScene .hl-ops>*{min-width:114px;padding:0 10px}
+}

@@ -1,15 +1,15 @@
 'use strict';
 (()=>{
  const $=id=>document.getElementById(id),show=(id,b)=>{$(id).hidden=!b};
- const demo=location.pathname==='/try',storage='keming-stage-shelf-v1',session='stage-key',idList=['name','motto','major','group','number'];
+ const standalone=!!window.KM_PLATES, demo=!standalone&&location.pathname==='/try',storage='keming-stage-shelf-v1',session='stage-key',idList=['name','motto','major','group','number'];
  const quotes=['愿你奔赴山海，始终眼里有光。','越过一座山，又见一片星海。','以热爱为帆，去看更远的世界。','此刻的我，正在成为想成为的人。','今天也有认真地向前一步。','山有回音，路有远方。'];
  const icons={night:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 5.1 2.8 7.1 8 8-5.2.8-7.2 2.8-8 8-.8-5.2-2.8-7.2-8-8 5.2-.9 7.2-2.9 8-8Z"/><path d="M19 2v5m-2.5-2.5h5M19 16v6m-3-3h6"/></svg>',orbit:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',hills:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 18 5-5 3 3 4-4 4 4"/><circle cx="9" cy="9" r="1.5"/></svg>',city:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4M3 15v4a2 2 0 0 0 2 2h4m6 0h4a2 2 0 0 0 2-2v-4M2 12h20M7 7h4m2 10h4"/></svg>',sound:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>',classic:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 0v18M12 8h5m-5 4h3"/></svg>'};
  let token='',round='',connected=false,inStudio=false,paused=false,photo='',style='night',color='blue',side=0;
  let draftId='',output=null,blobUrl='',confirmFn=null,renderCount=0,working=false,lastAttempt=null,warnTimer,sessionSeq=0,joinBusy=false;
  if(demo&&self!==top)document.body.classList.add('embed');
  const entry=location.hash.slice(1);
- if(location.hash)history.replaceState(null,'',location.pathname);
- try{token=sessionStorage.getItem(session)||''}catch{}
+ if(location.hash&&!standalone)history.replaceState(null,'',location.pathname);
+ if(!standalone)try{token=sessionStorage.getItem(session)||''}catch{}
  function setToken(s){
    token=s;sessionSeq++;
    try{if(s)sessionStorage.setItem(session,s);else sessionStorage.removeItem(session)}catch{}
@@ -35,10 +35,11 @@
    const enable=$('broadcast').checked&&connected&&!paused;
    $('action').textContent=enable?(demo?'生成名片并彩排':'生成名片并点亮'):'生成名片';
    const line=$('make').querySelector('.privacy');
-   line.lastChild.textContent=enable?'只发送模板和配色，不上传名片内容。':'本次仅制作名片，不向大屏发送星光。';
+   line.lastChild.textContent=standalone?'在这台设备上制作和保存，无需连接会场。':enable?'点亮时只发送模板和配色，不上传名片内容。':'本次仅制作名片，不向大屏发送星光。';
  }
  $('broadcast').onchange=updateAction;
  function network(ok,message=''){
+   Activities.network(ok,paused);
    connected=ok;show('offline',!ok||paused);
    status(!ok?'暂时离线':paused?'暂停互动':demo?'本机彩排':'现场已连接',!ok||paused);
    $('why').textContent=message||(paused?'现场暂停互动，可继续制作和保存。':'会场连接中断，仍可保存已载入的名片。');
@@ -63,18 +64,22 @@
    if(e.code===423){paused=true;network(true);return}
    if(!e.code||[401,410,503].includes(e.code))network(false,e.message);
  }
+ let polling=false;
  async function pulse(){
-   if(!token||joinBusy||document.hidden)return;
+   if(!token||joinBusy||document.hidden||polling)return;
+   polling=true;
    const seq=sessionSeq;
    try{
      const signal=await api('pulse',{});
      if(sessionSeq!==seq)return;
      if(round&&round!==signal.round)tell('新的一场已经开始');
-     round=signal.round;paused=!signal.open&&!demo;network(true);
+     round=signal.round;paused=!signal.open&&!demo;network(true);Activities.sync(signal.campus);
    }catch(e){if(seq===sessionSeq)failed(e)}
+   finally{polling=false}
  }
  function openEditor(){
    inStudio=true;show('gate',false);show('studio',true);show('backToCard',true);
+   if(!standalone&&!connected)network(false,'尚未连接会场，可以继续制作和保存名片。');
    paint();window.scrollTo(0,0);
  }
  async function enter(pin){
@@ -83,7 +88,7 @@
    $('explain').textContent='正在加入会场…';
    try{
      const data=await api('join',{pin,token});
-     setToken(data.token);round=data.round;paused=false;network(true);
+     setToken(data.token);round=data.round;paused=false;network(true);Activities.sync(data.campus);
      openEditor();$('pin').value='';
    }catch(e){
      $('joinError').textContent=e.message;$('explain').textContent='输入大屏上的六位入场码';
@@ -99,14 +104,23 @@
    show('gate',true);show('studio',false);$('explain').textContent='请看大屏，输入当前的六位入场码。';
    $('joinError').textContent='';$('pin').value='';$('pin').focus();
  };
- setInterval(pulse,12000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulse()});
- addEventListener('online',pulse);
- addEventListener('pagehide',()=>{
-   if(!token)return;
-   fetch('/api/bye',{method:'POST',credentials:'omit',keepalive:true,headers:{'X-KM-Stage':'1','Content-Type':'application/json','X-KM-Session':token},body:'{}'}).catch(()=>{});
- });
- addEventListener('pageshow',e=>{if(e.persisted)pulse()});
+ if(!standalone){
+   Activities.init(demo,async (verb,params)=>{
+     const seq=++sessionSeq;
+     try{
+       const state=await api(verb,{round,...params});
+       if(seq===sessionSeq)Activities.sync(state.campus);
+     }catch(e){failed(e);tell(e.message);if(e.code===409)pulse()}
+   },pulse,tell);
+   (function heartbeat(){setTimeout(()=>{pulse();heartbeat()},Activities.active()?1650:5200)})();
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulse()});
+   addEventListener('online',pulse);
+   addEventListener('pagehide',()=>{
+     if(!token)return;
+     fetch('/api/bye',{method:'POST',credentials:'omit',keepalive:true,headers:{'X-KM-Stage':'1','Content-Type':'application/json','X-KM-Session':token},body:'{}'}).catch(()=>{});
+   });
+   addEventListener('pageshow',e=>{if(e.persisted)pulse()});
+ }
  function data(){
    const v={style,color,photo};
    idList.forEach(id=>v[id]=$(id).value.trim());v.number=v.number.toUpperCase();
@@ -189,9 +203,11 @@
    face(0);window.scrollTo({top:0,behavior:'auto'});
  }
  async function send(event){
+   show('starCard',false);
    $('retry').disabled=true;
    try{
      const signal=await api('star',event);
+     Activities.star(signal,card(output));
      round=signal.round;paused=false;network(true);lastAttempt=null;
      result(signal.demo?'彩排星光已点亮':'你点亮了第 '+signal.id+' 颗星',
        signal.demo?'大屏将短暂显示彩排星光，不计入现场统计。':'看看大屏上的新星光。名片内容只留在你的设备。');
@@ -211,12 +227,12 @@
    working=true;$('generate').disabled=true;$('makeError').textContent='';
    try{
      if(!await paint())return;
-     output=data();lastAttempt=null;$('store').lastChild.textContent=draftId?'更新这张名片':'存到这台设备的名片夹';
+     show('starCard',false);output=data();lastAttempt=null;$('store').lastChild.textContent=draftId?'更新这张名片':'存到这台设备的名片夹';
      if($('broadcast').checked&&connected&&!paused){
        result('正在点亮星图','名片已经生成，正在连接大屏。');
        $('finished').querySelectorAll('button').forEach(b=>b.disabled=true);
        await light();
-     }else result('你的名片已生成','名片保留在本机，本次没有发送星光。',$('broadcast').checked);
+     }else result('你的名片已生成',standalone?'可以保存图片，也可以在「全息名片」里玩转光影。':'名片保留在本机，本次没有发送星光。',$('broadcast').checked);
    }finally{
      working=false;$('generate').disabled=false;$('finished').querySelectorAll('button').forEach(b=>b.disabled=false);
    }
@@ -237,7 +253,7 @@
      const image=await Paint.png(card(output),n);
      if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(image);
      const faceName=['正面','背面','双面'][n];
-     $('fullImage').src=blobUrl;$('link').href=blobUrl;
+     $('fullImage').src=blobUrl;$('fullImage').alt='名片图片';$('link').href=blobUrl;
      $('imageLabel').textContent='保存'+faceName+'图片';
      $('link').download='我的名片-'+faceName+'.png';$('download').showModal();
    }catch{tell('图片生成失败，请重试。')}
@@ -299,6 +315,11 @@
  $('collection').onclick=()=>{if(working)return;fillShelf();$('shelf').showModal()};
  async function init(){
    $('motto').value=quotes[0];choices();
+   if(standalone){
+     $('broadcast').checked=false;
+     $('shelf').querySelector('p').textContent='最多保存 12 张，换设备或清理浏览器数据前请另存图片。';
+     status('离线制卡');updateAction();openEditor();return;
+   }
    if(demo||/^[0-9]{6}$/.test(entry)){await enter(entry);return}
    if(token){
      await pulse();if(connected){openEditor();return}

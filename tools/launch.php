@@ -5,6 +5,7 @@ if (PHP_SAPI !== 'cli') {
     exit;
 }
 $root = dirname(__DIR__);
+$extensions=(string)ini_get('extension_dir');
 chdir($root);
 $check = in_array('--check', $argv, true);
 $browser = !$check && !in_array('--no-browser', $argv, true);
@@ -31,7 +32,7 @@ function keming_ready($port, $path, $post = null)
     $options = stream_context_create(array('http'=>$http));
     $result = @file_get_contents('http://127.0.0.1:' . (int) $port . $path, false, $options);
     if (!$result || empty($http_response_header) || strpos($http_response_header[0], ' 200 ') === false ||
-        !in_array('X-Keming-Edition: 3', $http_response_header, true) ||
+        !in_array('X-Keming-Edition: 4', $http_response_header, true) ||
         !in_array('X-Keming-Instance: ' . substr(hash('sha256', dirname(__DIR__)), 0, 16), $http_response_header, true)) {
         return false;
     }
@@ -63,7 +64,7 @@ if (!flock($lock, LOCK_EX | LOCK_NB)) {
     for ($attempt = 0; $attempt < 15; $attempt++) {
         $existing = (int) @file_get_contents($marker);
         if ($existing >= 8903 && $existing <= 8923 && keming_ready($existing, '/assets/icon.png')) {
-            echo "决赛版 3.3 正在运行  http://127.0.0.1:$existing/\n";
+            echo "决赛版 4.0 正在运行  http://127.0.0.1:$existing/\n";
             if ($browser) launch_browser($existing);
             exit(0);
         }
@@ -88,7 +89,7 @@ if (!is_file($root . '/data/local_admin.php') && !getenv('KEMING_ADMIN_PASSWORD'
     putenv('KEMING_ADMIN_PASSWORD=' . $temporaryPass);
 }
 putenv('KEMING_INSTANCE_ID=' . $identity);
-$server = array(PHP_BINARY, '-n', '-d', 'extension_dir=runtime/ext',
+$server = array(PHP_BINARY, '-n', '-d', 'extension_dir='.$extensions,
     '-d','extension=gd','-d','extension=mbstring','-d','extension=fileinfo',
     '-d','date.timezone=Asia/Shanghai','-d','display_errors=0','-d','log_errors=1',
     '-d','memory_limit=256M','-d','session.name=KM' . $identity . bin2hex(random_bytes(3)),
@@ -123,17 +124,20 @@ if (!preg_match('/name="preview_token" value="([0-9a-f]{48})"/', $page, $match))
 $preview = keming_ready($port, '/preview.php', array('preview_token'=>$match[1], 'theme'=>'teal','design'=>'sound'));
 if (!$preview || !@getimagesizefromstring($preview)) fail_start('无法验证会话或双面预览。请检查 ' . $working . '/php.log');
 if ($check) {
-    foreach (array('/stage.php'=>'开启局域网展示.bat','/concert.php'=>'skyData','/paper.php'=>'kmPaper','/exchange.php'=>'exchangeData') as $url=>$needle) {
+    foreach (array('/stage.php'=>'开启局域网展示.bat','/concert.php'=>'skyData','/paper.php'=>'kmPaper','/exchange.php'=>'exchangeData',
+        '/lab.php'=>'assets/lab.js','/batch.php'=>'batchStudio','/assets/batch-files.js'=>'KmBatchFiles') as $url=>$needle) {
         $response=keming_ready($port,$url);
         if (!$response || strpos($response, $needle) === false) fail_start($url.' 未能通过自检。');
     }
     $png = keming_ready($port, '/captcha.php');
     if (!$png || !@getimagesizefromstring($png)) fail_start('验证码绘制失败。');
-    echo "OK  KeMing V3.3 / PHP " . PHP_VERSION . " / GD / 字体 / 工作台 / 会话与双面预览 / 验证码 / $port\n";
+    echo "OK  KeMing V4.0 / PHP " . PHP_VERSION . " / GD / 字体 / 工作台 / 会话与双面预览 / 验证码 / $port\n";
     exit(0);
 }
-echo "\n    刻名   |   第三版  3.3 决赛版\n\n";
+echo "\n    刻名   |   星际校园 4.0\n\n";
 echo "工作台    http://127.0.0.1:$port/\n";
+echo "实验室    http://127.0.0.1:$port/lab.php\n";
+echo "全班制卡  http://127.0.0.1:$port/batch.php\n";
 echo "画廊      http://127.0.0.1:$port/gallery.php?view=samples\n";
 echo "星图      http://127.0.0.1:$port/concert.php\n";
 echo "听谱      http://127.0.0.1:$port/paper.php\n";

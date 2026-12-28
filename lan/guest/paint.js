@@ -2,7 +2,7 @@
 function disc(g,x,y,r,color){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=color;g.fill()}
 const Paint=(()=>{
  const W=900,H=540;
- const cache=new Map(),jobs=new WeakMap();
+ const cache=new Map(),jobs=new WeakMap(),models=new WeakMap();
  const font={
    sans:'"PingFang SC","Microsoft YaHei",system-ui,sans-serif',
    serif:'"Songti SC","SimSun","Noto Serif CJK SC",serif',
@@ -15,7 +15,7 @@ const Paint=(()=>{
    const task=new Promise((resolve,reject)=>{
      const image=new Image();image.onload=()=>resolve(image);
      image.onerror=()=>{cache.delete(url);reject(Error('名片素材未能载入，请刷新重试。'))};
-     image.src=url;
+     image.src=window.KM_PLATES?.[url]||url;
    });
    if(cache.size>28)cache.delete(cache.keys().next().value);
    cache.set(url,task);return task;
@@ -117,7 +117,7 @@ const Paint=(()=>{
    }
    label(g,s,cx,y+91,18,'#101d2a',363,'mono',500,'center');
  }
- function front(g,v,photo,score,c){
+ function front(g,v,photo,score,c,planes){
    const {base:style,font:f,shape,size,line}=v.style;
    const {ink,second,tint,light}=c;
    const isClassic=style==='classic',sound=style==='sound';
@@ -128,7 +128,7 @@ const Paint=(()=>{
      label(g,v.number,100,53,20,second,345,'mono',500);
    }else label(g,v.number,54,53,20,second,370,'mono',500);
    const x=55,y=108,w=99;
-   portrait(g,v,photo,x,y,w,ink,tint,light);
+   portrait(planes?.portrait||g,v,photo,x,y,w,ink,tint,light);
    label(g,v.name,184,143,61*size/100,ink,style==='sound'?290:303,f,700);
    label(g,v.major,186,197,23,second,style==='sound'?282:300,f,500);
    label(g,v.group,55,264,24,ink,385,f,500);
@@ -197,7 +197,7 @@ const Paint=(()=>{
    });
    g.restore();
  }
- function night(g,v,photo,side,c){
+ function night(g,v,photo,side,c,planes){
    const tint=blend(v.palette.main,255,.64),warm=blend(v.palette.accent,255,.55);
    const glow=g.createLinearGradient(0,0,888,500);
    glow.addColorStop(0,v.palette.main+'44');glow.addColorStop(.54,v.palette.main+'2b');glow.addColorStop(1,v.palette.accent+'70');
@@ -206,6 +206,7 @@ const Paint=(()=>{
    g.fillStyle=shade;g.fillRect(0,0,W,H);
    const bottom=g.createLinearGradient(0,326,0,540);bottom.addColorStop(0,'#02071a00');bottom.addColorStop(1,'#010b1ce0');
    g.fillStyle=bottom;g.fillRect(0,326,W,220);
+   if(planes)g=planes.text;
    if(side){
      g.fillStyle='#04152a45';g.fillRect(0,0,W,H);
      constellation(g,v,465,46,361,143,tint);
@@ -223,7 +224,7 @@ const Paint=(()=>{
    stroke(g,55,57,125,57,tint,2);disc(g,138,57,3.5,warm);
    if(!v.shared)label(g,v.number,164,57,20,'#deefff',312,'mono',500);
    const x=v.photo?176:52;
-   if(v.photo)portrait(g,v,photo,57,114,94,'#fff',tint,false);
+   if(v.photo)portrait(planes?.portrait||g,v,photo,57,114,94,'#fff',tint,false);
    label(g,v.name,x,143,73,'#fff',v.photo?316:415,'sans',700);
    label(g,[v.major,v.group].filter(Boolean).join('   ·   '),x+3,217,24,tint,385,'sans',500);
    constellation(g,v,555,155,281,133,warm);
@@ -235,15 +236,33 @@ const Paint=(()=>{
    const s=v.style,p=v.palette,b=side&&s.base==='sound'?'sound_back':s.base;
    const [image,photo]=await Promise.all([picture(b==='night'?'/plates/night.webp':'/plates/'+b+'-'+p.id+'.webp'),picture(side?'':v.photo)]);
    if(jobs.get(canvas)!==key)return false;
-   const score=v;
+   const model={v,side,b,image,photo,p};
+   models.set(canvas,model);
+   render(canvas,model);return true;
+ }
+ function render(canvas,{v,side,b,image,photo,p},planes){
    const g=canvas.getContext('2d');
    const light=b==='hills'||b==='classic'&&p.id==='celadon';
    const c={light,ink:light?'#102f31':'#ffffff',second:light?'#31484a':'#dce8f4',tint:light?blend(p.main,0,.43):blend(p.accent,255,.34)};
    g.save();g.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
    g.imageSmoothingQuality='high';
    base(g,image,p,light);
-   if(b==='night')night(g,v,photo,side,c);else if(side)back(g,v,score,c);else front(g,v,photo,score,c);
-   g.restore();return true;
+   const text=planes?.text||g;
+   if(b==='night')night(g,v,photo,side,c,planes);else if(side)back(text,v,v,c);else front(text,v,photo,v,c,planes);
+   g.restore();
+ }
+ // 只在打开全息预览时按需拆层。原始图片和打印始终沿用普通渲染。
+ function depth(canvas,previous){
+   const model=models.get(canvas);if(!model)return null;
+   if(previous?.model===model)return previous;
+   const width=canvas.width;
+   const layer=()=>{
+     const c=surface(width),ctx=c.getContext('2d');
+     ctx.scale(width/W,c.height/H);return ctx;
+   };
+   const planes={model,bg:surface(width),text:layer(),portrait:layer()};
+   render(planes.bg,model,planes);
+   return planes;
  }
  function surface(width=W){
    const canvas=document.createElement('canvas');canvas.width=width;canvas.height=Math.round(width*.6);return canvas;
@@ -262,5 +281,5 @@ const Paint=(()=>{
    }else await draw(canvas,v,side);
    return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('无法导出图片，请重试。')),'image/png'))
  }
- return {surface,draw,png,clear:()=>cache.clear()};
+ return {surface,draw,png,depth,clear:()=>cache.clear()};
 })();

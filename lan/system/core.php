@@ -13,6 +13,7 @@ const KM_MAX_GUESTS=160;
 const KM_MAX_STARS=1000;
 const KM_DIR=__DIR__.'/..';
 const KM_ROOT=__DIR__.'/../..';
+require_once __DIR__.'/campus.php';
 function kmLanIPv4(string $ip): bool {
     return (bool)filter_var($ip,FILTER_VALIDATE_IP,FILTER_FLAG_IPV4) &&
        preg_match('~^(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)~D',$ip)===1;
@@ -61,7 +62,8 @@ function kmNewCode(string $old=''): string {
     return $pin;
 }
 function kmBlankRoom():array {
-    return ['round'=>bin2hex(random_bytes(5)),'since'=>time(),'stars'=>[],'seen'=>[],'played'=>0,'lastDemo'=>null];
+    return ['round'=>bin2hex(random_bytes(5)),'since'=>time(),'stars'=>[],'seen'=>[],'played'=>0,'lastDemo'=>null,
+        'feedback'=>kmNewPoll(),'pairs'=>[],'nextPair'=>0,'teamSize'=>2];
 }
 function kmInit(array $adapter,int $hostPort,string $identity): array {
     return [
@@ -93,10 +95,14 @@ function kmTx(callable $fn,?string $run=null,bool $readOnly=false): mixed {
 }
 function kmCull(array &$s):void {
     $now=time();
-    foreach($s['devices'] as $key=>$d){if($d['at']<$now-1200)unset($s['devices'][$key]);}
+    foreach($s['devices'] as $key=>$d){
+        if($d['at']<$now-90)kmLeavePair($s['room'],substr(hash('sha256',$key),0,18));
+        if($d['at']<$now-1200)unset($s['devices'][$key]);
+    }
     foreach($s['tries'] as $key=>$d){if($d['start']<$now-60)unset($s['tries'][$key]);}
 }
 function kmSnapshot(array $s):array {
+    kmCull($s);
     $room=$s['room'];
     $online=0;
     foreach($s['devices'] as $d)if(!$d['demo']&&$d['at']>=time()-KM_ALIVE)$online++;
@@ -105,10 +111,12 @@ function kmSnapshot(array $s):array {
         'address'=>$url,'pin'=>$s['pin'],'device'=>$s['device'],'generation'=>$s['generation'],
         'round'=>$room['round'],'since'=>$room['since'],'now'=>time(),'expires'=>$s['expires'],
         'peer'=>(bool)$s['peer'],'online'=>$online,'users'=>count($room['seen']),'makers'=>$room['played'],
-        'total'=>count($room['stars']),'stars'=>array_slice($room['stars'],-100),'demo'=>$room['lastDemo']];
+        'total'=>count($room['stars']),'stars'=>array_slice($room['stars'],-100),'demo'=>$room['lastDemo'],
+        'artStars'=>$room['stars']?:($room['lastDemo']?[$room['lastDemo']]:[]),
+        'classroom'=>kmClassroom($s)];
 }
 function kmRotate(array &$s):void {
-    $s['pin']=kmNewCode($s['pin']);$s['devices']=[];$s['tries']=[];$s['generation']++;
+    $s['pin']=kmNewCode($s['pin']);$s['devices']=[];$s['room']['pairs']=[];$s['tries']=[];$s['generation']++;
 }
 function kmGuestEntry(array &$s,string $address,array $data,bool $demo=false):array {
     kmCull($s);
@@ -128,7 +136,8 @@ function kmGuestEntry(array &$s,string $address,array $data,bool $demo=false):ar
     $existing=is_string($token)&&preg_match('/^[a-f0-9]{48}$/D',$token)&&isset($s['devices'][$token])&&$s['devices'][$token]['demo']===$demo;
     if(!$existing){
         if(count($s['devices'])>=KM_MAX_GUESTS){
-            foreach($s['devices'] as $prev=>$client){if($client['at']<time()-KM_ALIVE){unset($s['devices'][$prev]);break;}}
+            foreach($s['devices'] as $prev=>$client){if($client['at']<time()-KM_ALIVE){
+                kmLeavePair($s['room'],substr(hash('sha256',$prev),0,18));unset($s['devices'][$prev]);break;}}
             if(count($s['devices'])>=KM_MAX_GUESTS)return [429,['error'=>'本场人数已满，请稍后再试。']];
         }
         $token=bin2hex(random_bytes(24));
@@ -137,10 +146,12 @@ function kmGuestEntry(array &$s,string $address,array $data,bool $demo=false):ar
     $s['devices'][$token]['at']=time();
     $tag=substr(hash('sha256',$token),0,18);
     if(!$demo&&count($s['room']['seen'])<5000)$s['room']['seen'][$tag]??=false;
-    return [200,['token'=>$token,'demo'=>$demo,'round'=>$s['room']['round'],'total'=>count($s['room']['stars'])]];
+    return [200,['token'=>$token,'demo'=>$demo,'round'=>$s['room']['round'],'total'=>count($s['room']['stars']),
+        'campus'=>kmForPhone($s,$token)]];
 }
 function kmSignal(array &$s,string $verb,string $token,array $input,bool $demo=false):array {
     if(!$s['active']||$s['action']||$s['stopping'])return [503,['error'=>'会场暂停连接，名片仍可在本机保存。']];
+    kmCull($s);
     $now=time();
     if(!preg_match('/^[a-f0-9]{48}$/D',$token)||!isset($s['devices'][$token])||$s['devices'][$token]['demo']!==$demo||$s['devices'][$token]['at']<$now-1200)
         return [401,['error'=>'连接已失效，请使用大屏上的新入场码。']];
@@ -149,8 +160,19 @@ function kmSignal(array &$s,string $verb,string $token,array $input,bool $demo=f
     $d['at']=$now;$tag=substr(hash('sha256',$token),0,18);
     if(!$demo&&count($room['seen'])<5000)$room['seen'][$tag]??=false;
     $status=['round'=>$room['round'],'total'=>count($room['stars']),'open'=>$s['open']];
-    if($verb==='pulse')return [200,$status];
+    if($verb==='pulse')return [200,$status+['campus'=>kmForPhone($s,$token)]];
+    if($verb==='pair'&&($input['act']??'')==='leave'&&($input['round']??'')===$room['round']){
+        if(array_diff(array_keys($input),['act','round','id']))return [400,['error'=>'请求有误。']];
+        if(!isset($room['pairs'][$tag])||($input['id']??null)!==$room['pairs'][$tag]['id'])
+            return [409,['error'=>'组队状态已更新，请重试。']];
+        kmLeavePair($room,$tag);
+        return [200,$status+['campus'=>kmForPhone($s,$token)]];
+    }
     if(!$s['open']&&!$demo)return [423,['error'=>'会场暂停互动，你仍可保存自己的名片。']];
+    if($verb==='vote'||$verb==='pair'||$verb==='extra'){
+        if(($input['round']??'')!==$room['round'])return [409,['error'=>'场次已变化，请更新后重试。']];
+        return kmActivity($s,$token,$verb,$input);
+    }
     $style=$input['style']??null;$color=$input['color']??null;$nonce=$input['event']??null;
     if(!is_string($style)||!isset(KM_STYLES[$style])||!is_string($color)||!isset(KM_COLORS[$color])||
         !is_string($nonce)||!preg_match('/^[a-f0-9]{24}$/D',$nonce)||array_diff(array_keys($input),['event','style','color','round']))

@@ -8,8 +8,17 @@ function kmCheck(bool $value,string $message):void{
 }
 $count=0;
 foreach(['host/index.html','host/stage.js','host/stars.js','host/stage.css','host/qrcode.js','host/qrcode-LICENSE.txt','host/sky.png',
- 'shared/icon.png','guest/index.html','guest/paint.js','guest/plates.json','guest/settings-src.js','guest/studio.js','guest/studio.css']as $file){
+ 'shared/icon.png','guest/index.html','guest/paint.js','guest/plates.json','guest/settings-src.js','guest/studio.js','guest/studio.css',
+ 'guest/activities.js','guest/activities.css','guest/holo.js','guest/holo.css',
+ 'host/classroom.js','host/classroom.css','host/mosaic.js','host/mosaic.css','system/campus.php']as $file){
     kmCheck(is_file(KM_DIR.'/'.$file)&&filesize(KM_DIR.'/'.$file)>90,'缺少文件 lan/'.$file);
+}
+foreach(['lab.php','lab_engine.php','batch.php','assets/lab.css','assets/lab.js','assets/batch.css','assets/batch.js','assets/batch-files.js'] as $file)
+    kmCheck(is_file($file)&&filesize($file)>90,'实验室或全班制卡文件缺失 '.$file);
+foreach(['docs/六项功能预览.html','docs/一页彩排卡.pdf','docs/全息名片-演示.mp4','docs/星绘汇聚-演示.mp4',
+         'docs/预览/全息封面.png','docs/预览/星绘封面.png','docs/预览/星光搭子.png','docs/预览/实验室.png',
+         'docs/预览/课堂星云.png','docs/预览/全班制卡.png'] as $file){
+    if(!is_file($file)||filesize($file)<900)echo "  提示  备用演示素材不完整，请检查 $file\n";
 }
 $table=json_decode(file_get_contents(KM_DIR.'/guest/plates.json'),true);
 kmCheck(isset($table['map']['*'])&&array_keys($table['palettes'])===array_keys(KM_COLORS),'配色或条形码表损坏');

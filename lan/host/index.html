@@ -1,14 +1,23 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>现场星图 · 刻名</title>
+<title>星际校园 · 刻名 4.0</title>
 <meta name="theme-color" content="#06142d"><link rel="icon" href="/icon.png">
 <link rel="stylesheet" href="/stage.css"><link rel="preload" as="image" href="/sky.png">
-<script src="/qrcode.js" defer></script><script src="/stars.js" defer></script><script src="/stage.js" defer></script>
+<link rel="stylesheet" href="/classroom.css"><link rel="stylesheet" href="/mosaic.css">
+<script src="/qrcode.js" defer></script><script src="/stars.js" defer></script>
+<script src="/mosaic.js" defer></script><script src="/tables.js" defer></script>
+<script src="/classroom.js" defer></script><script src="/stage.js" defer></script>
 </head><body>
 <img class="sky" id="sky" src="/sky.png" alt=""><div class="veil"></div>
 <canvas id="lights" aria-hidden="true"></canvas>
-<header class="bar"><div class="brand"><img src="/icon.png" alt=""><b>刻名</b><span>现场星图</span></div>
+<header class="bar"><div class="brand"><img src="/icon.png" alt=""><b>刻名</b><span>星际校园</span></div>
+<div id="modes" role="group" aria-label="切换大屏">
+<button id="starsView" aria-pressed="true">现场星图</button>
+<button id="pairsView" aria-pressed="false">星光搭子</button>
+<button id="pollView" aria-pressed="false">课堂星云</button>
+<button id="artView">万人星绘<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M6 4h14v14"/></svg></button>
+</div>
 <nav aria-label="大屏操作">
 <a href="/try" target="_blank" rel="noopener" id="rehearse"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.6h2"/></svg>本机彩排</a>
 <button id="manage"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3m4 0h11M3 18h11m4 0h3M3 12h10m4 0h4"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>会场设置</button>
@@ -28,6 +37,33 @@
 <div><strong id="makers">0</strong><span>参与设备</span></div>
 <div><strong id="online">0</strong><span>当前在线</span></div>
 </div>
+</section>
+<section id="activity" hidden>
+  <div id="connectionLabel"></div>
+  <div id="teamPanel" hidden>
+    <div class="teamHeading"><h2>星光搭子</h2><div class="groupSwitch" role="group" aria-label="组队方式">
+      <button id="duos" aria-pressed="true">双人互助</button><button id="quads" aria-pressed="false">四人实训</button>
+    </div></div>
+    <p class="lead">手机点「找搭子」，选一项会的，再选一项想学的。</p>
+    <canvas id="constellation" width="960" height="405" aria-label="组队成功后的技能连线"></canvas>
+    <div class="teamStats"><b id="mates">0</b> 组已配对 <span></span><b id="queue">0</b> 人在等待</div>
+    <p id="teamHelp">互相能教对方的同学优先配对，双方同意后连线。</p>
+  </div>
+  <div id="pollPanel" hidden>
+    <div class="teamHeading"><h2>课堂星云</h2><button id="morePoll" hidden aria-haspopup="dialog">提问与难度</button></div>
+    <div id="topicEdit"><label for="topic">这一轮想了解什么？</label>
+    <input id="topic" value="你掌握了 PHP 绘制名片的流程吗？" maxlength="36" autocomplete="off"></div>
+    <p id="subject" hidden></p>
+    <div id="cloud">
+      <canvas id="nebula" width="400" height="400" aria-hidden="true"></canvas>
+      <div id="responses"><strong>0</strong><span>份反馈</span></div>
+      <div id="tally"></div>
+    </div>
+    <p id="pollHint" role="status"></p>
+    <div class="tools"><button id="startPoll">发起反馈</button><button id="finishPoll" hidden>结束本轮</button><button id="againPoll" hidden>再测一次</button>
+    <button id="nextPoll" hidden>新主题</button><button id="goBack" hidden>取消</button>
+    <button id="excelPoll" hidden>导出 Excel</button><button id="printPoll" hidden>打印 / PDF</button></div>
+  </div>
 </section>
 <section class="entry" aria-labelledby="joinTitle">
 <div id="demoView" hidden>
@@ -66,5 +102,18 @@
 <p>在线数来自最近 32 秒有响应的手机会话。参与设备按已点亮的匿名会话计算，换码或更换浏览器后重新计数。本机彩排不纳入统计。</p></details>
 <div class="actions"><button id="stop" class="danger">结束展示</button><button data-close class="primary">返回大屏</button></div></dialog>
 <dialog id="ask"><div class="heading"><h2 id="askTitle"></h2></div><p id="askText"></p><div class="actions"><button data-close>取消</button><button class="primary" id="apply">确定</button></div></dialog>
+<section id="mosaic" hidden></section>
+<dialog id="pulseDetails" aria-labelledby="pulseTitle">
+  <div class="heading"><h2 id="pulseTitle">提问与难度</h2><button data-close aria-label="关闭">×</button></div>
+  <p id="pulseCaption"></p>
+  <div id="levels" role="group" aria-label="本轮难度评价">
+    <div>偏易<strong>0</strong></div><div>适中<strong>0</strong></div><div>偏难<strong>0</strong></div>
+  </div>
+  <h3 id="askCount">匿名提问</h3>
+  <p id="remindScreen">原文会显示在这块屏幕上，请先暂停投影。进入下一轮后只保留汇总。</p>
+  <button id="readQuestions" aria-expanded="false" aria-controls="questionList">查看本轮提问</button>
+  <ol id="questionList" hidden></ol>
+</dialog>
+<section id="report" hidden></section>
 <div id="toast" role="status" hidden></div>
 </body></html>

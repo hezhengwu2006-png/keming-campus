@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六项功能预览 · 刻名 4.0</title>
+<link rel="icon" href="../lan/shared/icon.png">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;color:#f1f6ff;background:#040f22;font:16px/1.6 "Microsoft YaHei","PingFang SC",sans-serif;--mint:#92f1de;--border:#b6d8ff30}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse 68% 75% at 18% 32%,#13385a7a,transparent),radial-gradient(ellipse 42% 75% at 97% 89%,#2a1c5266,transparent)}
+a,button{font:inherit;color:inherit;cursor:pointer}
+a{text-decoration:none}
+:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+main{margin:auto;max-width:1660px;padding:0 clamp(18px,4vw,76px)}
+header,footer,.brand,.nav,nav,.control,.chip{display:flex;gap:12px;align-items:center}
+header,footer{justify-content:space-between;min-height:76px}
+header{border-bottom:1px solid var(--border)}
+.brand{font-weight:700;letter-spacing:.04em;font-size:21px}.brand img{width:34px;border-radius:10px}
+.brand span{color:#b6cde8;font-weight:400;font-size:15px;letter-spacing:.02em;padding-left:14px;margin-left:4px;border-left:1px solid var(--border)}
+button,.chip{background:#b6d8ff09;border:1px solid var(--border);border-radius:12px;padding:7px 14px;font-size:14px;justify-content:center;white-space:nowrap}
+button:hover,.chip:hover{background:#b6d8ff23;color:white}button:disabled{opacity:.35;cursor:default;background:transparent}
+section{display:grid;grid-template-columns:minmax(235px,26%) minmax(0,1fr);gap:clamp(20px,3vw,55px);align-items:center;padding:2.5vh 0}
+.copy h1{font-size:clamp(28px,2.6vw,45px);line-height:1.26;letter-spacing:.025em;margin:19px 0}
+.copy p{margin:12px 0;font-size:clamp(16px,1.3vw,22px);color:#d1e1f6;line-height:1.85}
+.copy .index{color:var(--mint);font:600 16px/1.6 Consolas,monospace;letter-spacing:.08em}
+.copy .spot{border-top:1px solid var(--border);margin-top:25px;padding-top:17px;color:#a5bedc;font-size:clamp(13px,1vw,17px);line-height:1.7}
+.copy .spot b{display:block;color:#f0f7ff;font-weight:500}
+.copy .spot a{color:var(--mint);border-bottom:1px solid #92f1de88}
+figure{margin:0;display:grid;align-items:center;justify-items:center;position:relative;min-width:0}
+figure img,video{display:block;max-width:100%;max-height:calc(95vh - 200px);border-radius:18px;box-shadow:0 20px 55px #0005;outline:1px solid var(--border)}
+video{width:100%;background:#020e20;aspect-ratio:16/9}
+figure a{display:block;min-width:0;cursor:zoom-in}
+figure a:hover img{outline-color:#91e7df99}
+figure small{color:#b8cadf;font-size:13px;margin-top:10px}
+.js main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+#show{flex:1;display:grid;align-items:center}
+.js section:not(.on){display:none}
+footer{border-top:1px solid var(--border);min-height:88px}
+footer small{font-size:13px;letter-spacing:.015em;color:#9fb9d9}
+nav{gap:6px}
+nav a{border-radius:9px;color:#b0c6de;padding:8px 11px;font-size:14px;white-space:nowrap}
+nav a:hover{background:#ffffff0e}
+nav a[aria-current]{background:var(--mint);color:#042834;font-weight:700}
+.control button{font-size:24px;line-height:1;min-height:42px;min-width:50px}
+[hidden]{display:none!important}
+@media(max-width:1080px){footer small{display:none}.copy h1{font-size:27px}.copy p{font-size:16px}header,footer{min-height:65px}figure img,video{max-height:calc(95vh - 166px)}}
+@media(min-width:741px) and (max-width:930px){
+ main{padding:0 2.5vw}
+ section{grid-template-columns:31% minmax(0,1fr);gap:20px}
+ .copy h1{font-size:24px}.copy p{font-size:15px;line-height:1.65}.copy .spot{margin-top:14px;padding-top:12px}
+ .brand span{font-size:13px}nav a{font-size:13px;padding:7px}.control button{min-width:38px;padding:7px}
+}
+@media(max-width:740px){
+  header,footer{gap:8px;flex-wrap:wrap;min-height:66px;padding:10px 0}footer{justify-content:center}.brand{gap:6px;font-size:18px}.brand span{display:none}
+  .nav{gap:8px}.chip,.nav button{font-size:13px;padding:6px 10px}.brand img{width:30px}
+  section{grid-template-columns:100%;gap:18px;padding:20px 0}
+  .copy h1{margin:10px 0}.copy p{font-size:16px;line-height:1.6}.copy .spot{margin-top:12px;padding-top:10px}
+  .copy .spot b{display:inline;margin-right:1em}
+  figure img,video{max-height:none;max-width:100%;border-radius:10px}
+  figure small{text-align:center;font-size:12px}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:2px}nav a{text-align:center;padding:7px 2px;font-size:13px}.control{width:100%;justify-content:space-between}.control button{width:46%}
+}
+@media(max-width:380px){main{padding:0 11px}.nav{gap:6px}.chip,.nav button{font-size:12px;padding:6px}.brand{font-size:16px}.brand img{width:26px}}
+@media(max-height:500px) and (min-width:821px){figure img,video{max-height:340px}}
+@media(prefers-reduced-motion:no-preference){.js section.on{animation:reveal .28s ease-out}@keyframes reveal{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><img src="../lan/shared/icon.png" alt="">刻名 <span>星际校园　/　六项功能预览</span></div>
+  <div class="nav"><a class="chip" href="../00-决赛上手.html">返回彩排卡</a><button id="screen" hidden>全屏演示</button></div>
+</header>
+<div id="show" aria-live="polite">
+  <section id="feedback">
+    <div class="copy">
+      <div class="index">01 / 06　匿名反馈</div>
+      <h1>课堂星云</h1>
+      <p>同一个问题，讲解前后各问一次。学生在手机上匿名选择，老师能看到有多少人希望再讲一遍。</p>
+      <div class="spot"><b>互动大屏 → 课堂星云</b>可匿名提问、评价难度。Excel 和打印报告只含正式汇总。</div>
+    </div>
+    <figure><a href="预览/课堂星云.png" target="_blank" rel="noopener"><img src="预览/课堂星云.png" alt="课堂星云中两轮反馈的票数和比例对比，示例数据"></a><small>示例数据　·　点击画面查看原图</small></figure>
+  </section>
+  <section id="lab">
+    <div class="copy">
+      <div class="index">02 / 06　PHP 绘图</div>
+      <h1>名片解剖实验室</h1>
+      <p>姓名从三个字换成七个字，怎样让它留在边界里？在第 5 步打开辅助线，观察程序测量文字宽度、逐级缩小字号。</p>
+      <div class="spot"><b>电脑工作台 → 名片实验室</b>拖动时间轴，逐步查看绘图快照、实际源码和耗时。</div>
+    </div>
+    <figure><a href="预览/实验室.png" target="_blank" rel="noopener"><img src="预览/实验室.png" alt="七字姓名的字号由 71 自动缩小到 44，文本宽度与排版边界吻合"></a><small>示例姓名　·　点击画面查看原图</small></figure>
+  </section>
+  <section id="batch">
+    <div class="copy">
+      <div class="index">03 / 06　批量制作</div>
+      <h1>全班制卡</h1>
+      <p>老师导入名册，按学号匹配照片。修正重号或缺项后，整班可一次导出双面图片和 A4 打印文件。</p>
+      <div class="spot"><b>电脑工作台 → 全班制卡</b>每批最多 100 人。默认不印学号，通讯录中的联系方式需另行勾选。</div>
+    </div>
+    <figure><a href="预览/全班制卡.png" target="_blank" rel="noopener"><img src="预览/全班制卡.png" alt="四人示例名册、长边翻转打印说明和双面名片预览"></a><small>虚构名册　·　点击画面查看原图</small></figure>
+  </section>
+  <section id="hologram">
+    <div class="copy">
+      <div class="index">04 / 06　翻面与追光</div>
+      <h1>全息名片</h1>
+      <p>手指滑过，星光随之移动。轻点卡面翻到背后。支持方向传感器的浏览器还可以用倾斜动作控制光影。</p>
+      <div class="spot"><b>手机制卡 → 全息名片</b><a href="../全息名片-离线版.html">打开离线制卡工具</a>　<a href="全息名片-演示.mp4">单独播放</a></div>
+    </div>
+    <figure><video controls playsinline muted preload="metadata" poster="预览/全息封面.png" src="全息名片-演示.mp4" aria-label="全息名片正反面无声样片"></video><small>示例名片　·　约 6 秒　·　点击播放</small></figure>
+  </section>
+  <section id="team">
+    <div class="copy">
+      <div class="index">05 / 06　技能互补</div>
+      <h1>星光搭子</h1>
+      <p>一位同学会 PHP，想学前端。另一位刚好相反。两人确认后，手机显示相同的会合码，大屏亮起技能连线。</p>
+      <div class="spot"><b>互动大屏 → 星光搭子</b>老师也可选「四人实训」。等所有组员确认后，大家都能保存小组纪念卡。</div>
+    </div>
+    <figure><a href="预览/星光搭子.png" target="_blank" rel="noopener"><img src="预览/星光搭子.png" alt="彩排手机显示会合码，左侧大屏上的 PHP 和前端技能亮起连线"></a><small>模拟组队　·　点击画面查看原图</small></figure>
+  </section>
+  <section id="mosaic">
+    <div class="copy">
+      <div class="index">06 / 06　班级共创</div>
+      <h1>万人星绘</h1>
+      <p>请一位同学说出自己的星号。大屏上的星光汇成班名或校徽，再用「寻星」找到这位同学点亮的那一颗。</p>
+      <div class="spot"><b>互动大屏 → 万人星绘</b>主星记录每次点亮，星尘补全轮廓。<a href="星绘汇聚-演示.mp4">单独播放</a></div>
+    </div>
+    <figure><video controls playsinline muted preload="metadata" poster="预览/星绘封面.png" src="星绘汇聚-演示.mp4" aria-label="两个模拟设备参与的班名星光汇聚无声短片"></video><small>两台模拟设备　·　约 6 秒　·　点击播放</small></figure>
+  </section>
+</div>
+<footer>
+  <nav aria-label="演示章节">
+    <a href="#feedback">课堂星云</a><a href="#lab">实验室</a><a href="#batch">全班制卡</a>
+    <a href="#hologram">全息名片</a><a href="#team">星光搭子</a><a href="#mosaic">万人星绘</a>
+  </nav>
+  <small>按 ← → 键切换</small>
+  <div class="control" hidden><button id="previous" aria-label="上一项">←</button><button id="next" aria-label="下一项">→</button></div>
+</footer>
+</main>
+<script>
+'use strict';
+const sections=Array.from(document.querySelectorAll('section'));
+const links=Array.from(document.querySelectorAll('nav a'));
+const previous=document.getElementById('previous'),next=document.getElementById('next'),toggle=document.getElementById('screen');
+let current=-1;
+function display(){
+  const index=Math.max(0,sections.findIndex(s=>'#'+s.id===location.hash));
+  if(index===current)return;
+  sections.forEach((s,i)=>{
+    const video=s.querySelector('video');
+    if(video && i!==index){video.pause();if(video.readyState)video.currentTime=0}
+    s.classList.toggle('on',i===index);
+    if(i===index)links[i].setAttribute('aria-current','step');
+    else links[i].removeAttribute('aria-current');
+  });
+  current=index;
+  previous.disabled=index===0;next.disabled=index===sections.length-1;
+  if(document.activeElement?.tagName==='VIDEO')document.activeElement.blur();
+  document.title=sections[index].querySelector('h1').textContent+' · 刻名 4.0 预览';
+  window.scrollTo(0,0);
+}
+function jump(index){
+  if(!sections[index]||index===current)return;
+  location.replace('#'+sections[index].id);
+}
+links.forEach((link,i)=>link.onclick=e=>{e.preventDefault();jump(i)});
+previous.onclick=()=>jump(current-1);
+next.onclick=()=>jump(current+1);
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('video'))return;
+  const target={ArrowRight:current+1,ArrowLeft:current-1,Home:0,End:sections.length-1}[e.key];
+  if(typeof target==='number'){e.preventDefault();jump(target)}
+});
+addEventListener('hashchange',display);
+if(document.fullscreenEnabled){
+  toggle.hidden=false;
+  toggle.onclick=async()=>{
+    try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+    catch{toggle.textContent='可按 F11 全屏'}
+  };
+  document.addEventListener('fullscreenchange',()=>{toggle.textContent=document.fullscreenElement?'退出全屏':'全屏演示'});
+}
+for(const video of document.querySelectorAll('video')){
+  const showPoster=()=>{
+    const fallback=document.createElement('img');
+    fallback.src=video.poster;fallback.alt=video.getAttribute('aria-label');
+    video.parentElement.querySelector('small').textContent='当前浏览器无法播放，已切换到画面预览。';
+    video.replaceWith(fallback);
+  };
+  if(video.error)showPoster();else video.addEventListener('error',showPoster,{once:true});
+}
+document.documentElement.classList.add('js');
+document.querySelector('.control').hidden=false;
+display();
+</script>
+</body>
+</html>

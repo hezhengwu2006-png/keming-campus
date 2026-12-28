@@ -170,6 +170,19 @@ body.embed #takeHome{display:none}
 #options button:nth-child(2){--c:#3c85ec}#options button:nth-child(3){--c:#d28a15}#options button:nth-child(4){--c:#ce415c}
 #options button:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--c)}
 #options button[aria-pressed=true]{border-color:var(--c);background:#fff}
+#extraPoll{margin:14px 0 0;padding:0;border-bottom:0}
+#extraPoll summary{padding:15px 2px 1px;font-size:15px;color:#123956}
+#extraPoll summary small{margin-right:auto;color:#4b637b;font-weight:400;font-size:12px}
+#extraPoll summary:after{content:'';border:solid #097364;border-width:0 2px 2px 0;transform:rotate(45deg);width:8px;height:8px;margin:-5px 5px 0}
+#extraPoll[open] summary:after{transform:rotate(225deg);margin:5px 5px 0}
+#extraPoll p{font-size:13px;margin-top:10px}
+#chooseLevel,.questionActions{display:flex;gap:8px;margin-top:10px}
+#extraPoll button{flex:1;min-height:42px;font-size:14px;border-radius:11px;margin:0}
+#chooseLevel button{color:#294461;border:1px solid var(--line);background:#f2f6fa}
+#chooseLevel button[aria-pressed=true]{background:#dbf7ed;color:#045745;border-color:#2b9e87}
+#retractQuestion{background:#f6e9ed;color:#87374a}
+#extraPoll #questionState{color:#076457}
+#questionState:empty,.questionActions:not(:has(button:not([hidden]))){display:none}
 @media(max-width:380px){#events button{font-size:12px;gap:3px}#events{gap:5px}#options button{font-size:13px}.activityDialog{padding:16px}}
 body.embed #events{margin-bottom:10px}body.embed #events button{font-size:12px;padding:8px 0;border-radius:10px}
 @media(max-height:500px){#pairTicket{padding:15px 10px}.activityDialog p{font-size:12px}.activityDialog label{margin:9px 0 4px}}
@@ -374,7 +387,7 @@ html:has(#holoScene[open]){overflow:hidden}
 <label for="group">班级</label><input id="group" maxlength="16" placeholder="输入班级">
 <label for="number">学号</label><input id="number" maxlength="16" minlength="6" pattern="[A-Za-z0-9]{6,16}" title="6 至 16 位字母或数字" placeholder="填写后会在背面生成条形码"></details>
 <label class="share"><input type="checkbox" id="broadcast" checked>在大屏上匿名点亮一颗星</label>
-<p class="privacy"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>只发送模板和配色，不上传名片内容。</p>
+<p class="privacy"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>点亮时只发送模板和配色，不上传名片内容。</p>
 <p id="makeError" role="alert" class="error"></p>
 <button id="generate" class="primary" type="submit"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 5.1 2.8 7.1 8 8-5.2.8-7.2 2.8-8 8-.8-5.2-2.8-7.2-8-8 5.2-.9 7.2-2.9 8-8Z"/><path d="M19 2v5m-2.5-2.5h5M19 16v6m-3-3h6"/></svg><span id="action">生成名片并点亮</span></button>
 </form></div>
@@ -408,6 +421,16 @@ html:has(#holoScene[open]){overflow:hidden}
 <dialog class="activityDialog" id="opinions" aria-labelledby="opinionTitle">
 <div class="line"><h2 id="opinionTitle">课堂反馈</h2><button data-close aria-label="关闭">×</button></div>
 <h3 id="questionText"></h3><div id="options"></div><p id="received" role="status"></p>
+<details id="extraPoll" hidden>
+  <summary>难度与匿名提问 <small>选填</small></summary>
+  <p>这节课难度如何？再点一次可取消。</p>
+  <div id="chooseLevel" role="group" aria-label="难度评价"><button>偏易</button><button>适中</button><button>偏难</button></div>
+  <label for="questionDraft">还有什么想问老师的？</label>
+  <input type="text" id="questionDraft" maxlength="80" autocomplete="off" placeholder="写下问题，最多 80 字" aria-describedby="questionHelp">
+  <p id="questionHelp">老师可查看原文，可能投影展示。请勿填写姓名和联系方式。本轮结束前可修改或撤回。</p>
+  <div class="questionActions"><button id="retractQuestion" hidden>撤回提问</button><button id="sendQuestion" class="primary">匿名提问</button></div>
+  <p id="questionState" role="status"></p>
+</details>
 </dialog>
 <div role="status" id="toast" hidden></div><noscript>请启用 JavaScript 后再用系统浏览器打开。</noscript>
 <script>
@@ -751,7 +774,7 @@ const Paint=(()=>{
    const enable=$('broadcast').checked&&connected&&!paused;
    $('action').textContent=enable?(demo?'生成名片并彩排':'生成名片并点亮'):'生成名片';
    const line=$('make').querySelector('.privacy');
-   line.lastChild.textContent=standalone?'在这台设备上制作和保存，无需连接会场。':enable?'只发送模板和配色，不上传名片内容。':'本次仅制作名片，不向大屏发送星光。';
+   line.lastChild.textContent=standalone?'在这台设备上制作和保存，无需连接会场。':enable?'点亮时只发送模板和配色，不上传名片内容。':'本次仅制作名片，不向大屏发送星光。';
  }
  $('broadcast').onchange=updateAction;
  function network(ok,message=''){
@@ -821,21 +844,21 @@ const Paint=(()=>{
    $('joinError').textContent='';$('pin').value='';$('pin').focus();
  };
  if(!standalone){
- Activities.init(demo,async (verb,params)=>{
-   const seq=++sessionSeq;
-   try{
-     const state=await api(verb,{round,...params});
-     if(seq===sessionSeq)Activities.sync(state.campus);
-   }catch(e){failed(e);tell(e.message);if(e.code===409)pulse()}
- },pulse,tell);
- (function heartbeat(){setTimeout(()=>{pulse();heartbeat()},Activities.active()?1650:5200)})();
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulse()});
- addEventListener('online',pulse);
- addEventListener('pagehide',()=>{
-   if(!token)return;
-   fetch('/api/bye',{method:'POST',credentials:'omit',keepalive:true,headers:{'X-KM-Stage':'1','Content-Type':'application/json','X-KM-Session':token},body:'{}'}).catch(()=>{});
- });
- addEventListener('pageshow',e=>{if(e.persisted)pulse()});
+   Activities.init(demo,async (verb,params)=>{
+     const seq=++sessionSeq;
+     try{
+       const state=await api(verb,{round,...params});
+       if(seq===sessionSeq)Activities.sync(state.campus);
+     }catch(e){failed(e);tell(e.message);if(e.code===409)pulse()}
+   },pulse,tell);
+   (function heartbeat(){setTimeout(()=>{pulse();heartbeat()},Activities.active()?1650:5200)})();
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulse()});
+   addEventListener('online',pulse);
+   addEventListener('pagehide',()=>{
+     if(!token)return;
+     fetch('/api/bye',{method:'POST',credentials:'omit',keepalive:true,headers:{'X-KM-Stage':'1','Content-Type':'application/json','X-KM-Session':token},body:'{}'}).catch(()=>{});
+   });
+   addEventListener('pageshow',e=>{if(e.persisted)pulse()});
  }
  function data(){
    const v={style,color,photo};

@@ -252,3 +252,12 @@ a.member-link:hover { color:#7c440e; background:#f5e6cd; }
 .studio-top .stage-entry:hover{background:#16475d;color:white}
 .studio-top .stage-entry svg{color:#9eeadf;width:18px;height:18px}
 @media(max-width:880px){.studio-top .stage-entry{padding:5px 9px;font-size:13px}.studio-heading .stage-entry{justify-self:start}}
+.campus-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.campus-tools a:not(.stage-entry){display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #c4dbd7;background:#f4faf8;color:#0c564f;text-decoration:none;font-size:14px;font-weight:650;line-height:1.45;border-radius:11px;white-space:nowrap}
+.campus-tools a:not(.stage-entry):hover{background:#daf3e9}
+.campus-tools a:not(.stage-entry) svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.studio-top .studio-heading{flex-wrap:wrap;row-gap:8px}
+.studio-top .quota-inline{flex-shrink:0}
+@media(max-width:880px){.campus-tools{order:2;gap:5px}.campus-tools a:not(.stage-entry){padding:5px 9px;font-size:13px}}
+@media(max-width:600px){.campus-tools{width:100%;margin:3px 0}.campus-tools a:not(.stage-entry),.campus-tools .stage-entry{flex:auto;justify-content:center;padding:7px 3px;gap:4px;font-size:12px}}
+@media(max-width:355px){.campus-tools svg{display:none}}
