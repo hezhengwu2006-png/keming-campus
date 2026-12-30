@@ -2,16 +2,16 @@
 setlocal EnableExtensions DisableDelayedExpansion
 chcp 65001 >nul
 pushd "%~dp0" || exit /b 1
-title KeMing 4.1 Check
+title KeMing 4.2 Check
 echo.
-echo   刻名 4.1   /   赛前自检
+echo   刻名 4.2   /   赛前自检
 echo   仅在这台电脑测试。请勿关掉窗口，通常需要十几秒。
 echo.
 echo   [1/5] PHP 和扩展
 if not exist "runtime\php.exe" goto missing
 "runtime\php.exe" -n -d "extension_dir=runtime\ext" -d extension=gd -d extension=mbstring -d extension=fileinfo -r "exit((extension_loaded('gd') && extension_loaded('mbstring') && extension_loaded('fileinfo')) ? 0 : 1);" >nul 2>&1
 if errorlevel 1 goto missing
-echo   [2/5] 工作台及双面预览
+echo   [2/5] 首页、工作台及双面预览
 "runtime\php.exe" -n -d "extension_dir=runtime\ext" -d extension=gd -d extension=mbstring -d extension=fileinfo "tools\launch.php" --check
 if errorlevel 1 goto failed
 echo   [3/5] 局域网大屏、手机与入场码
@@ -19,6 +19,8 @@ echo   [3/5] 局域网大屏、手机与入场码
 if errorlevel 1 goto failed
 echo   [4/5] 图片、模板和备用页面
 "runtime\php.exe" -n -d "extension_dir=runtime\ext" -d extension=gd -d extension=mbstring -d extension=fileinfo "tests\stage.php"
+if errorlevel 1 goto failed
+"runtime\php.exe" -n "tools\build_home.php" --check
 if errorlevel 1 goto failed
 "runtime\php.exe" -n "tools\build_hologram.php" --check
 if errorlevel 1 goto failed

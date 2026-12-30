@@ -15,7 +15,7 @@ if ($path === '/') {
     $path = '/index.php';
 }
 $routes = array(
-    '/index.php','/stage.php','/preview.php','/barcode.php','/captcha.php','/make.php','/card.php','/motion.php','/print.php','/gallery.php',
+    '/home.php','/index.php','/stage.php','/preview.php','/barcode.php','/captcha.php','/make.php','/card.php','/motion.php','/print.php','/gallery.php',
     '/my_cards.php','/material.php','/card_image.php','/account.php','/member_card.php','/vip.php','/student.php',
     '/admin_orders.php','/admin_students.php','/pay.php','/pay_submit.php','/order_create.php',
     '/delete.php','/notify.php','/concert.php','/exchange.php','/paper.php','/lab.php','/batch.php',
@@ -31,7 +31,7 @@ if (in_array($path, $routes, true) && is_file(__DIR__ . $path)) {
     require __DIR__ . $path;
     return true;
 }
-$static = preg_match('~^/assets/[a-zA-Z0-9_-]+\.(css|js|jpg|png|svg)$~D', $path) ||
+$static = preg_match('~^/assets/[a-zA-Z0-9_-]+\.(css|js|jpg|png|svg|webp)$~D', $path) ||
           preg_match('~^/uploads/(?:back_|grid_)?[0-9]{8}_[0-9]{6}_[a-z]+_[a-f0-9]{6}\.png$~D', $path);
 if ($path === '/assets/pay_qr.png') {
     $cfg = require __DIR__ . '/pay_config.php';
@@ -39,7 +39,7 @@ if ($path === '/assets/pay_qr.png') {
 }
 if ($static && is_file(__DIR__ . $path)) {
     $types = array('css'=>'text/css; charset=utf-8', 'js'=>'application/javascript; charset=utf-8',
-        'svg'=>'image/svg+xml', 'jpg'=>'image/jpeg', 'jpeg'=>'image/jpeg', 'gif'=>'image/gif', 'png'=>'image/png');
+        'svg'=>'image/svg+xml', 'jpg'=>'image/jpeg', 'jpeg'=>'image/jpeg', 'gif'=>'image/gif', 'png'=>'image/png', 'webp'=>'image/webp');
     $fullPath = __DIR__ . $path;
     header('Content-Type: ' . $types[strtolower(pathinfo($path, PATHINFO_EXTENSION))]);
     header('Content-Length: ' . filesize($fullPath));

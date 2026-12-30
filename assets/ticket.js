@@ -199,6 +199,11 @@
   if(dialog){
     $('openTicket').addEventListener('click',()=>{stop();dialog.showModal();refresh();dialog.scrollTop=0});
     $('ktClose').addEventListener('click',()=>dialog.close());
+    if (location.hash === '#ticket') {
+      window.history.replaceState(window.history.state, '', location.pathname + location.search);
+      $('openTicket').focus({preventScroll:true});
+      $('openTicket').click();
+    }
     dialog.addEventListener('close',()=>{if(playing)stop()});
   }else{
     document.addEventListener('ticketshow',()=>refresh());

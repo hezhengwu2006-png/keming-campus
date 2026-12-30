@@ -569,3 +569,12 @@ a.member-link:hover {text-decoration:underline;text-underline-offset:4px;color:#
   .design-tile input:checked + .design-choice,.theme-opt input:checked + .swatch {outline:3px solid SelectedItem}
   .ts-worktop .actions > .ts-button.submit-design {color:ButtonText;background:ButtonFace}
 }
+
+.transfer-choice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+#transferName { overflow-wrap: anywhere; }

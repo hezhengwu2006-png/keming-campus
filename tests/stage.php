@@ -17,7 +17,18 @@ foreach(['lab.php','lab_engine.php','batch.php','assets/lab.css','assets/lab.js'
     kmCheck(is_file($file)&&filesize($file)>90,'实验室或全班制卡文件缺失 '.$file);
 foreach(['assets/worktop.js','assets/campus.css','assets/font.css','assets/OFL.txt','assets/create.css','assets/gallery.js'] as $file)
     kmCheck(is_file($file)&&filesize($file)>90,'工作台或画廊文件缺失 '.$file);
-foreach(['docs/工作台.png','docs/样式对比.png','docs/手机版.png','docs/4.1更新说明.txt',
+foreach(['home.php','刻名首页.html','assets/home.css','assets/home.js','assets/home-font.css','assets/home-OFL.txt',
+         'assets/melody.js','assets/reader.js','assets/ticket_art.js'] as $file)
+    kmCheck(is_file($file)&&filesize($file)>128, '首页资源缺失 '.$file);
+foreach(['echo','lake','class','hand','record','batch'] as $id)
+    kmCheck((bool)@getimagesize('assets/home-'.$id.'.webp'), '首页宣传图缺失 '.$id);
+foreach(['echo','lake','saturn','sky','porcelain'] as $id) {
+    foreach(['front','back'] as $side)
+        kmCheck((bool)@getimagesize('assets/sample-'.$id.'-'.$side.'.jpg'), '样片缺失 '.$id.' '.$side);
+}
+$homeHtml=file_get_contents('刻名首页.html');
+kmCheck(str_contains($homeHtml,'id="homeShow"') && !str_contains($homeHtml,'.php'), '离线首页入口异常');
+foreach(['docs/首页.jpg','docs/首页手机版.jpg','docs/4.2更新说明.txt','docs/工作台.png','docs/样式对比.png','docs/手机版.png','docs/4.1更新说明.txt',
          'docs/六项功能预览.html','docs/一页彩排卡.pdf','docs/全息名片-演示.mp4','docs/星绘汇聚-演示.mp4',
          'docs/预览/全息封面.png','docs/预览/星绘封面.png','docs/预览/星光搭子.png','docs/预览/实验室.png',
          'docs/预览/课堂星云.png','docs/预览/全班制卡.png'] as $file){

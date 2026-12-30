@@ -30,6 +30,10 @@ function ui_icon($key, $size = 18)
         'download' => '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
         'prev' => '<path d="m15 5-7 7 7 7"/>',
         'next' => '<path d="m9 5 7 7-7 7"/>',
+        'search' => '<circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/>',
+        'menu' => '<path d="M3 5h18M3 12h18M3 19h18"/>',
+        'pause' => '<path d="M8 5v14m8-14v14" stroke-width="3.4"/>',
+        'stop' => '<rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor"/>',
         'crop' => '<path d="M6 3v15h15M3 6h15v15"/>',
     );
     return '<svg class="ui-icon" aria-hidden="true" width="' . (int) $size . '" height="' . (int) $size .

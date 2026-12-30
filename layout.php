@@ -24,7 +24,7 @@ function site_header($title, $page, $showLogout = false)
     $nav = $isAdminPage ? $adminNav : SITE_PUBLIC_NAV;
     $sections = array('make' => 'index', 'exchange'=>'index', 'pay' => 'vip');
     $active = isset($sections[$page]) ? $sections[$page] : $page;
-    $brandLink = $isAdminPage ? 'admin_orders.php' : 'index.php';
+    $brandLink = $isAdminPage ? 'admin_orders.php' : 'home.php';
     $account = $isAdminPage ? null : demo_account_current();
     ?>
 <!DOCTYPE html>
@@ -32,7 +32,7 @@ function site_header($title, $page, $showLogout = false)
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title><?php echo e($title . ' · ' . brand() . ' 4.1 星际校园'); ?></title>
+<title><?php echo e($title . ' · ' . brand() . ' 4.2 星际校园'); ?></title>
 <link rel="icon" type="image/png" sizes="180x180" href="<?php echo e(SITE_ICON); ?>">
 <link rel="apple-touch-icon" sizes="180x180" href="<?php echo e(SITE_ICON); ?>">
 <link rel="stylesheet" href="assets/font.css">
@@ -58,7 +58,7 @@ function site_header($title, $page, $showLogout = false)
 <body data-page="<?php echo e($page); ?>" class="site-page<?php echo $isAdminPage ? '' : ' site-public'; ?>">
 <header class="site-header" id="top">
   <div class="wrap topbar">
-    <a class="brand" href="<?php echo e($brandLink); ?>">
+    <a class="brand" href="<?php echo e($brandLink); ?>" title="<?php echo $isAdminPage ? '管理后台' : '返回首页'; ?>">
       <img class="brand-icon" src="<?php echo e(SITE_ICON); ?>" alt="" width="34" height="34">
       <?php echo e(brand()); ?>
       <?php if ($isAdminPage): ?><span class="brand-section">后台</span><?php endif; ?>
@@ -89,7 +89,7 @@ function site_footer($page = '')
 <footer class="site-footer" id="site-footer">
   <div class="wrap">
     <div class="footer-main">
-      <a class="footer-brand" href="index.php">
+      <a class="footer-brand" href="home.php" title="返回首页">
         <img class="brand-icon" src="<?php echo e(SITE_ICON); ?>" alt="" width="34" height="34">
         <span><?php echo e(brand()); ?></span>
       </a>

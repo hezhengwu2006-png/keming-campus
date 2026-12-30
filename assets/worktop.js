@@ -181,4 +181,34 @@
     open.focus({preventScroll:true});
   });
   open.hidden = false;
+
+  // 只有从首页点击“用这个名字制卡”才接收一次试听。编辑中的作品不参与。
+  function applyListenName() {
+    if (location.hash !== '#fromHome=1' || input('revision') || location.search) return;
+    history.replaceState(history.state, '', location.pathname);
+    const key = 'km.home.score', box = el('homeTransfer');
+    let item;
+    try {
+      const raw = sessionStorage.getItem(key);
+      sessionStorage.removeItem(key);
+      item = JSON.parse(raw);
+    } catch { return; }
+    if (!item || typeof item.name !== 'string' || item.name.length > 12 ||
+        !item.name.trim() || !Number.isFinite(item.at) || Math.abs(Date.now()-item.at)>90000) return;
+    function useScore() {
+      input('name').value = item.name;
+      input('music').value = 'auto.piano.96';
+      input('design').value = 'sound';
+      form.dispatchEvent(new Event('input'));
+      input('name').focus({preventScroll:true});
+    }
+    if (el('draftFeedback').hidden) {useScore();return;}
+    el('transferName').textContent = item.name;
+    box.addEventListener('close',() => {
+      if (box.returnValue === 'use') useScore();
+      else input('name').focus({preventScroll:true});
+    },{once:true});
+    box.showModal();
+  }
+  applyListenName();
 })();

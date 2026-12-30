@@ -24,11 +24,14 @@ function keming_ready($port, $path, $post = null)
 {
     static $cookie = '';
     $http = array('timeout'=>5, 'follow_location'=>0, 'ignore_errors'=>true);
+    // 首页和工作台都可能启动会话。整个自检流程都沿用同一会话，避免中间的 GET 替换预览令牌。
+    $headers = $cookie !== '' ? array('Cookie: ' . $cookie) : array();
     if (is_array($post)) {
         $http['method'] = 'POST';
         $http['content'] = http_build_query($post);
-        $http['header'] = "Content-Type: application/x-www-form-urlencoded\r\nCookie: " . $cookie;
+        $headers[] = 'Content-Type: application/x-www-form-urlencoded';
     }
+    if ($headers) $http['header'] = $headers;
     $options = stream_context_create(array('http'=>$http));
     $result = @file_get_contents('http://127.0.0.1:' . (int) $port . $path, false, $options);
     if (!$result || empty($http_response_header) || strpos($http_response_header[0], ' 200 ') === false ||
@@ -64,7 +67,7 @@ if (!flock($lock, LOCK_EX | LOCK_NB)) {
     for ($attempt = 0; $attempt < 15; $attempt++) {
         $existing = (int) @file_get_contents($marker);
         if ($existing >= 8903 && $existing <= 8923 && keming_ready($existing, '/assets/icon.png')) {
-            echo "决赛版 4.1 正在运行  http://127.0.0.1:$existing/\n";
+            echo "决赛版 4.2 正在运行  http://127.0.0.1:$existing/\n";
             if ($browser) launch_browser($existing);
             exit(0);
         }
@@ -113,7 +116,7 @@ $ready = false;
 for ($i = 0; $i < 32; $i++) {
     if (!proc_get_status($proc)['running']) break;
     usleep(95000);
-    $page = keming_ready($port, '/');
+    $page = keming_ready($port, '/index.php');
     if ($page !== false && strpos($page, 'id="makeForm"') !== false) {
         $ready = true;
         break;
@@ -121,11 +124,14 @@ for ($i = 0; $i < 32; $i++) {
 }
 if (!$ready) fail_start('未能打开工作台。请检查 ' . $working . '/php.log');
 if (!preg_match('/name="preview_token" value="([0-9a-f]{48})"/', $page, $match)) fail_start('无法初始化预览。');
+if (strpos((string) keming_ready($port, '/'), 'id="homeShow"') === false) fail_start('无法加载首页，请检查 home.php。');
 $preview = keming_ready($port, '/preview.php', array('preview_token'=>$match[1], 'theme'=>'teal','design'=>'sound'));
 if (!$preview || !@getimagesizefromstring($preview)) fail_start('无法验证会话或双面预览。请检查 ' . $working . '/php.log');
 if ($check) {
     foreach (array('/stage.php'=>'开启局域网展示.bat','/concert.php'=>'skyData','/paper.php'=>'kmPaper','/exchange.php'=>'exchangeData',
         '/lab.php'=>'assets/lab.js','/batch.php'=>'batchStudio','/assets/batch-files.js'=>'KmBatchFiles',
+        '/home.php'=>'id="homeShow"', '/assets/home.js'=>'homeShow', '/assets/home.css'=>'.ts-library',
+        '/assets/home-font.css'=>'@font-face',
         '/index.php'=>'id="compareDialog"', '/assets/worktop.js'=>'useDesign',
         '/assets/create.css'=>'.ts-worktop', '/assets/campus.css'=>'--campus-font',
         '/assets/font.css'=>'@font-face', '/gallery.php'=>'id="galleryFaces"', '/assets/gallery.js'=>'setCover') as $url=>$needle) {
@@ -134,11 +140,12 @@ if ($check) {
     }
     $png = keming_ready($port, '/captcha.php');
     if (!$png || !@getimagesizefromstring($png)) fail_start('验证码绘制失败。');
-    echo "OK  KeMing V4.1 / PHP " . PHP_VERSION . " / GD / 字体 / 工作台与样式对比 / 双面画廊 / 会话与双面预览 / 验证码 / $port\n";
+    echo "OK  KeMing V4.2 / PHP " . PHP_VERSION . " / GD / 字体 / 首页 / 工作台与样式对比 / 双面画廊 / 会话与双面预览 / 验证码 / $port\n";
     exit(0);
 }
-echo "\n    刻名   |   星际校园 4.1\n\n";
-echo "工作台    http://127.0.0.1:$port/\n";
+echo "\n    刻名   |   星际校园 4.2\n\n";
+echo "首页      http://127.0.0.1:$port/\n";
+echo "工作台    http://127.0.0.1:$port/index.php\n";
 echo "实验室    http://127.0.0.1:$port/lab.php\n";
 echo "全班制卡  http://127.0.0.1:$port/batch.php\n";
 echo "画廊      http://127.0.0.1:$port/gallery.php?view=samples\n";

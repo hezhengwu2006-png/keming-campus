@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#710809">
+<title>刻名 · 校园音乐名片（离线版）</title>
+<meta name="description" content="制作自己的双面校园名片，听听姓名的八拍旋律，和同学一起点亮班级星图。">
+<link rel="icon" type="image/png" href="assets/keming-tech-icon.png">
+<link rel="apple-touch-icon" href="assets/keming-tech-icon.png">
+<link rel="preload" as="image" href="assets/home-echo.webp">
+<link rel="stylesheet" href="assets/home-font.css">
+<link rel="stylesheet" href="assets/home.css">
+<script src="assets/melody.js" defer></script>
+<script src="assets/reader.js" defer></script>
+<script src="assets/ticket_art.js" defer></script>
+<script src="assets/home.js" defer></script>
+</head>
+<body id="home" data-offline>
+<a href="#campus" class="skip">跳至校园工具</a>
+<header id="mast">
+  <div class="mast-inner">
+    <a class="wordmark" href="#home" rel="home" aria-label="刻名首页">刻名</a>    <nav class="menu" id="mainNav" aria-label="主导航">
+            <a href="#home" aria-current="location">首页</a>
+            <a href="offline/index.html#p=make">制作名片</a>
+            <a href="offline/index.html#p=gallery">模板画廊</a>
+            <a href="offline/experience.html#concert">班级星图</a>
+            <a href="#campus">校园工具</a>
+            <a href="#collection">名片样式</a>
+          </nav>
+    <div class="mast-actions">
+      <a class="account" href="offline/index.html#p=cards"><svg class="ui-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M13.5 10H19m-5.5 4h4M5 16a3 3 0 0 1 6 0"/><circle cx="8" cy="10" r="2"/></svg><span>我的名片</span></a>
+      <button type="button" id="openSearch" aria-label="站内搜索" aria-controls="searchBox" aria-haspopup="dialog"><svg class="ui-icon" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+      <button type="button" id="navToggle" aria-label="展开导航" aria-controls="mainNav" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg class="ui-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+  <h1 class="sr">刻名校园音乐名片</h1>
+  <section id="homeShow" class="ts-library" aria-label="特色体验" aria-roledescription="轮播" tabindex="-1">
+        <article class="slide slide-echo is-active" aria-label="音潮">
+      <div class="work"><img src="assets/home-echo.webp" alt="黑胶唱片与彩色声波构成的音潮名片" width="1774" height="887" draggable="false" fetchpriority="high"></div>
+      <div class="copy">
+        <h2 class="title"><span>你的名字</span><span>自带旋律</span></h2>
+        <p class="context">输入姓名，做一张会唱歌的校园名片。</p>
+        <div class="actions">
+          <a class="ts-button" href="offline/index.html#p=make&amp;template=sound">制作名片<svg class="ui-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+                      <a class="secondary" href="#listen" aria-haspopup="dialog"><i><svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 14 8-14 8Z"/></svg></i>听听名字</a>
+                  </div>
+      </div>
+    </article>
+        <article class="slide slide-lake" aria-label="云山" inert aria-hidden="true">
+      <div class="work"><img src="assets/home-lake.webp" alt="印有落日和青山的云山名片悬于湖面" width="1774" height="887" draggable="false" fetchpriority="low"></div>
+      <div class="copy">
+        <h2 class="title"><span>方寸之间</span><span>自有山海</span></h2>
+        <p class="context">把名字和一句寄语，写进云山深处。</p>
+        <div class="actions">
+          <a class="ts-button" href="offline/index.html#p=make&amp;template=hills">制作云山名片<svg class="ui-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+                      <a class="secondary" href="#collection">更多样式<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+                  </div>
+      </div>
+    </article>
+        <article class="slide slide-class" aria-label="班级星图" inert aria-hidden="true">
+      <div class="work"><img src="assets/home-class.webp" alt="同学们在校园天台上仰望连成星座的光点" width="1774" height="887" draggable="false" fetchpriority="low"></div>
+      <div class="copy">
+        <h2 class="title"><span>全班同学</span><span>共一片星空</span></h2>
+        <p class="context">每个名字亮起一颗星，连成全班的合奏。</p>
+        <div class="actions">
+          <a class="ts-button" href="offline/experience.html#concert">点亮班级星图<svg class="ui-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+                      <a class="secondary" href="offline/experience.html#ticket">手绘乐票<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+                  </div>
+      </div>
+    </article>
+        <div class="show-controls" role="group" aria-label="切换主题">
+              <button type="button" class="show-dot" aria-label="显示音潮" aria-pressed="true"></button>
+              <button type="button" class="show-dot" aria-label="显示云山" aria-pressed="false"></button>
+              <button type="button" class="show-dot" aria-label="显示班级星图" aria-pressed="false"></button>
+            <button type="button" id="cycle" aria-label="暂停轮播"><svg class="ui-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14m8-14v14" stroke-width="3.4"/></svg><svg class="ui-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 14 8-14 8Z"/></svg></button>
+    </div>
+    <div class="show-step"><button type="button" class="prev" aria-label="上一张主题"><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="next" aria-label="下一张主题"><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    <a class="down" href="#campus" aria-label="向下浏览校园工具"><svg class="ui-icon" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+  </section>
+
+  <div id="campus" class="campaigns" role="group" aria-label="校园工具" tabindex="-1">
+        <section class="feature feature-hand" aria-labelledby="feature-hand">
+      <a href="offline/index.html#p=make">
+                  <img class="art" src="assets/home-hand.webp" loading="lazy" alt="">
+                <div class="caption"><h2 id="feature-hand">制作双面名片</h2><p>填写姓名和寄语，预览名片正反面</p></div>
+      </a>
+    </section>
+        <section class="feature feature-record" aria-labelledby="feature-record">
+      <a href="offline/experience.html#read">
+                  <img class="art" src="assets/home-record.webp" loading="lazy" alt="">
+                <div class="caption"><h2 id="feature-record">纸卡听谱</h2><p>从名片背面读出旋律</p></div>
+      </a>
+    </section>
+        <section class="feature feature-train" aria-labelledby="feature-train">
+      <a href="offline/experience.html#ticket">
+                  <div class="art track-art"><canvas id="train" width="1500" height="900" aria-hidden="true"></canvas></div>
+                <div class="caption"><h2 id="feature-train">手绘乐票</h2><p>用指尖为八颗星谱曲</p></div>
+      </a>
+    </section>
+        <section class="feature feature-class" aria-labelledby="feature-class">
+      <a href="offline/experience.html#concert">
+                  <img class="art" src="assets/home-class.webp" loading="lazy" alt="">
+                <div class="caption"><h2 id="feature-class">班级星图</h2><p>点亮一颗星，听一位同学的名字</p></div>
+      </a>
+    </section>
+        <section class="feature feature-batch" aria-labelledby="feature-batch">
+      <a href="docs/六项功能预览.html#batch">
+                  <img class="art" src="assets/home-batch.webp" loading="lazy" alt="">
+                <div class="caption"><h2 id="feature-batch">全班制卡预览</h2><p>查看名册导入和打印效果</p></div>
+      </a>
+    </section>
+        <section class="feature feature-layers" aria-labelledby="feature-layers">
+      <a href="docs/六项功能预览.html#lab">
+                  <div class="art stack" aria-hidden="true"><div><i></i><i></i><img src="assets/sample-sky-front.jpg" loading="lazy" alt="" width="900" height="540"></div></div>
+                <div class="caption"><h2 id="feature-layers">实验室预览</h2><p>查看图层拆解效果</p></div>
+      </a>
+    </section>
+      </div>
+
+  <section id="collection" aria-labelledby="styleTitle" tabindex="-1">
+    <div class="shelf-head">
+      <h2 id="styleTitle">名片样式</h2>
+      <a href="offline/index.html#p=gallery">模板画廊<svg class="ui-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="shelf">
+      <ul id="sampleList" aria-label="双面样片">
+              <li data-style="音潮">
+          <button type="button" class="sample" aria-label="翻转音潮 · 墨青样片" aria-pressed="false">
+            <span>
+                              <img src="assets/sample-echo-front.jpg" alt="林知远音潮名片正面" loading="lazy" width="900" height="540">
+                              <img src="assets/sample-echo-back.jpg" alt="林知远音潮名片背面" loading="lazy" width="900" height="540">
+                          </span>
+          </button>
+          <div class="sample-label">
+            <h3>音潮 · 墨青</h3>
+            <button type="button" class="switch-side" aria-label="查看音潮背面"><svg class="ui-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8 7 4m-3.5 4L7 12M4 8h12a4 4 0 0 1 4 4m.5 4L17 20m3.5-4L17 12m3 4H8a4 4 0 0 1-4-4"/></svg><span>背面</span></button>
+          </div>
+          <a class="adopt" href="offline/index.html#p=make&amp;template=sound&amp;theme=teal" aria-label="音潮，使用此样式">使用此样式<svg class="ui-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        </li>
+              <li data-style="云山">
+          <button type="button" class="sample" aria-label="翻转云山 · 墨青样片" aria-pressed="false">
+            <span>
+                              <img src="assets/sample-lake-front.jpg" alt="林知远云山名片正面" loading="lazy" width="900" height="540">
+                              <img src="assets/sample-lake-back.jpg" alt="林知远云山名片背面" loading="lazy" width="900" height="540">
+                          </span>
+          </button>
+          <div class="sample-label">
+            <h3>云山 · 墨青</h3>
+            <button type="button" class="switch-side" aria-label="查看云山背面"><svg class="ui-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8 7 4m-3.5 4L7 12M4 8h12a4 4 0 0 1 4 4m.5 4L17 20m3.5-4L17 12m3 4H8a4 4 0 0 1-4-4"/></svg><span>背面</span></button>
+          </div>
+          <a class="adopt" href="offline/index.html#p=make&amp;template=hills&amp;theme=teal" aria-label="云山，使用此样式">使用此样式<svg class="ui-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        </li>
+              <li data-style="星轨">
+          <button type="button" class="sample" aria-label="翻转星轨 · 极光青紫样片" aria-pressed="false">
+            <span>
+                              <img src="assets/sample-saturn-front.jpg" alt="顾星野星轨名片正面" loading="lazy" width="900" height="540">
+                              <img src="assets/sample-saturn-back.jpg" alt="顾星野星轨名片背面" loading="lazy" width="900" height="540">
+                          </span>
+          </button>
+          <div class="sample-label">
+            <h3>星轨 · 极光青紫</h3>
+            <button type="button" class="switch-side" aria-label="查看星轨背面"><svg class="ui-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8 7 4m-3.5 4L7 12M4 8h12a4 4 0 0 1 4 4m.5 4L17 20m3.5-4L17 12m3 4H8a4 4 0 0 1-4-4"/></svg><span>背面</span></button>
+          </div>
+          <a class="adopt" href="offline/index.html#p=make&amp;template=orbit&amp;theme=aurora" aria-label="星轨，使用此样式">使用此样式<svg class="ui-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        </li>
+              <li data-style="霓城">
+          <button type="button" class="sample" aria-label="翻转霓城 · 夜蓝样片" aria-pressed="false">
+            <span>
+                              <img src="assets/sample-sky-front.jpg" alt="沈一川霓城名片正面" loading="lazy" width="900" height="540">
+                              <img src="assets/sample-sky-back.jpg" alt="沈一川霓城名片背面" loading="lazy" width="900" height="540">
+                          </span>
+          </button>
+          <div class="sample-label">
+            <h3>霓城 · 夜蓝</h3>
+            <button type="button" class="switch-side" aria-label="查看霓城背面"><svg class="ui-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8 7 4m-3.5 4L7 12M4 8h12a4 4 0 0 1 4 4m.5 4L17 20m3.5-4L17 12m3 4H8a4 4 0 0 1-4-4"/></svg><span>背面</span></button>
+          </div>
+          <a class="adopt" href="offline/index.html#p=make&amp;template=city&amp;theme=blue" aria-label="霓城，使用此样式">使用此样式<svg class="ui-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        </li>
+              <li data-style="印记">
+          <button type="button" class="sample" aria-label="翻转印记 · 海盐青瓷样片" aria-pressed="false">
+            <span>
+                              <img src="assets/sample-porcelain-front.jpg" alt="周雨桐印记名片正面" loading="lazy" width="900" height="540">
+                              <img src="assets/sample-porcelain-back.jpg" alt="周雨桐印记名片背面" loading="lazy" width="900" height="540">
+                          </span>
+          </button>
+          <div class="sample-label">
+            <h3>印记 · 海盐青瓷</h3>
+            <button type="button" class="switch-side" aria-label="查看印记背面"><svg class="ui-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8 7 4m-3.5 4L7 12M4 8h12a4 4 0 0 1 4 4m.5 4L17 20m3.5-4L17 12m3 4H8a4 4 0 0 1-4-4"/></svg><span>背面</span></button>
+          </div>
+          <a class="adopt" href="offline/index.html#p=make&amp;template=classic&amp;theme=celadon" aria-label="印记，使用此样式">使用此样式<svg class="ui-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        </li>
+            </ul>
+      <div class="shelf-step"><button type="button" class="prev" aria-label="上一款样式"><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="next" aria-label="下一款样式"><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    </div>
+    <div class="style-dots" role="group" aria-label="选择样片位置"></div>
+  </section>
+</main>
+<aside class="fixed-tools" aria-label="快捷工具">
+  <a class="quick" href="全息名片-离线版.html"><svg class="ui-icon" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5"/></svg><span>全息名片</span></a>
+    <a id="goUp" href="#home" aria-label="返回顶部"><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+</aside>
+<footer class="site-end">
+  <div class="end-inner">
+    <a class="wordmark" href="#home" rel="home" aria-label="刻名首页">刻名</a>    <nav aria-label="页脚导航">
+            <div class="end-group">
+        <h2>我的名片</h2>
+                  <a href="offline/index.html#p=make">制作名片</a>
+                  <a href="offline/index.html#p=cards">已存名片</a>
+                  <a href="offline/index.html#p=gallery">模板画廊</a>
+                  <a href="#collection">名片样式</a>
+              </div>
+            <div class="end-group">
+        <h2>音乐与星图</h2>
+                  <a href="#listen">听听名字</a>
+                  <a href="offline/experience.html#ticket">手绘乐票</a>
+                  <a href="offline/experience.html#read">纸卡听谱</a>
+                  <a href="offline/experience.html#concert">班级星图</a>
+              </div>
+            <div class="end-group">
+        <h2>校园工具</h2>
+                  <a href="docs/六项功能预览.html#batch">全班制卡预览</a>
+                  <a href="docs/六项功能预览.html#lab">实验室预览</a>
+                  <a href="全息名片-离线版.html">全息名片</a>
+              </div>
+            <div class="end-group">
+        <h2>演示指南</h2>
+                  <a href="00-决赛上手.html">决赛上手</a>
+                  <a href="docs/六项功能预览.html">六项功能预览</a>
+                  <a href="随身体验馆.html">随身体验馆</a>
+              </div>
+          </nav>
+    <div class="legal"><span>© 2026 刻名</span><span>星际校园 4.2 · 离线版</span></div>
+  </div>
+</footer>
+
+<dialog id="searchBox" aria-labelledby="searchTitle">
+  <form method="dialog">
+    <h2 id="searchTitle">站内搜索</h2>
+    <button aria-label="关闭搜索"><svg class="ui-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </form>
+  <label class="query"><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" id="query" autofocus placeholder="搜索功能或样式" aria-label="搜索功能或样式" autocomplete="off" maxlength="40"></label>
+  <p id="searchState" role="status"></p>
+  <div class="search-results">
+          <a href="offline/index.html#p=make" data-terms="工作台 设计 姓名 新建 制卡">制作名片<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a href="offline/index.html#p=cards" data-terms="我的名片 编辑 修改 下载 我的作品">已存名片<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a href="offline/index.html#p=gallery" data-terms="画廊 作品 展示 示例 收藏">模板画廊<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a href="#collection" data-terms="精选 模板 样片 双面 翻面 配色">名片样式<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a href="#listen" data-terms="试听 姓名 旋律 音乐">听听名字<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a href="offline/experience.html#ticket" data-terms="手绘 旋律 短片 列车 乐谱">手绘乐票<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a href="offline/experience.html#read" data-terms="识别 图片 乐谱 音乐 扫描">纸卡听谱<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a href="offline/experience.html#concert" data-terms="合奏 随机点名 上课 星星">班级星图<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a href="docs/六项功能预览.html#batch" data-terms="班级 名册 导入 批量 打印 表格">全班制卡预览<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a href="docs/六项功能预览.html#lab" data-terms="解剖 图层 GD">实验室预览<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a href="全息名片-离线版.html" data-terms="">全息名片<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a href="00-决赛上手.html" data-terms="">决赛上手<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a href="docs/六项功能预览.html" data-terms="">六项功能预览<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a href="随身体验馆.html" data-terms="">随身体验馆<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+              <a href="offline/index.html#p=make&amp;template=sound" data-terms="模板 制作">音潮名片<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a href="offline/index.html#p=make&amp;template=hills" data-terms="模板 制作">云山名片<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a href="offline/index.html#p=make&amp;template=orbit" data-terms="模板 制作">星轨名片<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a href="offline/index.html#p=make&amp;template=city" data-terms="模板 制作">霓城名片<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <a href="offline/index.html#p=make&amp;template=classic" data-terms="模板 制作">印记名片<svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+      </div>
+</dialog>
+
+<dialog id="listen" aria-labelledby="listenTitle">
+  <form method="dialog"><button aria-label="关闭试听"><svg class="ui-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+  <div class="sleeve"><img src="assets/home-record.webp" alt="" loading="lazy"></div>
+  <div class="player">
+    <h2 id="listenTitle">听听你的名字</h2>
+    <label for="musicName">输入姓名或昵称</label>
+    <div class="play-row">
+      <input id="musicName" maxlength="12" autocomplete="off" placeholder="林知远" autofocus>
+      <button type="button" id="playerToggle"><svg class="ui-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 14 8-14 8Z"/></svg><svg class="ui-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor"/></svg><span>试听</span></button>
+    </div>
+    <div class="notes" aria-hidden="true"></div>
+    <p id="playState" role="status">当前使用示例姓名「林知远」。</p>
+    <a id="carry" href="offline/index.html#p=make&amp;template=sound">用这个名字制卡<svg class="ui-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  </div>
+</dialog>
+<noscript><p>轮播、试听、搜索和翻面需要启用浏览器的 JavaScript。你仍可通过页面链接进入工作台。</p></noscript>
+</body>
+</html>

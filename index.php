@@ -3,6 +3,13 @@
  * 刻名 · 填写页
  * 表单 → 校验 → 交 make.php 合成
  */
+// 目录首页用于展示。旧书签中的制卡和编辑参数仍交给工作台处理。
+$entryPath = explode('?', $_SERVER['REQUEST_URI'] ?? '', 2)[0];
+$studioArgs = array('name', 'no', 'cls', 'major', 'motto', 'design', 'theme', 'edit', 'err');
+if (substr($entryPath, -1) === '/' && !array_intersect($studioArgs, array_keys($_GET))) {
+    require __DIR__ . '/home.php';
+    return;
+}
 session_start();
 require_once __DIR__ . '/lib.php';
 require_once __DIR__ . '/store.php';
@@ -321,6 +328,14 @@ site_header($pageTitle, 'index');
   </div>
 </dialog>
 
+<dialog id="homeTransfer" class="utility-dialog" aria-labelledby="transferTitle">
+  <div class="dialog-title"><h2 id="transferTitle">带入试听的名字？</h2></div>
+  <p>将草稿改为「<strong id="transferName"></strong>」的音潮名片。班级、学号、专业和寄语都会保留。</p>
+  <form method="dialog" class="transfer-choice">
+    <button class="btn ghost" value="keep" autofocus>保留原草稿</button>
+    <button class="btn" value="use">带入姓名和旋律</button>
+  </form>
+</dialog>
 <dialog id="permissionDialog" class="utility-dialog" aria-labelledby="permissionTitle">
   <div class="dialog-title"><h2 id="permissionTitle">素材授权</h2>
     <button type="button" class="icon-button" data-close aria-label="关闭"><?php echo ui_icon('close'); ?></button>

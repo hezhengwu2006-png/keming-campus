@@ -212,7 +212,7 @@ try{
     kmBind($device,(!$local&&!$adapters)?'未发现可用的局域网。连接热点后从会场设置选择网络。':'');
     file_put_contents($dir.'/port.txt',(string)$port);
     if($check){kmSelfTest($host['addr'],$guest['addr']);exit(0);}
-    echo "\n  刻名   现场星图  4.1\n  投影大屏  http://127.0.0.1:$port/\n\n";
+    echo "\n  刻名   现场星图  4.2\n  投影大屏  http://127.0.0.1:$port/\n\n";
     echo "  请保留此窗口。仅在可信局域网使用，不要将端口映射到公网。\n";
     echo "  在会场设置中可切换网络、暂停、换码或结束。默认时长 2 小时。\n\n";
     if($browse)kmOpen($port);
